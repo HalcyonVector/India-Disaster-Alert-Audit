@@ -1,6 +1,166 @@
-# India Disaster Alert Audit: Do Official Warnings Reach People in Time, in Their Language, and Turn Out to Be Right?
+# India Disaster Alert Audit: Do Official Warnings Arrive in Time, in a Readable Language, With Useful Advice?
 
-An analysis of the official disaster alerts published on India's national SACHET feed. Collection is being set up; findings will be added here as each study is completed.
+When the India Meteorological Department warns of dense fog or a storm, the alert usually passes through a state disaster authority before it is reissued to the public. This project asks how well that chain works. It archives the official alerts on India's national SACHET feed, pairs each state update with the agency alert it came from, and measures how long the relay took, which alerts were never relayed, whether the text is in an Indian script, and whether it says what to do. Checking fog alerts against airport visibility is next.
+
+Built with Python (httpx, lxml) on NDMA's public SACHET feed, collected hourly with GitHub Actions.
+
+> **What it's for:** seeing where an official warning loses time or usefulness between the agency that issues it and the person who reads it.
+
+---
+
+## Disclaimer
+
+This project is for personal and educational use. It is **not an official warning channel**, and nothing here is a reason to ignore an alert. Always follow [SACHET](https://sachet.ndma.gov.in/) and your local authorities.
+
+---
+
+## Findings
+
+Early results from 385 warnings issued between 26 November and 15 December 2026. This is under three weeks of one winter, so expect the numbers to move.
+
+- **Most relays are quick.** Across 258 state updates, the median delay was **5.2 minutes** after the agency alert.
+- **The slow ones are very slow.** 29 relays (11%) took over 30 minutes and 18 (7%) over an hour. The longest took 17 hours.
+- **A long delay does not always cost warning time.** Some alerts are issued hours before they take effect. Counting only time lost after that point, 11 of 258 relays (4%) used up at least a quarter of the valid window.
+- **Early-morning fog alerts in Haryana waited for hours.** IMD issued several around 5 am that the state relayed between 7 am and 8:05 am. One on 12 December was relayed 28 minutes before it expired. Haryana has 19 relays so far, too few to rank it against other states.
+- **No Tamil Nadu alert was relayed on this feed.** All 43 agency alerts for the state that were at least 24 hours old still had no state update. The state may use another channel, so this describes the public feed, not what people received. Uttarakhand (51) and Jammu and Kashmir (29) relayed every one.
+- **Over half of the state alerts had no Indian-script text.** 156 of 291 (54%), leaving out five states where English or Latin-script languages are standard. All 31 from Jammu and Kashmir had none, against 8 of 56 from Uttarakhand.
+- **The instruction field rarely instructs.** In 331 of 385 warnings (86%) it was blank or only said "Please follow SDMA guidelines."
+
+Full output with 95% confidence intervals: [results/warning_chain.json](results/warning_chain.json).
+
+---
+
+## Features
+
+### Collection
+
+- **Every version is kept.** A state update replaces the agency's alert at the same address, so each version is stored separately and never overwritten.
+- **Recent alerts are read again** until 24 hours after their latest version, to catch late updates.
+- **Raw files are saved first.** Feed pages, alerts and polygons are published untouched, so any parsing mistake can be corrected later.
+- **Runs are logged**, and a run fails visibly if the national feed lists nothing.
+
+### Analysis
+
+- **Relay delay** from the two sent times, with the share of the valid window lost.
+- **Missing relays**, counted only after 24 hours.
+- **Language**, by checking for Indian scripts in the headline and description.
+- **Advice**, by sorting the instruction field into specific, generic or blank.
+- **Small groups are held back.** States with fewer than 20 warnings are not listed.
+
+---
+
+## Data Source
+
+| Source | What it provides |
+| --- | --- |
+| [NDMA SACHET](https://sachet.ndma.gov.in/) | Official alerts in Common Alerting Protocol (CAP) 1.2, with polygons |
+| [india-disaster-alerts-api](https://github.com/shrinivas-sn/india-disaster-alerts-api) (MIT) | Alert IDs from before collection began; the alerts themselves were downloaded from SACHET |
+
+How the feed shapes the cleaning:
+
+- The national feed lists the latest 100 alerts, and state feeds list about 10 each.
+- A state update carries the original's sender, ID and sent time in its `references` field. That pairing makes the delay measurable.
+- The start time is often rewritten at relay, so delays use the sent times only.
+- Missing alerts return an error page marked as a success, so every response is checked before it is stored.
+
+Collected data is on the [data branch](https://github.com/HalcyonVector/India-Disaster-Alert-Audit/tree/data), and raw files are in the [releases](https://github.com/HalcyonVector/India-Disaster-Alert-Audit/releases).
+
+---
+
+## Tech Stack
+
+| Part | Tool |
+| --- | --- |
+| Collection and parsing | Python 3.12, httpx, lxml |
+| Analysis | Python standard library |
+| Tests | pytest |
+| Scheduling | GitHub Actions |
+
+---
+
+## Prerequisites
+
+- Python 3.12 or later
+- Git
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/HalcyonVector/India-Disaster-Alert-Audit.git
+cd India-Disaster-Alert-Audit
+pip install -r requirements.txt
+
+# Get the collected alerts, then run the analysis
+git worktree add data origin/data
+python analysis/warning_chain.py
+```
+
+To collect the latest alerts yourself:
+
+```bash
+python collector/collect.py
+```
+
+---
+
+## Project Structure
+
+```
+collector/
+  sachet.py          Feed client and CAP parser
+  store.py           Append-only storage and run log
+  collect.py         Hourly collection
+  backfill.py        One-time recovery of earlier alerts
+analysis/
+  warning_chain.py   Relay delay, missing relays, language and advice
+results/             Analysis output
+tests/               Tests and saved SACHET responses
+```
+
+---
+
+## Architecture
+
+1. GitHub Actions is scheduled hourly and reads the national feed and 36 state and union territory feeds, one request at a time.
+2. New and recent alerts are downloaded with their polygons. Identical polygons are stored once.
+3. Raw files go to a monthly release. Parsed alerts and the run log go to the `data` branch.
+4. The analysis reads the latest version of each warning and writes `results/`.
+
+---
+
+## Testing and Validation
+
+```bash
+pip install pytest
+pytest
+```
+
+- 33 tests cover parsing, repeat runs, updates, failed polygons and each measure, using responses saved from SACHET.
+- A second live run an hour after the first stored nothing twice.
+- Every relay in the data carries the same alert number as the agency alert it refers to.
+
+---
+
+## Honest Limitations
+
+- **Short and seasonal.** Three winter weeks say nothing yet about the monsoon.
+- **A feed time is not a phone time.** The feed does not show when, how or whether an alert reached anyone.
+- **Only the latest update is visible.** If a state updated an alert twice before collection, the delay is overstated.
+- **"Not relayed" can include parallel alerts.** A state may issue its own alert instead of updating the agency's.
+- **Advice in headlines is not counted.** Some headlines do carry advice, so the instruction field understates it.
+- **Script is not comprehension.** An Indian script does not show that the alert uses the reader's language.
+- **Scheduled runs can be late or skipped,** and a very busy day could push alerts out of the feed between runs.
+
+---
+
+## Suggested Future Features
+
+- Check dense fog alerts against airport visibility.
+- Test whether warnings stop at state borders when the hazard does not.
+- Check heavy rain alerts against satellite rainfall.
+- A dashboard for exploring the results by state.
 
 ---
 
@@ -14,4 +174,4 @@ GitHub: [@HalcyonVector](https://github.com/HalcyonVector)
 
 ## License
 
-Released under the [MIT License](LICENSE).
+MIT License. See [LICENSE](LICENSE).

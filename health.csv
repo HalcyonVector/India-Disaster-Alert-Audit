@@ -1,0 +1,3 @@
+run_id,seconds,feeds_ok,feeds_failed,ids_listed,national_new,fetched,new_versions,new_polygons,failures
+20261215T183455Z,845,37,0,369,100,369,369,291,0
+20261215T193824Z,62,37,0,369,0,22,0,0,0

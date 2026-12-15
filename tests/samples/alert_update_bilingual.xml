@@ -1,0 +1,119 @@
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+<cap:identifier>IN-1797204365562036_36</cap:identifier>
+<cap:sender>Punjab-SDMA</cap:sender>
+<cap:sent>2026-12-14T05:00:33+05:30</cap:sent>
+<cap:status>Actual</cap:status>
+<cap:msgType>Update</cap:msgType>
+<cap:scope>Public</cap:scope>
+<cap:restriction/>
+<cap:addresses/>
+<cap:note/>
+<cap:references>IMD-Chandigarh,IN-1797204365562036_53,2026-12-14T04:55:09+05:30</cap:references>
+<cap:incidents/>
+<cap:info>
+<cap:language>PN</cap:language>
+<cap:category>Met</cap:category>
+<cap:event>Very Dense Fog</cap:event>
+<cap:urgency>Expected</cap:urgency>
+<cap:severity>Severe</cap:severity>
+<cap:certainty>Possible</cap:certainty>
+<cap:audience>1</cap:audience>
+<cap:effective>2026-12-14T04:54:00+05:30</cap:effective>
+<cap:onset>2026-12-14T05:00:33+05:30</cap:onset>
+<cap:expires>2026-12-14T07:54:00+05:30</cap:expires>
+<cap:headline>ਅਗਲੇ 3 ਘੰਟਿਆਂ ਦੌਰਾਨ ਅੰਮ੍ਰਿਤਸਰ, ਫਤਿਹਗੜ੍ਹ ਸਾਹਿਬ, ਗੁਰਦਾਸਪੁਰ, ਜਲੰਧਰ, ਕਪੂਰਥਲਾ, ਲੁਧਿਆਣਾ ਅਤੇ ਪਟਿਆਲਾ ਦੇ ਵੱਖ-ਵੱਖ ਹਿੱਸਿਆਂ ਵਿੱਚ ਬਹੁਤ ਸੰਘਣੀ ਧੁੰਦ ਪੈਣ ਦੀ ਸੰਭਾਵਨਾ ਹੈ। ਐਮਰਜੈਂਸੀ ਲਈ 112 'ਤੇ ਕਾਲ ਕਰੋ।</cap:headline>
+<cap:description/>
+<cap:instruction>Please follow SDMA guidelines.</cap:instruction>
+<cap:contact/>
+<cap:parameter>
+<cap:valueName>Polygon URL</cap:valueName>
+<cap:value>https://sachet.ndma.gov.in/cap_public_website/FetchPolygonXMLFile?identifier=1797204365562036</cap:value>
+</cap:parameter>
+<cap:area>
+<cap:areaDesc>7 districts of Punjab</cap:areaDesc>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>35</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>34</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>30</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>32</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>36</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>41</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>27</cap:value>
+</cap:geocode>
+<cap:altitude>0</cap:altitude>
+<cap:ceiling>0</cap:ceiling>
+</cap:area>
+</cap:info>
+<cap:info>
+<cap:language>en-IN</cap:language>
+<cap:category>Met</cap:category>
+<cap:event>Very Dense Fog</cap:event>
+<cap:urgency>Expected</cap:urgency>
+<cap:severity>Severe</cap:severity>
+<cap:certainty>Possible</cap:certainty>
+<cap:audience>1</cap:audience>
+<cap:effective>2026-12-14T04:54:00+05:30</cap:effective>
+<cap:onset>2026-12-14T05:00:33+05:30</cap:onset>
+<cap:expires>2026-12-14T07:54:00+05:30</cap:expires>
+<cap:headline>Very Dense Fog is likely to occur at isolated places over Amritsar, Fatehgarh Sahib, Gurdaspur, Jalandhar, Kapurthala, Ludhiana, Patiala in next 3 hours.If any emergency call 112. Punjab SDMA</cap:headline>
+<cap:description/>
+<cap:instruction>Please follow SDMA guidelines.</cap:instruction>
+<cap:contact/>
+<cap:parameter>
+<cap:valueName>Polygon URL</cap:valueName>
+<cap:value>https://sachet.ndma.gov.in/cap_public_website/FetchPolygonXMLFile?identifier=1797204365562036</cap:value>
+</cap:parameter>
+<cap:area>
+<cap:areaDesc>7 districts of Punjab</cap:areaDesc>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>35</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>34</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>30</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>32</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>36</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>41</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>LGD District Code</cap:valueName>
+<cap:value>27</cap:value>
+</cap:geocode>
+<cap:altitude>0</cap:altitude>
+<cap:ceiling>0</cap:ceiling>
+</cap:area>
+</cap:info>
+</cap:alert>

@@ -1,0 +1,1117 @@
+{
+  "from": "2026-11-26T00:00:00+05:30",
+  "to": "2026-12-15T20:00:00+00:00",
+  "fog_alerts": 109,
+  "ended": 107,
+  "area_has_airport": 72,
+  "scored": 45,
+  "dense_alerts_under_200m": {
+    "alerts": 24,
+    "nights": 9,
+    "seen": 7,
+    "seen_percent": 29.2,
+    "seen_interval": [
+      8.0,
+      48.0
+    ],
+    "chance_percent": 18.1,
+    "gap_points": 11.0,
+    "gap_interval": [
+      -17.3,
+      31.3
+    ]
+  },
+  "very_dense_alerts_under_50m": {
+    "alerts": 21,
+    "nights": 10,
+    "seen": 13,
+    "seen_percent": 61.9,
+    "seen_interval": [
+      33.3,
+      83.3
+    ],
+    "chance_percent": 27.5,
+    "gap_points": 34.4,
+    "gap_interval": [
+      -0.1,
+      56.1
+    ]
+  },
+  "very_dense_alerts_under_200m": {
+    "alerts": 21,
+    "nights": 10,
+    "seen": 16,
+    "seen_percent": 76.2,
+    "seen_interval": [
+      55.6,
+      90.9
+    ],
+    "chance_percent": 47.0,
+    "gap_points": 29.2,
+    "gap_interval": [
+      2.9,
+      43.9
+    ]
+  },
+  "all_under_200m": {
+    "alerts": 45,
+    "nights": 13,
+    "seen": 23,
+    "seen_percent": 51.1,
+    "seen_interval": [
+      33.3,
+      63.8
+    ],
+    "chance_percent": 31.6,
+    "gap_points": 19.5,
+    "gap_interval": [
+      -5.5,
+      33.5
+    ]
+  },
+  "all_under_500m": {
+    "alerts": 45,
+    "nights": 13,
+    "seen": 26,
+    "seen_percent": 57.8,
+    "seen_interval": [
+      43.9,
+      69.2
+    ],
+    "chance_percent": 42.1,
+    "gap_points": 15.7,
+    "gap_interval": [
+      -6.7,
+      27.7
+    ]
+  },
+  "by_airport_under_200m": {
+    "VIAR": {
+      "count": 7,
+      "total": 14,
+      "percent": 50.0,
+      "interval": [
+        26.8,
+        73.2
+      ]
+    },
+    "VICG": {
+      "count": 3,
+      "total": 12,
+      "percent": 25.0,
+      "interval": [
+        8.9,
+        53.2
+      ]
+    },
+    "VIDN": {
+      "count": 0,
+      "total": 1,
+      "percent": 0.0,
+      "interval": [
+        0.0,
+        79.3
+      ]
+    },
+    "VIPT": {
+      "count": 0,
+      "total": 3,
+      "percent": 0.0,
+      "interval": [
+        0.0,
+        56.2
+      ]
+    }
+  },
+  "missed_fog": {
+    "VEAH": {
+      "fog_nights": 1,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 189
+    },
+    "VIAR": {
+      "fog_nights": 11,
+      "warned": 7,
+      "warned_ahead": 5,
+      "reports": 998
+    },
+    "VIBK": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 0
+    },
+    "VIBY": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 0
+    },
+    "VICG": {
+      "fog_nights": 2,
+      "warned": 2,
+      "warned_ahead": 2,
+      "reports": 430
+    },
+    "VIDN": {
+      "fog_nights": 1,
+      "warned": 1,
+      "warned_ahead": 0,
+      "reports": 597
+    },
+    "VIJP": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 997
+    },
+    "VILD": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 0
+    },
+    "VIMB": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 0
+    },
+    "VIPT": {
+      "fog_nights": 1,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 387
+    },
+    "VISP": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 0
+    }
+  },
+  "fog_nights_at_airports_never_in_an_alert": {
+    "VEAT": 2,
+    "VEBD": 2,
+    "VEBI": 3,
+    "VECO": 2,
+    "VEIM": 6,
+    "VEJH": 2,
+    "VEJS": 1,
+    "VEKI": 3,
+    "VEMN": 1,
+    "VERK": 12,
+    "VIGG": 1,
+    "VIJU": 3,
+    "VILK": 1,
+    "VISM": 3,
+    "VISR": 1,
+    "VOBG": 3,
+    "VOBL": 8,
+    "VOBZ": 1
+  },
+  "airports": {
+    "VEAH": "Manduri",
+    "VEAT": "Agartala",
+    "VEBD": "Baghdogra",
+    "VEBI": "Shillong",
+    "VECO": "Cooch-behar",
+    "VEIM": "Imphal",
+    "VEJH": "Jharsuguda",
+    "VEJS": "Jamshedpur",
+    "VEKI": "Kushinagar",
+    "VEMN": "Mohanbari",
+    "VERK": "Rourkela",
+    "VIAR": "Amritsar",
+    "VIBK": "Bikaner",
+    "VIBY": "Bareilly",
+    "VICG": "Chandigarh",
+    "VIDN": "Dehra Dun",
+    "VIGG": "Kangra",
+    "VIJP": "Jaipur",
+    "VIJU": "Jammu",
+    "VILD": "Ludhiaha",
+    "VILK": "Lucknow",
+    "VIMB": "Moradabad",
+    "VIPT": "Nainital",
+    "VISM": "Shimla",
+    "VISP": "Saharanpur Sarsawa AFS",
+    "VISR": "Srinagar",
+    "VOBG": "Bangalore",
+    "VOBL": "Bangalore",
+    "VOBZ": "Vijayawada"
+  },
+  "alerts": [
+    {
+      "url_id": "1797294783341009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-15T06:02:00+05:30",
+      "closes": "2026-12-15T09:02:00+05:30",
+      "night": "2026-12-14",
+      "airports": [
+        "VIPT"
+      ],
+      "lowest_visibility": 500,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.05263157894736842,
+      "seen_dense": false,
+      "chance_dense": 0.05263157894736842,
+      "seen_loose": false,
+      "chance_loose": 0.10526315789473684
+    },
+    {
+      "url_id": "1797292407724036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-15T05:22:00+05:30",
+      "closes": "2026-12-15T10:19:00+05:30",
+      "night": "2026-12-14",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3157894736842105,
+      "seen_dense": true,
+      "chance_dense": 0.5263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.7368421052631579
+    },
+    {
+      "url_id": "1797278031857028",
+      "sender": "Rajasthan-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-15T01:22:00+05:30",
+      "closes": "2026-12-15T04:22:00+05:30",
+      "night": "2026-12-14",
+      "airports": [
+        "VIBK",
+        "VIJP"
+      ],
+      "lowest_visibility": 3500,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.0,
+      "seen_dense": false,
+      "chance_dense": 0.0,
+      "seen_loose": false,
+      "chance_loose": 0.0
+    },
+    {
+      "url_id": "1797270975919036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-14T23:25:00+05:30",
+      "closes": "2026-12-15T05:25:00+05:30",
+      "night": "2026-12-14",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.2222222222222222,
+      "seen_dense": true,
+      "chance_dense": 0.5,
+      "seen_loose": true,
+      "chance_loose": 0.6111111111111112
+    },
+    {
+      "url_id": "1797236451486036",
+      "sender": "Punjab-SDMA",
+      "event": "Cold Day condition with Dense Fog",
+      "opens": "2026-12-14T22:00:00+05:30",
+      "closes": "2026-12-15T10:00:00+05:30",
+      "night": "2026-12-14",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.5555555555555556,
+      "seen_dense": true,
+      "chance_dense": 0.5555555555555556,
+      "seen_loose": true,
+      "chance_loose": 0.7222222222222222
+    },
+    {
+      "url_id": "1797236450401039",
+      "sender": "IMD-Chandigarh",
+      "event": "Cold Day condition with Dense Fog",
+      "opens": "2026-12-14T22:00:00+05:30",
+      "closes": "2026-12-15T10:00:00+05:30",
+      "night": "2026-12-14",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 2200,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.125,
+      "seen_dense": false,
+      "chance_dense": 0.125,
+      "seen_loose": false,
+      "chance_loose": 0.125
+    },
+    {
+      "url_id": "1797234281012009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-14T13:06:00+05:30",
+      "closes": "2026-12-15T13:06:00+05:30",
+      "night": "2026-12-14",
+      "airports": [
+        "VIDN",
+        "VIPT"
+      ],
+      "lowest_visibility": 1300,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.0625,
+      "seen_dense": false,
+      "chance_dense": 0.0625,
+      "seen_loose": false,
+      "chance_loose": 0.0625
+    },
+    {
+      "url_id": "1797226492997036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-14T11:02:00+05:30",
+      "closes": "2026-12-14T14:02:00+05:30",
+      "night": "2026-12-13",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 300,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.0,
+      "seen_dense": false,
+      "chance_dense": 0.05263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.21052631578947367
+    },
+    {
+      "url_id": "1797221941364009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-14T09:47:00+05:30",
+      "closes": "2026-12-14T12:47:00+05:30",
+      "night": "2026-12-13",
+      "airports": [
+        "VIPT"
+      ],
+      "lowest_visibility": 2000,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.0,
+      "seen_dense": false,
+      "chance_dense": 0.0,
+      "seen_loose": false,
+      "chance_loose": 0.0
+    },
+    {
+      "url_id": "1797208922078009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-14T06:08:00+05:30",
+      "closes": "2026-12-14T09:08:00+05:30",
+      "night": "2026-12-13",
+      "airports": [
+        "VIPT"
+      ],
+      "lowest_visibility": 1000,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.05263157894736842,
+      "seen_dense": false,
+      "chance_dense": 0.05263157894736842,
+      "seen_loose": false,
+      "chance_loose": 0.10526315789473684
+    },
+    {
+      "url_id": "1797204365562036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-14T04:54:00+05:30",
+      "closes": "2026-12-14T07:54:00+05:30",
+      "night": "2026-12-13",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.2631578947368421,
+      "seen_dense": true,
+      "chance_dense": 0.5263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.7368421052631579
+    },
+    {
+      "url_id": "1797148219072009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-13T13:11:00+05:30",
+      "closes": "2026-12-14T13:11:00+05:30",
+      "night": "2026-12-13",
+      "airports": [
+        "VIDN"
+      ],
+      "lowest_visibility": 800,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.0625,
+      "seen_dense": false,
+      "chance_dense": 0.0625,
+      "seen_loose": false,
+      "chance_loose": 0.0625
+    },
+    {
+      "url_id": "1797147432939036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-13T20:00:00+05:30",
+      "closes": "2026-12-14T11:00:00+05:30",
+      "night": "2026-12-13",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3333333333333333,
+      "seen_dense": true,
+      "chance_dense": 0.5555555555555556,
+      "seen_loose": true,
+      "chance_loose": 0.7777777777777778
+    },
+    {
+      "url_id": "1797147431888039",
+      "sender": "IMD-Chandigarh",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-13T20:00:00+05:30",
+      "closes": "2026-12-14T11:00:00+05:30",
+      "night": "2026-12-13",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 100,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.0,
+      "seen_dense": true,
+      "chance_dense": 0.0625,
+      "seen_loose": true,
+      "chance_loose": 0.0625
+    },
+    {
+      "url_id": "1797119264837039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-13T05:15:00+05:30",
+      "closes": "2026-12-13T08:15:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 800,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.125,
+      "seen_dense": false,
+      "chance_dense": 0.125,
+      "seen_loose": false,
+      "chance_loose": 0.125
+    },
+    {
+      "url_id": "1797095964996039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-12T22:44:00+05:30",
+      "closes": "2026-12-13T05:48:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 1000,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.06666666666666667,
+      "seen_dense": false,
+      "chance_dense": 0.06666666666666667,
+      "seen_loose": false,
+      "chance_loose": 0.06666666666666667
+    },
+    {
+      "url_id": "1797095868742039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-12T22:44:00+05:30",
+      "closes": "2026-12-13T01:44:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 2000,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.0,
+      "seen_dense": false,
+      "chance_dense": 0.0,
+      "seen_loose": false,
+      "chance_loose": 0.0
+    },
+    {
+      "url_id": "1797060975178039",
+      "sender": "IMD-Chandigarh",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-12T21:00:00+05:30",
+      "closes": "2026-12-13T10:00:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 800,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.0,
+      "seen_dense": false,
+      "chance_dense": 0.125,
+      "seen_loose": false,
+      "chance_loose": 0.125
+    },
+    {
+      "url_id": "1797034284012039",
+      "sender": "IMD-Chandigarh",
+      "event": "Cold Day condition with Dense Fog",
+      "opens": "2026-12-12T05:39:00+05:30",
+      "closes": "2026-12-12T08:39:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 100,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.0625,
+      "seen_dense": true,
+      "chance_dense": 0.0625,
+      "seen_loose": true,
+      "chance_loose": 0.0625
+    },
+    {
+      "url_id": "1797019685137039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-12T01:36:00+05:30",
+      "closes": "2026-12-12T04:36:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 3000,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.0625,
+      "seen_dense": false,
+      "chance_dense": 0.0625,
+      "seen_loose": false,
+      "chance_loose": 0.0625
+    },
+    {
+      "url_id": "1797013518696039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-11T23:53:00+05:30",
+      "closes": "2026-12-12T02:53:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 3000,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.0,
+      "seen_dense": false,
+      "chance_dense": 0.0,
+      "seen_loose": false,
+      "chance_loose": 0.0
+    },
+    {
+      "url_id": "1796969837621039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-11T21:05:00+05:30",
+      "closes": "2026-12-12T10:10:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 100,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.0625,
+      "seen_dense": true,
+      "chance_dense": 0.0625,
+      "seen_loose": true,
+      "chance_loose": 0.0625
+    },
+    {
+      "url_id": "1796107514979036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-02T01:04:00+05:30",
+      "closes": "2026-12-02T09:00:00+05:30",
+      "night": "2026-12-01",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 200,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.3684210526315789,
+      "seen_dense": false,
+      "chance_dense": 0.5789473684210527,
+      "seen_loose": true,
+      "chance_loose": 0.7368421052631579
+    },
+    {
+      "url_id": "1796085432555036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-01T06:02:00+05:30",
+      "closes": "2026-12-02T06:02:00+05:30",
+      "night": "2026-11-30",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3888888888888889,
+      "seen_dense": true,
+      "chance_dense": 0.6666666666666666,
+      "seen_loose": true,
+      "chance_loose": 0.8888888888888888
+    },
+    {
+      "url_id": "1796367963099036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-04T23:00:00+05:30",
+      "closes": "2026-12-05T09:00:00+05:30",
+      "night": "2026-12-04",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 50,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.3888888888888889,
+      "seen_dense": true,
+      "chance_dense": 0.5555555555555556,
+      "seen_loose": true,
+      "chance_loose": 0.7222222222222222
+    },
+    {
+      "url_id": "1796347303187036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-04T06:49:00+05:30",
+      "closes": "2026-12-04T09:49:00+05:30",
+      "night": "2026-12-03",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3157894736842105,
+      "seen_dense": true,
+      "chance_dense": 0.47368421052631576,
+      "seen_loose": true,
+      "chance_loose": 0.7368421052631579
+    },
+    {
+      "url_id": "1796410967755036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-05T00:29:00+05:30",
+      "closes": "2026-12-05T06:28:00+05:30",
+      "night": "2026-12-04",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 50,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.5263157894736842,
+      "seen_dense": true,
+      "chance_dense": 0.5263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.6842105263157895
+    },
+    {
+      "url_id": "1796454964962036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-05T22:00:00+05:30",
+      "closes": "2026-12-06T10:00:00+05:30",
+      "night": "2026-12-05",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 600,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.3888888888888889,
+      "seen_dense": false,
+      "chance_dense": 0.6111111111111112,
+      "seen_loose": false,
+      "chance_loose": 0.7777777777777778
+    },
+    {
+      "url_id": "1796454967789039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-05T22:00:00+05:30",
+      "closes": "2026-12-06T10:00:00+05:30",
+      "night": "2026-12-05",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 2500,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.125,
+      "seen_dense": false,
+      "chance_dense": 0.125,
+      "seen_loose": false,
+      "chance_loose": 0.125
+    },
+    {
+      "url_id": "1796452953205036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-04T22:00:00+05:30",
+      "closes": "2026-12-05T22:00:00+05:30",
+      "night": "2026-12-04",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 50,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.5,
+      "seen_dense": true,
+      "chance_dense": 0.6111111111111112,
+      "seen_loose": true,
+      "chance_loose": 0.8333333333333334
+    },
+    {
+      "url_id": "1796453299546039",
+      "sender": "IMD-Chandigarh",
+      "event": "Dense Fog",
+      "opens": "2026-12-04T22:00:00+05:30",
+      "closes": "2026-12-05T22:00:00+05:30",
+      "night": "2026-12-04",
+      "airports": [
+        "VICG"
+      ],
+      "lowest_visibility": 1200,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.11764705882352941,
+      "seen_dense": false,
+      "chance_dense": 0.11764705882352941,
+      "seen_loose": false,
+      "chance_loose": 0.11764705882352941
+    },
+    {
+      "url_id": "1796542072332036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-06T22:00:00+05:30",
+      "closes": "2026-12-07T10:00:00+05:30",
+      "night": "2026-12-06",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 300,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.3888888888888889,
+      "seen_dense": false,
+      "chance_dense": 0.6111111111111112,
+      "seen_loose": true,
+      "chance_loose": 0.7222222222222222
+    },
+    {
+      "url_id": "1796629558612036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-08T01:01:00+05:30",
+      "closes": "2026-12-08T08:00:00+05:30",
+      "night": "2026-12-07",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 1200,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.5789473684210527,
+      "seen_dense": false,
+      "chance_dense": 0.5789473684210527,
+      "seen_loose": false,
+      "chance_loose": 0.7894736842105263
+    },
+    {
+      "url_id": "1796715521772036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-08T22:05:00+05:30",
+      "closes": "2026-12-09T09:05:00+05:30",
+      "night": "2026-12-08",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 1500,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.6111111111111112,
+      "seen_dense": false,
+      "chance_dense": 0.6111111111111112,
+      "seen_loose": false,
+      "chance_loose": 0.7777777777777778
+    },
+    {
+      "url_id": "1796926593776036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-10T23:33:00+05:30",
+      "closes": "2026-12-11T05:33:00+05:30",
+      "night": "2026-12-10",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 1200,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.5555555555555556,
+      "seen_dense": false,
+      "chance_dense": 0.5555555555555556,
+      "seen_loose": false,
+      "chance_loose": 0.7222222222222222
+    },
+    {
+      "url_id": "1797001982063036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-11T20:41:00+05:30",
+      "closes": "2026-12-11T23:41:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VIAR"
+      ],
+      "lowest_visibility": 0,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.15789473684210525,
+      "seen_dense": true,
+      "chance_dense": 0.15789473684210525,
+      "seen_loose": true,
+      "chance_loose": 0.2631578947368421
+    },
+    {
+      "url_id": "1796969834811036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-11T21:05:00+05:30",
+      "closes": "2026-12-12T10:10:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3333333333333333,
+      "seen_dense": true,
+      "chance_dense": 0.5555555555555556,
+      "seen_loose": true,
+      "chance_loose": 0.7777777777777778
+    },
+    {
+      "url_id": "1797060972313036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-12T21:00:00+05:30",
+      "closes": "2026-12-13T10:00:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3333333333333333,
+      "seen_dense": true,
+      "chance_dense": 0.5555555555555556,
+      "seen_loose": true,
+      "chance_loose": 0.7777777777777778
+    },
+    {
+      "url_id": "1797034277721036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-12T05:31:00+05:30",
+      "closes": "2026-12-12T10:29:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3157894736842105,
+      "seen_dense": true,
+      "chance_dense": 0.5263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.7368421052631579
+    },
+    {
+      "url_id": "1797019679034036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-12T01:33:00+05:30",
+      "closes": "2026-12-12T06:31:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.21052631578947367,
+      "seen_dense": true,
+      "chance_dense": 0.5263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.7368421052631579
+    },
+    {
+      "url_id": "1797013513461036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-11T23:52:00+05:30",
+      "closes": "2026-12-12T02:52:00+05:30",
+      "night": "2026-12-11",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.3333333333333333,
+      "seen_dense": true,
+      "chance_dense": 0.3333333333333333,
+      "seen_loose": true,
+      "chance_loose": 0.3888888888888889
+    },
+    {
+      "url_id": "1797122466883009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-13T06:07:00+05:30",
+      "closes": "2026-12-13T09:07:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VIDN",
+        "VIPT"
+      ],
+      "lowest_visibility": 100,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.05263157894736842,
+      "seen_dense": true,
+      "chance_dense": 0.05263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.10526315789473684
+    },
+    {
+      "url_id": "1797119258518036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-13T05:10:00+05:30",
+      "closes": "2026-12-13T10:07:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.3157894736842105,
+      "seen_dense": true,
+      "chance_dense": 0.5263157894736842,
+      "seen_loose": true,
+      "chance_loose": 0.7368421052631579
+    },
+    {
+      "url_id": "1797095961808036",
+      "sender": "Punjab-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-12T22:42:00+05:30",
+      "closes": "2026-12-13T05:48:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.2222222222222222,
+      "seen_dense": true,
+      "chance_dense": 0.5,
+      "seen_loose": true,
+      "chance_loose": 0.6666666666666666
+    },
+    {
+      "url_id": "1797095865554036",
+      "sender": "IMD-Chandigarh",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-12T22:42:00+05:30",
+      "closes": "2026-12-13T01:42:00+05:30",
+      "night": "2026-12-12",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 0,
+      "limit": 50,
+      "seen_own": true,
+      "chance_own": 0.16666666666666666,
+      "seen_dense": true,
+      "chance_dense": 0.2222222222222222,
+      "seen_loose": true,
+      "chance_loose": 0.2777777777777778
+    }
+  ]
+}

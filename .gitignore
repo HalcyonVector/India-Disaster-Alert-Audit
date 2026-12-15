@@ -15,3 +15,6 @@ __pycache__/
 
 # Collected data lives on the data branch
 /data/
+
+# Downloads used by the analysis
+/cache/

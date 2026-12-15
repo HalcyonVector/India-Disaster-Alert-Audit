@@ -1,0 +1,231 @@
+"""Gather everything the dashboard shows into site/data.json.
+
+Run after warning_chain.py and fog.py: python analysis/build_site.py
+"""
+
+import json
+from collections import Counter
+from datetime import datetime, time
+from pathlib import Path
+
+import fog
+from sources import CACHE, load_reports
+from warning_chain import START, is_relay, load, relay_times, when
+
+# Two real warnings shown in full, chosen by hand.
+EXAMPLE_LATE = "1797034281638024"
+EXAMPLE_TWO_LANGUAGES = "1797204365562036"
+NIGHTS_AIRPORT = "VIAR"
+CELL = 0.5
+# Corrections and clearer names for airports as the weather archive lists them.
+AIRPORT_NAMES = {
+    "VIPT": "Pantnagar",
+    "VILD": "Ludhiana",
+    "VOBL": "Bengaluru",
+    "VOBG": "Bengaluru HAL",
+    "VIDN": "Dehradun",
+    "VIDP": "Delhi",
+}
+
+
+def state_name(sender):
+    return sender.rsplit("-", 1)[0].replace("-", " ")
+
+
+def local(value):
+    return value.astimezone(fog.IST).isoformat(timespec="minutes")
+
+
+def relay_points(rows):
+    """One compact entry per relay, with state and event names held once."""
+    relays = sorted((row for row in rows if is_relay(row)), key=lambda row: when(row["ref_sent"]))
+    states = sorted({state_name(row["sender"]) for row in relays})
+    events = sorted({row["info"][0]["event"] for row in relays})
+    points = []
+    for row in relays:
+        minutes, lost = relay_times(row)
+        points.append(
+            [
+                local(when(row["ref_sent"]))[:16],
+                round(minutes, 1),
+                None if lost is None else round(100 * lost),
+                states.index(state_name(row["sender"])),
+                events.index(row["info"][0]["event"]),
+            ]
+        )
+    return {"states": states, "events": events, "points": points}
+
+
+def example(rows, url_id):
+    row = next((row for row in rows if row["url_id"] == url_id), None)
+    if row is None:
+        return None
+    minutes, lost = relay_times(row)
+    return {
+        "state": state_name(row["sender"]),
+        "agency": row["ref_sender"],
+        "event": row["info"][0]["event"],
+        "issued": local(when(row["ref_sent"])),
+        "relayed": local(when(row["sent"])),
+        "expires": local(when(row["info"][0]["expires"])),
+        "minutes": round(minutes),
+        "lost_percent": round(100 * lost),
+        "instruction": row["info"][0]["instruction"],
+        "texts": [
+            {"language": block["language"], "text": block["headline"]} for block in row["info"]
+        ],
+    }
+
+
+def cells_of(rings):
+    """Half-degree squares a warned area touches: those on its edge and those inside it."""
+    touched = set()
+    for ring in rings:
+        touched |= {(int(lon // CELL), int(lat // CELL)) for lon, lat in ring}
+        columns = [int(lon // CELL) for lon, _ in ring]
+        lines = [int(lat // CELL) for _, lat in ring]
+        for column in range(min(columns), max(columns) + 1):
+            for line in range(min(lines), max(lines) + 1):
+                if (column, line) not in touched and fog.inside(
+                    (column + 0.5) * CELL, (line + 0.5) * CELL, ring
+                ):
+                    touched.add((column, line))
+    return touched
+
+
+def warned_cells(rows):
+    """[[column, line, warnings, fog warnings]] over all warned areas."""
+    uses, fog_uses = Counter(), Counter()
+    for row in rows:
+        if row["polygon_hash"]:
+            uses[row["polygon_hash"]] += 1
+            fog_uses[row["polygon_hash"]] += "fog" in row["info"][0]["event"].lower()
+    total, foggy = Counter(), Counter()
+    for digest, count in uses.items():
+        for cell in cells_of(fog.load_rings(digest)):
+            total[cell] += count
+            foggy[cell] += fog_uses[digest]
+    return [[*cell, total[cell], foggy[cell]] for cell in sorted(total)]
+
+
+def airport_places(stations, fog_result):
+    """[[name, lon, lat, nights under 200 m, of which unwarned]] for every airport."""
+    nights = {
+        name: (item["fog_nights"], item["fog_nights"] - item["warned"])
+        for name, item in fog_result["missed_fog"].items()
+    }
+    nights |= {
+        name: (count, count)
+        for name, count in fog_result["fog_nights_at_airports_never_in_an_alert"].items()
+    }
+    return [
+        [
+            AIRPORT_NAMES.get(name, place["name"]),
+            round(place["lon"], 2),
+            round(place["lat"], 2),
+            *nights.get(name, (0, 0)),
+        ]
+        for name, place in stations.items()
+    ]
+
+
+def night_rows(rows, station, last_time):
+    """Visibility and alerts in force at one airport, for each noon-to-noon night."""
+    airport = fog.Airport(load_reports(NIGHTS_AIRPORT))
+    alerts = [
+        row
+        for row in rows
+        if "fog" in row["info"][0]["event"].lower()
+        and row["polygon_hash"]
+        and any(
+            fog.inside(station["lon"], station["lat"], ring)
+            for ring in fog.load_rings(row["polygon_hash"])
+        )
+    ]
+    result = []
+    night = START.date()
+    while True:
+        begins = datetime.combine(night, time(12), fog.IST)
+        ends = begins + fog.DAY
+        if ends > last_time:
+            return result
+
+        def hours(moment, begins=begins):
+            return round((moment - begins).total_seconds() / 3600, 2)
+
+        readings = [
+            [hours(moment), metres]
+            for moment, metres in zip(airport.times, airport.metres)
+            if begins <= moment < ends and metres < fog.LOOSE
+        ]
+        in_force = []
+        for row in alerts:
+            opens, closes = fog.window(row)
+            opens = max(opens, when(row["sent"]))
+            if opens < ends and closes > begins and opens < closes:
+                in_force.append([max(hours(opens), 0), min(hours(closes), 24)])
+        result.append({"night": night.isoformat(), "readings": readings, "alerts": sorted(in_force)})
+        night += fog.DAY
+
+
+def main():
+    chain = json.loads(Path("results/warning_chain.json").read_text(encoding="utf-8"))
+    fog_result = json.loads(Path("results/fog.json").read_text(encoding="utf-8"))
+    stations = json.loads((CACHE / "stations.json").read_text(encoding="utf-8"))
+    rows = [row for row in load("data") if when(row["ref_sent"] or row["sent"]) >= START]
+    delays = chain["relay_delay"]["by_state"]
+    script = chain["no_indian_script"]["by_state"]
+    not_relayed = chain["not_relayed"]["by_state"]
+    names = {state_name(name) for name in (*delays, *script)} | set(not_relayed)
+    by_name = lambda table: {state_name(key): value for key, value in table.items()}  # noqa: E731
+    delays, script = by_name(delays), by_name(script)
+
+    data = {
+        "as_of": chain["as_of"],
+        "from": chain["from"],
+        "newest": local(max(when(row["sent"]) for row in rows)),
+        "warnings": chain["warnings"],
+        "relay": chain["relay_delay"]["all"],
+        "relays": relay_points(rows),
+        "slowest": chain["relay_delay"]["slowest"],
+        "states": [
+            {
+                "name": name,
+                "delay": delays.get(name),
+                "not_relayed": not_relayed.get(name),
+                "no_script": script.get(name),
+            }
+            for name in sorted(names - {"Unknown"})
+        ],
+        "not_relayed": chain["not_relayed"]["all"],
+        "no_script": chain["no_indian_script"]["all"],
+        "instruction": chain["instruction_field"],
+        "late": example(load("data"), EXAMPLE_LATE),
+        "two_languages": example(load("data"), EXAMPLE_TWO_LANGUAGES),
+        "fog": {
+            key: fog_result[key]
+            for key in (
+                "fog_alerts",
+                "scored",
+                "to",
+                "dense_alerts_under_200m",
+                "very_dense_alerts_under_200m",
+                "very_dense_alerts_under_50m",
+            )
+        },
+        "amritsar": {
+            **fog_result["missed_fog"].get(NIGHTS_AIRPORT, {}),
+            "nights": night_rows(rows, stations[NIGHTS_AIRPORT], when(fog_result["to"])),
+        },
+        "cell_degrees": CELL,
+        "cells": warned_cells(rows),
+        "airports": airport_places(stations, fog_result),
+    }
+    out = Path("site/data.json")
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print(f"{out}: {out.stat().st_size / 1024:.0f} KB")
+
+
+if __name__ == "__main__":
+    main()

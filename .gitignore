@@ -12,3 +12,6 @@ __pycache__/
 .venv/
 .env
 .claude/
+
+# Collected data lives on the data branch
+/data/

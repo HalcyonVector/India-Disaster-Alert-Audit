@@ -1,0 +1,19 @@
+import {StrictMode} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Theme} from '@astryxdesign/core/theme';
+import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
+import {forecastTheme} from './themes/forecast/forecast.js';
+import './themes/forecast/forecast.css';
+import '@fontsource-variable/anek-latin';
+import '@fontsource-variable/anek-gurmukhi';
+import './styles.css';
+import App from './App';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Theme theme={forecastTheme} mode="system">
+      <App />
+    </Theme>
+  </StrictMode>,
+);

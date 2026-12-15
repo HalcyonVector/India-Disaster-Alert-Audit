@@ -1,4 +1,4 @@
-"""Gather everything the dashboard shows into site/data.json.
+"""Gather everything the dashboard shows into web/public/data.json.
 
 Run after warning_chain.py and fog.py: python analysis/build_site.py
 """
@@ -47,7 +47,7 @@ def relay_points(rows):
         points.append(
             [
                 local(when(row["ref_sent"]))[:16],
-                round(minutes, 1),
+                round(minutes, 2),
                 None if lost is None else round(100 * lost),
                 states.index(state_name(row["sender"])),
                 events.index(row["info"][0]["event"]),
@@ -118,15 +118,15 @@ def airport_places(stations, fog_result):
         name: (count, count)
         for name, count in fog_result["fog_nights_at_airports_never_in_an_alert"].items()
     }
-    return [
-        [
-            AIRPORT_NAMES.get(name, place["name"]),
-            round(place["lon"], 2),
-            round(place["lat"], 2),
-            *nights.get(name, (0, 0)),
-        ]
-        for name, place in stations.items()
-    ]
+    # The archive lists a few airports under two codes, so the one with more fog nights is kept.
+    places = {}
+    for code, place in stations.items():
+        name = AIRPORT_NAMES.get(code, place["name"])
+        spot = (name, round(place["lon"], 1), round(place["lat"], 1))
+        row = [name, round(place["lon"], 2), round(place["lat"], 2), *nights.get(code, (0, 0))]
+        if spot not in places or row[3] > places[spot][3]:
+            places[spot] = row
+    return list(places.values())
 
 
 def night_rows(rows, station, last_time):
@@ -221,7 +221,7 @@ def main():
         "cells": warned_cells(rows),
         "airports": airport_places(stations, fog_result),
     }
-    out = Path("site/data.json")
+    out = Path("web/public/data.json")
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"{out}: {out.stat().st_size / 1024:.0f} KB")

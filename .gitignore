@@ -20,4 +20,10 @@ __pycache__/
 /cache/
 
 # Built by analysis/build_site.py
-/site/data.json
+/web/public/data.json
+
+# Web build, and notes the component library writes for coding tools
+node_modules/
+/web/dist/
+/web/AGENTS.md
+/web/GEMINI.md

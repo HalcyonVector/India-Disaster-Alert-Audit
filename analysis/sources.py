@@ -7,6 +7,7 @@ Everything is kept in cache/, so later runs fetch only what is new.
 import csv
 import io
 import json
+import os
 import tarfile
 import time
 from datetime import datetime, timedelta, timezone
@@ -30,16 +31,20 @@ def fetch_polygons(client, cache=CACHE):
     folder.mkdir(parents=True, exist_ok=True)
     done_file = cache / "archives_read.txt"
     done = set(done_file.read_text().split()) if done_file.exists() else set()
-    for release in client.get(RELEASES, params={"per_page": 100}).raise_for_status().json():
+    # GitHub allows few anonymous requests, so a token is used where there is one.
+    token = os.environ.get("GH_TOKEN")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+
+    def listing(url, page=1):
+        params = {"per_page": 100, "page": page}
+        return client.get(url, params=params, headers=headers).raise_for_status().json()
+
+    for release in listing(RELEASES):
         if not release["tag_name"].startswith("raw-"):
             continue
         page = 1
         while True:
-            assets = (
-                client.get(release["assets_url"], params={"per_page": 100, "page": page})
-                .raise_for_status()
-                .json()
-            )
+            assets = listing(release["assets_url"], page)
             for asset in assets:
                 if asset["name"] in done:
                     continue

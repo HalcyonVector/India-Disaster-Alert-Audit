@@ -9,12 +9,13 @@ import {FogNight} from './FogNight';
 import {FogScores, Nights} from './Fog';
 import {FogMap} from './FogMap';
 import {Footer} from './Footer';
+import {RainDays, RainScores} from './Rain';
 import {Relays} from './Relays';
 import {Advice, LateWarning, States, Wording} from './Warnings';
 import type {Results} from './data';
 import {forecastTheme} from './themes/forecast/forecast.js';
 
-const SECTIONS = [['#relays', 'Delays'], ['#states', 'States'], ['#words', 'Wording'], ['#fog', 'Fog'], ['#map', 'Map']];
+const SECTIONS = [['#relays', 'Delays'], ['#states', 'States'], ['#words', 'Wording'], ['#rain', 'Rain'], ['#fog', 'Fog'], ['#map', 'Map']];
 
 /** The page runs from night to morning and back, and the theme's two modes are those two kinds of light. */
 const Light = ({of, children}: {of: 'night' | 'morning'; children: ReactNode}) => (
@@ -69,6 +70,8 @@ export default function App() {
           </Light>
           <VStack className="dusk" aria-hidden="true" />
           <Light of="night">
+            <RainDays data={data} />
+            <RainScores data={data} />
             <FogScores data={data} />
             <Nights data={data} />
             <FogMap data={data} />

@@ -1,14 +1,19 @@
 """Gather everything the dashboard shows into web/public/data.json.
 
-Run after warning_chain.py and fog.py: python analysis/build_site.py
+Run after warning_chain.py, fog.py and rain.py: python analysis/build_site.py
 """
 
 import json
 from collections import Counter
 from datetime import datetime, time
+from itertools import groupby
 from pathlib import Path
 
+import numpy as np
+
 import fog
+import rain
+from rainfall import DEGREES, NORTH, SHAPE, WEST, Rainfall, cells_inside
 from sources import CACHE, load_reports
 from warning_chain import START, is_relay, load, relay_times, when
 
@@ -17,6 +22,11 @@ EXAMPLE_LATE = "1797034281638024"
 EXAMPLE_TWO_LANGUAGES = "1797204365562036"
 NIGHTS_AIRPORT = "VIAR"
 CELL = 0.5
+# The rain map joins two satellite cells each way and keeps the latest month.
+JOIN = 2
+RAIN_DAYS = 30
+# Daily rain classes, mostly the India Meteorological Department's, in millimetres.
+RAIN_CLASSES = (0.5, 2.5, 7.5, 15.6, 35.5, 64.5, 115.6)
 # Corrections and clearer names for airports as the weather archive lists them.
 AIRPORT_NAMES = {
     "VIPT": "Pantnagar",
@@ -168,9 +178,70 @@ def night_rows(rows, station, last_time):
         night += fog.DAY
 
 
+def pack(values):
+    """Runs of equal classes as a letter and a count: a12bc3."""
+    runs = ((chr(97 + int(value)), len(list(run))) for value, run in groupby(values.ravel()))
+    return "".join(letter + (str(count) if count > 1 else "") for letter, count in runs)
+
+
+def joined(grid, how):
+    rows, columns = SHAPE[0] // JOIN, SHAPE[1] // JOIN
+    blocks = grid[: rows * JOIN, : columns * JOIN].reshape(rows, JOIN, columns, JOIN)
+    return how(blocks, axis=(1, 3))
+
+
+def rain_map(rows, rain_result):
+    """Daily rain over India with the areas under a rain or thunder alert, and the heavy spots."""
+    rainfall = Rainfall.load()
+    alerts = [row for row in rows if rain.kind_of(row) and row["msg_type"] != "Cancel"]
+    everywhere = tuple(index.ravel() for index in np.indices(SHAPE))
+    areas = {
+        digest: cells_inside(fog.load_rings(digest))
+        for digest in {row["polygon_hash"] for row in alerts if row["polygon_hash"]}
+    }
+    heavy = {}
+    for place in rain_result["heavy_rain"]["places"]:
+        heavy.setdefault(place["day_ending"], []).append(
+            [place["lon"], place["lat"], place["millimetres"], int(place["warned"])]
+        )
+    days = []
+    begins = datetime.combine(START.date(), time(8, 30), fog.IST)
+    while begins + fog.DAY <= rainfall.ends:
+        ends = begins + fog.DAY
+        totals = rainfall.totals(everywhere, begins, ends)
+        if totals is not None:
+            warned = np.zeros(SHAPE, dtype=bool)
+            count = 0
+            for row in alerts:
+                opens, closes = fog.window(row)
+                if max(opens, when(row["sent"])) < ends and closes > begins:
+                    count += 1
+                    if areas.get(row["polygon_hash"]):
+                        warned[areas[row["polygon_hash"]]] = True
+            days.append(
+                {
+                    "ends": ends.date().isoformat(),
+                    "rain": pack(np.digitize(joined(totals.reshape(SHAPE), np.mean), RAIN_CLASSES)),
+                    "warned": pack(joined(warned, np.max)),
+                    "alerts": count,
+                    "heavy": heavy.get(ends.date().isoformat(), []),
+                }
+            )
+        begins = ends
+    return {
+        "west": WEST,
+        "north": NORTH,
+        "cell": round(DEGREES * JOIN, 2),
+        "rows": SHAPE[0] // JOIN,
+        "columns": SHAPE[1] // JOIN,
+        "days": days[-RAIN_DAYS:],
+    }
+
+
 def main():
     chain = json.loads(Path("results/warning_chain.json").read_text(encoding="utf-8"))
     fog_result = json.loads(Path("results/fog.json").read_text(encoding="utf-8"))
+    rain_result = json.loads(Path("results/rain.json").read_text(encoding="utf-8"))
     stations = json.loads((CACHE / "stations.json").read_text(encoding="utf-8"))
     rows = [row for row in load("data") if when(row["ref_sent"] or row["sent"]) >= START]
     delays = chain["relay_delay"]["by_state"]
@@ -216,6 +287,16 @@ def main():
         "amritsar": {
             **fog_result["missed_fog"].get(NIGHTS_AIRPORT, {}),
             "nights": night_rows(rows, stations[NIGHTS_AIRPORT], when(fog_result["to"])),
+        },
+        "rain": {
+            "to": rain_result["rain_to"],
+            "rain": rain_result["rain"],
+            "thunder": rain_result["thunder"],
+            "heavy": {
+                key: value for key, value in rain_result["heavy_rain"].items() if key != "places"
+            },
+            "check": rain_result["satellite_check"],
+            "map": rain_map(rows, rain_result),
         },
         "cell_degrees": CELL,
         "cells": warned_cells(rows),

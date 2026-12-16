@@ -25,7 +25,6 @@ export type Example = {
 };
 export type FogScore = {
   alerts: number;
-  nights: number;
   seen: number;
   seen_percent: number;
   seen_interval: [number, number];
@@ -33,6 +32,12 @@ export type FogScore = {
   gap_points: number;
   gap_interval: [number, number];
 };
+type RainGroup = {alerts: number; 'rain_over_2.5mm': FogScore | null; already_raining: Share};
+/** Longitude, latitude, millimetres, and 1 if a rain or thunder alert covered it. */
+export type HeavySpot = [number, number, number, 0 | 1];
+/** A day ending 08:30 Indian time. Its grids are packed as a letter and a count for each run of equal cells. */
+export type RainDay = {ends: string; rain: string; warned: string; alerts: number; heavy: HeavySpot[]};
+export type RainMap = {west: number; north: number; cell: number; rows: number; columns: number; days: RainDay[]};
 export type Slow = {state: string; event: string; issued: string; relayed: string; minutes: number; url_id: string};
 export type Results = {
   from: string;
@@ -52,6 +57,14 @@ export type Results = {
     dense_alerts_under_200m: FogScore | null;
     very_dense_alerts_under_200m: FogScore | null;
     very_dense_alerts_under_50m: FogScore | null;
+  };
+  rain: {
+    to: string;
+    rain: RainGroup;
+    thunder: RainGroup & {thunder_at_airport: FogScore | null};
+    heavy: {days: number; cells: number; warned: Share};
+    check: {airport_reported_when_satellite_wet: Share; satellite_wet_when_airport_reported: Share};
+    map: RainMap;
   };
   amritsar: {fog_nights: number; warned: number; nights: Night[]};
   cell_degrees: number;
@@ -92,4 +105,13 @@ export function fogIn({readings, alerts}: Night) {
   const foggy = readings.filter(([, metres]) => metres < 200).map(([hour]) => hour);
   const isWarned = (hour: number) => alerts.some(([from, to]) => from <= hour && hour <= to);
   return {foggy, isWarned, isMissed: foggy.length > 0 && !foggy.some(isWarned)};
+}
+
+/** Opens a packed grid: "a12bc3" is twelve 0s, one 1 and three 2s. */
+export function unpack(packed: string) {
+  const runs = [...packed.matchAll(/([a-h])(\d*)/g)].map(([, letter, count]) => [letter.charCodeAt(0) - 97, Number(count || 1)]);
+  const cells = new Uint8Array(runs.reduce((sum, [, count]) => sum + count, 0));
+  let at = 0;
+  for (const [level, count] of runs) cells.fill(level, at, (at += count));
+  return cells;
 }

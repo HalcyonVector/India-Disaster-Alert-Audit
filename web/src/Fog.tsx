@@ -20,8 +20,8 @@ export function FogScores({data}: {data: Results}) {
           {fog.scored} of {fog.fog_alerts} fog alerts covered an airport that could judge them. Fog counts as seen if visibility there fell below 200 m while the alert was valid. One clear airport does not prove the rest of the area was clear.
         </Text>
       </VStack>
-      {very && <Score name="Very dense fog" score={very} />}
-      {dense && <Score name="Dense fog" score={dense} />}
+      {very && <Score name="Very dense fog" what="fog was seen" score={very} />}
+      {dense && <Score name="Dense fog" what="fog was seen" score={dense} />}
       {strict && (
         <Text as="p" display="block" color="secondary" className="aside">
           Very dense fog officially means under 50 m. By that stricter limit {strict.seen} of {strict.alerts} were right, against about {Math.round((strict.chance_percent / 100) * strict.alerts)} by luck{strict.gap_interval[0] > 0 ? '' : ', and the gap is not yet certain'}.
@@ -32,7 +32,7 @@ export function FogScores({data}: {data: Results}) {
 }
 
 /** One lamp per alert, lit if fog was seen, against the number that luck would light. */
-function Score({name, score}: {name: string; score: FogScore}) {
+export function Score({name, what, score}: {name: string; what: string; score: FogScore}) {
   const frame = useFrame();
   const pitch = Math.min(frame.width / score.alerts, 44);
   const radius = Math.min(pitch * 0.36, 13);
@@ -44,12 +44,12 @@ function Score({name, score}: {name: string; score: FogScore}) {
     <VStack className="score">
       <VStack>
         <Text className="score-figure">{score.seen} of {score.alerts}</Text>
-        <Text as="p" display="block" color="secondary">{name} alerts where fog was seen. {isClear ? 'More than luck would explain.' : 'Too close to luck to call.'}</Text>
+        <Text as="p" display="block" color="secondary">{name} alerts where {what}. {isClear ? 'More than luck would explain.' : 'Too close to luck to call.'}</Text>
       </VStack>
       <VStack ref={frame.ref}>
         {frame.width > 0 && (
-          <svg width={frame.width} height={118} className="plot" role="img" aria-label={`${score.seen} of ${score.alerts} alerts saw fog. Luck alone would give about ${Math.round(luck)}.`}>
-            <text x={luck * pitch + (isCrowded ? -8 : 8)} y={14} textAnchor={isCrowded ? 'end' : 'start'} className="strong">Luck alone: about {Math.round(luck)}</text>
+          <svg width={frame.width} height={118} className="plot" role="img" aria-label={`${score.seen} of ${score.alerts} alerts came true. Luck alone would give about ${Math.round(luck)}.`}>
+            <text x={luck * pitch + (isCrowded ? -8 : 8)} y={14} textAnchor={isCrowded ? 'end' : 'start'} className="strong">Luck alone: {luck < 1 ? 'under 1' : `about ${Math.round(luck)}`}</text>
             {Array.from({length: score.alerts}, (_, index) => (
               <g key={index}>
                 {index < score.seen && <circle cx={(index + 0.5) * pitch} cy={54} r={radius * 2.2} fill="url(#glow-lamp)" />}

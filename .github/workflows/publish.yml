@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -49,8 +49,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python analysis/sources.py
+          python analysis/rainfall.py
           python analysis/warning_chain.py
           python analysis/fog.py
+          python analysis/rain.py
           python analysis/build_site.py
 
       - uses: actions/setup-node@v5

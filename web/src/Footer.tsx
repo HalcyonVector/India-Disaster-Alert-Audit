@@ -29,6 +29,7 @@ export function Footer({data}: {data: Results | null}) {
             <Heading level={2} className="footer-title">Data</Heading>
             <Line><Out href="https://sachet.ndma.gov.in/">NDMA SACHET</Out>: official alerts and warned areas</Line>
             <Line><Out href="https://mesonet.agron.iastate.edu/request/download.phtml">Iowa Environmental Mesonet</Out>: airport weather reports</Line>
+            <Line><Out href="https://gpm.nasa.gov/data/imerg">NASA IMERG</Out>: satellite rain estimates, as archived by the Mesonet</Line>
             <Line><Out href="https://github.com/shrinivas-sn/india-disaster-alerts-api">India Disaster Alerts API</Out>: IDs of alerts from before collection began</Line>
           </VStack>
           <VStack gap={3}>
@@ -36,7 +37,7 @@ export function Footer({data}: {data: Results | null}) {
             <Line><Out href="https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html">Common Alerting Protocol 1.2</Out>: the format of every alert</Line>
             <Line><Out href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST handbook, confidence intervals</Out>: the interval used for shares</Line>
             <Line><Out href="https://en.wikipedia.org/wiki/Visibility">Visibility and the Koschmieder equation</Out>: how the runway lights fade</Line>
-            <Line><Out href={`${REPOSITORY}/blob/main/docs/fog_method.md`}>Fog scoring rules</Out>: fixed before any alert was scored</Line>
+            <Line><Out href={`${REPOSITORY}/blob/main/docs/fog_method.md`}>Fog</Out> and <Out href={`${REPOSITORY}/blob/main/docs/rain_method.md`}>rain scoring rules</Out>: fixed before any alert was scored</Line>
           </VStack>
         </VStack>
         <VStack className="footer-bar">

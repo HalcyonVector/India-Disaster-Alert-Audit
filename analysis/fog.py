@@ -138,14 +138,14 @@ def score_alerts(alerts, covers, airports, last_time):
     return scored
 
 
-def compare(scored, name, seed=1):
+def compare(scored, name, seed=1, group="night"):
     """Observed rate, chance rate and their gap, with intervals from resampled nights."""
     usable = [item for item in scored if item[f"chance_{name}"] is not None]
     if not usable:
         return None
     nights = {}
     for item in usable:
-        nights.setdefault(item["night"], []).append(
+        nights.setdefault(item[group], []).append(
             (item[f"seen_{name}"], item[f"chance_{name}"])
         )
 
@@ -166,8 +166,8 @@ def compare(scored, name, seed=1):
     seen, expected, gap = rates(groups)
     return {
         "alerts": len(usable),
-        "nights": len(groups),
-        "seen": sum(item[f"seen_{name}"] for item in usable),
+        f"{group}s": len(groups),
+        "seen": round(sum(item[f"seen_{name}"] for item in usable)),
         "seen_percent": round(100 * seen, 1),
         "seen_interval": interval(0),
         "chance_percent": round(100 * expected, 1),

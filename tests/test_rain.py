@@ -1,6 +1,7 @@
 import io
 from datetime import datetime, timedelta, timezone
 
+import httpx
 import numpy as np
 import pytest
 from PIL import Image
@@ -169,3 +170,19 @@ def test_heavy_rain_marks_warned_cells(monkeypatch):
     assert result["cells"] == 2
     assert [place["warned"] for place in result["places"]] == [True, False]
     assert {place["millimetres"] for place in result["places"]} == {79}
+
+
+def test_dropped_connection_is_tried_again(monkeypatch):
+    monkeypatch.setattr(rainfall.time, "sleep", lambda seconds: None)
+    replies = [httpx.RemoteProtocolError("dropped"), httpx.Response(503), httpx.Response(200, text="ok")]
+
+    def answer(request):
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    with httpx.Client(transport=httpx.MockTransport(answer)) as client:
+        assert rainfall.get(client, "https://example.org").text == "ok"
+    with httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(404))) as client:
+        assert rainfall.get(client, "https://example.org") is None

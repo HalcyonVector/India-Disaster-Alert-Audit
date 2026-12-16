@@ -19,7 +19,8 @@ ARCHIVE = "https://mesonet.agron.iastate.edu/archive/data/{0:%Y/%m/%d}/GIS/imerg
 DAY = timedelta(days=1)
 SLOT = timedelta(minutes=30)
 SLOTS = 48
-PAUSE = 0.2
+PAUSE = 0.5
+RETRY_WAITS = (10, 30, 60, 120)
 # Cells of 0.1 degrees, counted from 180 W and 90 N. The slice covers 67-98.5 E and 6-38 N.
 DEGREES = 0.1
 WEST, NORTH = 67.0, 38.0
@@ -42,10 +43,24 @@ def read_image(content):
         return np.asarray(image, dtype=np.uint8)[ROWS, COLUMNS]
 
 
+def get(client, url):
+    """One file, or None if the archive does not have it. Dropped connections are tried again."""
+    for wait in (*RETRY_WAITS, None):
+        try:
+            reply = client.get(url)
+            if reply.status_code == 404:
+                return None
+            return reply.raise_for_status()
+        except httpx.HTTPError:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
 def is_late_run(client, day):
     """Is the whole day in the more complete "Late" version? The last half hour settles it."""
-    reply = client.get(ARCHIVE.format(day + DAY - SLOT) + ".json")
-    return reply.status_code == 200 and reply.json()["source"] in ("L", "F")
+    reply = get(client, ARCHIVE.format(day + DAY - SLOT) + ".json")
+    return reply is not None and reply.json()["source"] in ("L", "F")
 
 
 def fetch_day(client, day):
@@ -53,9 +68,9 @@ def fetch_day(client, day):
     grid = np.full((SLOTS, *SHAPE), MISSING, dtype=np.uint8)
     for slot in range(SLOTS):
         time.sleep(PAUSE)
-        reply = client.get(ARCHIVE.format(day + slot * SLOT) + ".png")
-        if reply.status_code != 404:
-            grid[slot] = read_image(reply.raise_for_status().content)
+        reply = get(client, ARCHIVE.format(day + slot * SLOT) + ".png")
+        if reply is not None:
+            grid[slot] = read_image(reply.content)
     return grid
 
 

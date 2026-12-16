@@ -2,9 +2,15 @@
 
 When the India Meteorological Department warns of dense fog or a storm, the alert usually passes through a state disaster authority before it is reissued to the public. This project asks how well that chain works. It archives the official alerts on India's national SACHET feed, pairs each state update with the agency alert it came from, and measures how long the relay took, which alerts were never relayed, whether the text is in an Indian script, and whether it says what to do. It then checks dense fog alerts against the visibility reported at airports inside the warned area.
 
-Built with Python (httpx, lxml) on NDMA's public SACHET feed and airport weather reports, collected with GitHub Actions.
+Built with Python (httpx, lxml) on NDMA's public SACHET feed and airport weather reports, collected with GitHub Actions, and explored through a React and Astryx page.
 
 > **What it's for:** seeing where an official warning loses time or usefulness between the agency that issues it and the person who reads it.
+
+**Live demo:** [halcyonvector.github.io/India-Disaster-Alert-Audit](https://halcyonvector.github.io/India-Disaster-Alert-Audit/)
+
+![Runway approach lights at Amritsar in thickening fog, with the reported visibility of 350 m and a timeline showing dense fog from 21:00 and a fog alert only from about 07:00](docs/screenshots/fog-night.png)
+
+![Warnings drawn as lamps by hour issued and relay delay, most under 15 minutes and 18 in red above one hour, the longest at 17 hours in Haryana](docs/screenshots/relay-delays.png)
 
 ---
 
@@ -67,6 +73,14 @@ Full output: [results/fog.json](results/fog.json).
 - **Fog check** against airport visibility, compared with the same airports and hours on other days.
 - **Small groups are held back.** States with fewer than 20 warnings are not listed.
 
+### Dashboard
+
+- **Replay a fog night at Amritsar.** Choose a night and move through it. The runway lights fade with the visibility the airport reported, and the timeline shows when an alert was in force.
+- **Every relay by hour and delay**, with a state filter that is kept in the address.
+- **One mark per warning** for missing relays and for advice, so the counts can be checked by eye.
+- **Fog scores beside chance**, with their intervals, and a map of airports where visibility fell with no fog alert.
+- **The slowest relays, the fog nights and the map can also be read as tables.**
+
 ---
 
 ## Data Source
@@ -95,6 +109,7 @@ Collected data is on the [data branch](https://github.com/HalcyonVector/India-Di
 | Collection and parsing | Python 3.12, httpx, lxml |
 | Analysis | Python standard library |
 | Tests | pytest |
+| Dashboard | React 19, TypeScript, Vite, Astryx, SVG and WebGL |
 | Scheduling | GitHub Actions |
 
 ---
@@ -103,6 +118,7 @@ Collected data is on the [data branch](https://github.com/HalcyonVector/India-Di
 
 - Python 3.12 or later
 - Git
+- Node.js 22 or later, for the dashboard
 
 ---
 
@@ -120,6 +136,15 @@ python analysis/warning_chain.py
 # Download polygons and airport reports, then score the fog alerts
 python analysis/sources.py
 python analysis/fog.py
+```
+
+To open the dashboard locally:
+
+```bash
+python analysis/build_site.py
+cd web
+npm install
+npm run dev
 ```
 
 To collect the latest alerts yourself:
@@ -142,6 +167,8 @@ analysis/
   warning_chain.py   Relay delay, missing relays, language and advice
   sources.py         Polygon and airport report downloads
   fog.py             Fog alerts against airport visibility
+  build_site.py      Dashboard data from the results
+web/src/             Dashboard: one file per section, theme in themes/
 docs/fog_method.md   Fog scoring rules, fixed in advance
 results/             Analysis output
 tests/               Tests and saved SACHET responses
@@ -155,6 +182,7 @@ tests/               Tests and saved SACHET responses
 2. New and recent alerts are downloaded with their polygons. Identical polygons are stored once.
 3. Raw files go to a monthly release. Parsed alerts and the run log go to the `data` branch.
 4. The analysis reads the latest version of each warning and writes `results/`.
+5. A second workflow, scheduled nightly, repeats the analysis on the newest data and publishes the dashboard to GitHub Pages as static files.
 
 ---
 
@@ -193,7 +221,6 @@ pytest
 - Extend the fog check over the full winter.
 - Test whether warnings stop at state borders when the hazard does not.
 - Check heavy rain alerts against satellite rainfall.
-- A dashboard for exploring the results by state.
 
 ---
 

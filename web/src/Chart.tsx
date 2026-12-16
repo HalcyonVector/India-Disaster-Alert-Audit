@@ -62,20 +62,3 @@ function TipBox({tip, width}: {tip: Tip; width: number}) {
     </VStack>
   );
 }
-
-type Key = [kind: 'late' | 'mark' | 'blue' | 'band' | 'wash', shape: 'dot' | 'block', label: string];
-
-export function Legend({items}: {items: Key[]}) {
-  return (
-    <VStack as="ul" className="legend">
-      {items.map(([kind, shape, label]) => (
-        <VStack as="li" key={label} className="legend-item">
-          <svg width="12" height="12" aria-hidden="true">
-            <rect width="12" height="12" rx={shape === 'dot' ? 6 : 3} className={`is-${kind}`} />
-          </svg>
-          <Text size="sm" color="secondary">{label}</Text>
-        </VStack>
-      ))}
-    </VStack>
-  );
-}

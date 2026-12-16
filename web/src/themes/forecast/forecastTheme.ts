@@ -1,36 +1,47 @@
 import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
-/** Cool greys with one weather blue. The vermilion is kept for warning time or cover that was lost. */
+/**
+ * An airfield from fog at night to fog in the morning. Dark mode is the night and light mode the morning.
+ * Lamp colours come from runway lighting: warm white along the way, red where it ends.
+ */
 export const forecastTheme = defineTheme({
   name: 'forecast',
   extends: neutralTheme,
   typography: {
-    scale: {base: 17, ratio: 1.2},
+    scale: {base: 18, ratio: 1.2},
     body: {family: 'Anek Latin Variable', fallbacks: "'Anek Gurmukhi Variable', ui-sans-serif, system-ui, sans-serif"},
     heading: {family: 'Anek Latin Variable', fallbacks: 'ui-sans-serif, system-ui, sans-serif'},
   },
   tokens: {
-    '--color-background-body': ['#f5f6f6', '#101213'],
-    '--color-background-surface': ['#ffffff', '#17191b'],
-    '--color-background-card': ['#ffffff', '#17191b'],
-    '--color-background-popover': ['#ffffff', '#1f2224'],
-    '--color-background-muted': ['#eceeef', '#22262a'],
-    '--color-text-primary': ['#1b1e20', '#eceeef'],
-    '--color-text-secondary': ['#555c61', '#a2aaaf'],
-    '--color-text-accent': ['#1f6fb2', '#6aabe0'],
-    '--color-accent': ['#1f6fb2', '#4b96d6'],
-    '--color-border': ['#e1e4e5', '#2b2f32'],
-    '--color-border-emphasized': ['#8f999e', '#7d868c'],
-    '--radius-inner': '3px',
-    '--radius-element': '6px',
-    '--radius-container': '8px',
+    '--color-background-body': ['#d9e1e4', '#0d161d'],
+    '--color-background-surface': ['#e6ecee', '#16232c'],
+    '--color-background-card': ['#e6ecee', '#16232c'],
+    '--color-background-popover': ['#eef2f3', '#1a2933'],
+    '--color-background-muted': ['#c8d3d8', '#1d2d38'],
+    '--color-text-primary': ['#12202a', '#edf2f3'],
+    '--color-text-secondary': ['#3f505c', '#a7b8c1'],
+    '--color-text-accent': ['#12202a', '#ffe0a8'],
+    '--color-accent': ['#12202a', '#ffe0a8'],
+    '--color-on-accent': ['#ffffff', '#12202a'],
+    '--color-border': ['#b3c1c8', '#2a3c48'],
+    '--color-border-emphasized': ['#6d808b', '#5e7683'],
+    '--radius-inner': '2px',
+    '--radius-element': '3px',
+    '--radius-container': '3px',
   },
   localTokens: {
-    '--chart-blue': ['#1f6fb2', '#4b96d6'],
-    '--chart-blue-wash': ['#cfe1f0', '#1f3a52'],
-    '--chart-late': ['#cf4420', '#e8663f'],
-    '--chart-mark': ['#8f999e', '#7d868c'],
-    '--chart-band': ['#d5dadc', '#3a4044'],
+    '--lamp': ['#12202a', '#ffdc9e'],
+    '--late': ['#b8301c', '#ff6547'],
+    '--unlit': ['#8b9ca5', '#54707f'],
+    '--fog': ['#f3f6f7', '#7e99a7'],
+    '--band': ['#bccad0', '#2c4452'],
+    /* Steps from night to day, the same in both modes, for the bands where the light changes. */
+    '--night': '#0d161d',
+    '--gloom': '#24343f',
+    '--sky': '#3c5868',
+    '--haze': '#566a76',
+    '--pale': '#9fafb7',
+    '--day': '#d9e1e4',
   },
 });

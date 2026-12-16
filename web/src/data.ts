@@ -20,6 +20,7 @@ export type Example = {
   expires: string;
   minutes: number;
   lost_percent: number;
+  instruction: string;
   texts: {language: string; text: string}[];
 };
 export type FogScore = {
@@ -40,6 +41,7 @@ export type Results = {
   relays: {states: string[]; events: string[]; points: Relay[]};
   slowest: Slow[];
   states: State[];
+  not_relayed: Share;
   no_script: Share;
   instruction: {specific: Share; generic: Share; blank: Share};
   late: Example | null;
@@ -49,6 +51,7 @@ export type Results = {
     scored: number;
     dense_alerts_under_200m: FogScore | null;
     very_dense_alerts_under_200m: FogScore | null;
+    very_dense_alerts_under_50m: FogScore | null;
   };
   amritsar: {fog_nights: number; warned: number; nights: Night[]};
   cell_degrees: number;
@@ -64,9 +67,13 @@ export const minuteOfDay = (iso: string) => Number(iso.slice(11, 13)) * 60 + Num
 export const day = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`;
 export const hourLabel = (hour: number) => `${String(hour % 24).padStart(2, '0')}:00`;
 export const percent = (value: number) => `${Math.round(value)}%`;
+export const stateName = (sender: string) => sender.replace(/-[A-Z]+$/, '').replaceAll('-', ' ');
 export const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
-export function duration(minutes: number) {
+/** Worded with spaces that never break across lines. */
+export const duration = (minutes: number) => inWords(minutes).replaceAll(' ', '\u00a0');
+
+function inWords(minutes: number) {
   if (minutes < 10) return `${minutes.toFixed(1)} min`;
   const whole = Math.round(minutes);
   if (whole < 60) return `${whole} min`;
@@ -78,4 +85,11 @@ export function median(values: number[]) {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = sorted.length >> 1;
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+/** The half-hourly reports of dense fog in a night, and which of them an alert covered. */
+export function fogIn({readings, alerts}: Night) {
+  const foggy = readings.filter(([, metres]) => metres < 200).map(([hour]) => hour);
+  const isWarned = (hour: number) => alerts.some(([from, to]) => from <= hour && hour <= to);
+  return {foggy, isWarned, isMissed: foggy.length > 0 && !foggy.some(isWarned)};
 }

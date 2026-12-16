@@ -154,9 +154,9 @@ def night_rows(rows, station, last_time):
             return round((moment - begins).total_seconds() / 3600, 2)
 
         readings = [
-            [hours(moment), metres]
+            [hours(moment), min(metres, 9999)]
             for moment, metres in zip(airport.times, airport.metres)
-            if begins <= moment < ends and metres < fog.LOOSE
+            if begins <= moment < ends
         ]
         in_force = []
         for row in alerts:

@@ -53,6 +53,7 @@ jobs:
           python analysis/warning_chain.py
           python analysis/fog.py
           python analysis/rain.py
+          python analysis/outcomes.py
           python analysis/build_site.py
 
       - uses: actions/setup-node@v5

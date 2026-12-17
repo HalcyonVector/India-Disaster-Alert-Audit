@@ -1,6 +1,6 @@
 """Gather everything the dashboard shows into web/public/data.json.
 
-Run after warning_chain.py, fog.py and rain.py: python analysis/build_site.py
+Run after warning_chain.py, fog.py, rain.py and outcomes.py: python analysis/build_site.py
 """
 
 import json
@@ -12,7 +12,10 @@ from pathlib import Path
 import numpy as np
 
 import fog
+import outcomes
+import pages
 import rain
+from hazards import WORDS, types_of
 from rainfall import DEGREES, NORTH, SHAPE, WEST, Rainfall, cells_inside
 from sources import CACHE, load_reports
 from warning_chain import START, is_relay, load, relay_times, when
@@ -51,6 +54,7 @@ def relay_points(rows):
     relays = sorted((row for row in rows if is_relay(row)), key=lambda row: when(row["ref_sent"]))
     states = sorted({state_name(row["sender"]) for row in relays})
     events = sorted({row["info"][0]["event"] for row in relays})
+    kinds = list(WORDS)
     points = []
     for row in relays:
         minutes, lost = relay_times(row)
@@ -61,9 +65,10 @@ def relay_points(rows):
                 None if lost is None else round(100 * lost),
                 states.index(state_name(row["sender"])),
                 events.index(row["info"][0]["event"]),
+                [kinds.index(name) for name in types_of(row)],
             ]
         )
-    return {"states": states, "events": events, "points": points}
+    return {"states": states, "events": events, "types": kinds, "points": points}
 
 
 def example(rows, url_id):
@@ -242,7 +247,15 @@ def main():
     chain = json.loads(Path("results/warning_chain.json").read_text(encoding="utf-8"))
     fog_result = json.loads(Path("results/fog.json").read_text(encoding="utf-8"))
     rain_result = json.loads(Path("results/rain.json").read_text(encoding="utf-8"))
+    other = json.loads(Path("results/outcomes.json").read_text(encoding="utf-8"))
     stations = json.loads((CACHE / "stations.json").read_text(encoding="utf-8"))
+    fires = outcomes.Fires(Path("data", "fires"))
+    reports = {name: load_reports(name) for name in stations}
+    heat, air = (
+        {name: outcomes.Series(items, read) for name, items in reports.items()}
+        for read in (outcomes.temperature, outcomes.wind)
+    )
+    last = max(items[-1][0] for items in reports.values() if items)
     rows = [row for row in load("data") if when(row["ref_sent"] or row["sent"]) >= START]
     delays = chain["relay_delay"]["by_state"]
     script = chain["no_indian_script"]["by_state"]
@@ -298,6 +311,14 @@ def main():
             "check": rain_result["satellite_check"],
             "map": rain_map(rows, rain_result),
         },
+        "types": chain["by_type"],
+        "waiting": pages.waiting(chain["by_type"]),
+        "board": pages.board(rows, when(chain["as_of"])),
+        "bolts": pages.bolts(rows, rain_result),
+        "avalanches": pages.avalanches(rows),
+        "fire": pages.fire_page(rows, other, fires, pack, joined),
+        "cold": pages.cold_page(rows, other, AIRPORT_NAMES, stations, heat, last),
+        "wind": pages.wind_page(rows, other, air, last),
         "cell_degrees": CELL,
         "cells": warned_cells(rows),
         "airports": airport_places(stations, fog_result),

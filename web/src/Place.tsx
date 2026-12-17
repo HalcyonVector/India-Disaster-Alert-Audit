@@ -135,14 +135,19 @@ function Summary({places, town, onChoose}: Here) {
   const counts = new Map<string, number>();
   for (const hit of town[5]) for (const type of places.warnings[numberOf(hit)][3]) counts.set(type, (counts.get(type) ?? 0) + 1);
   const isShared = [...counts.values()].reduce((sum, count) => sum + count, 0) > town[5].length;
-  const kinds = [...counts].sort(([, a], [, b]) => b - a).map(([type, count]) => `${count} for ${TYPES[type].one}`);
+  const total = town[5].length;
+  const kinds = [...counts].sort(([, a], [, b]) => b - a).map(([type, count]) => (total === 1 ? TYPES[type].one : `${TYPES[type].one} in ${count === total ? `all ${count}` : count}`));
+  const told = listed(kinds);
+  const sentence = total === 0 ? '' : total === 1
+    ? `1 warning since ${day(places.from)}, for ${told}.`
+    : `${plural(total, 'warning')} since ${day(places.from)}. ${told[0].toUpperCase()}${told.slice(1)}.${isShared ? ` One warning can name more than one danger, so these add up to more than ${total}.` : ''}`;
   return (
     <VStack className="orbit-place" role="status">
       <Heading level={2} className="orbit-name">{town[0]}</Heading>
       <Text as="p" display="block" color="secondary">{within(town, places)}</Text>
       {town[5].length ? (
         <Text as="p" display="block" className="lede">
-          {plural(town[5].length, 'warning')} since {day(places.from)}: {listed(kinds)}.{isShared && ' Some name two dangers.'}
+          {sentence}
         </Text>
       ) : <Quiet places={places} town={town} onChoose={onChoose} />}
     </VStack>

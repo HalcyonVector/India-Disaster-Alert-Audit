@@ -4,7 +4,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Selector} from '@astryxdesign/core/Selector';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
-import {Backdrop, prefersStill} from './Backdrop';
+import {Backdrop, prefersStill, untilGone} from './Backdrop';
 import {useFrame} from './Chart';
 import {createScene} from './runway';
 import {day, duration, fogIn, hourLabel} from './data';
@@ -93,7 +93,9 @@ export function FogNight({data}: {data: Results}) {
   const metres = reportAt(night, hour);
   return (
     <VStack as="header" className="hero">
-      <Backdrop create={createScene} value={visibilityAt(night, hour)} className="runway" />
+      <VStack className="sky" aria-hidden="true">
+        <Backdrop create={createScene} value={visibilityAt(night, hour)} place={untilGone} className="sky-view" />
+      </VStack>
       <VStack className="page hero-words">
         <Heading level={1} className="title">Did the fog warnings come in time?</Heading>
         <Text as="p" display="block" className="lede">{story(night)}</Text>

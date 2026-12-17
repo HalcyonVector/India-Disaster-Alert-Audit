@@ -1,12 +1,12 @@
 /**
- * The sky behind each disaster's dashboard, drawn like the runway: one small program per scene, no pictures.
+ * The sky behind each dashboard, drawn like the runway: one small program per scene, no pictures.
  *
  * `force` runs from 0 to 1 and comes from the data where the data has a day to show, such as how wet or fiery it was.
  * Brightness is held down where text and charts lie over a scene. Lightning swells and fades slowly and never flickers.
  */
 import type {Scene} from './runway';
 
-export type SkyName = 'rain' | 'thunder' | 'snow' | 'fire' | 'cold' | 'wind';
+export type SkyName = 'rain' | 'thunder' | 'snow' | 'fire' | 'cold' | 'wind' | 'all';
 
 const VERTEX = `
 attribute vec2 corner;
@@ -27,6 +27,18 @@ float noise(vec2 p) {
 float clouds(vec2 p) {
   float sum = 0.0, gain = 0.5;
   for (int i = 0; i < 5; i++) { sum += gain * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 17.1; gain *= 0.5; }
+  return sum;
+}
+float ridge(vec2 p) {
+  float sum = 0.0, gain = 0.5, last = 1.0;
+  for (int i = 0; i < 5; i++) {
+    float n = 1.0 - abs(noise(p) * 2.0 - 1.0);
+    n *= n;
+    sum += n * gain * last;
+    last = n;
+    p = mat2(1.7, 1.1, -1.1, 1.7) * p + 5.3;
+    gain *= 0.52;
+  }
   return sum;
 }
 mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
@@ -121,18 +133,6 @@ vec3 scene(vec2 uv, vec2 p) {
 
 /** High ranges under the moon, with snow falling between them and the eye. */
 const SNOW = `
-float ridge(vec2 p) {
-  float sum = 0.0, gain = 0.5, last = 1.0;
-  for (int i = 0; i < 5; i++) {
-    float n = 1.0 - abs(noise(p) * 2.0 - 1.0);
-    n *= n;
-    sum += n * gain * last;
-    last = n;
-    p = mat2(1.7, 1.1, -1.1, 1.7) * p + 5.3;
-    gain *= 0.52;
-  }
-  return sum;
-}
 float flakes(vec2 p, float scale, float speed, float reach) {
   p.y += time * speed;
   p.x += sin(time * 0.35 + p.y * 3.0) * 0.02 + time * speed * 0.22;
@@ -294,7 +294,93 @@ vec3 scene(vec2 uv, vec2 p) {
 }
 `;
 
-const SOURCES: Record<SkyName, string> = {rain: RAIN, thunder: THUNDER, snow: SNOW, fire: FIRE, cold: COLD, wind: WIND};
+/** One wide country with each kind of weather somewhere in it. Here `force` is the time of day, from night at 0 to morning at 1. */
+const ALL = `
+vec3 scene(vec2 uv, vec2 p) {
+  float day = force, reach = size.x / size.y;
+  float early = smoothstep(0.0, 0.55, day), late = smoothstep(0.40, 1.0, day), glow = early * (1.0 - late);
+  float x = p.x / reach, flat_ = -0.20;
+  float up = clamp((p.y - flat_) / 0.70, 0.0, 1.0);
+  vec3 night = mix(vec3(0.085, 0.120, 0.150), vec3(0.026, 0.042, 0.064), pow(up, 0.55));
+  vec3 dawn = mix(vec3(0.830, 0.560, 0.390), vec3(0.185, 0.255, 0.350), pow(up, 0.50));
+  vec3 morning = mix(vec3(0.895, 0.895, 0.870), vec3(0.690, 0.775, 0.825), up);
+  vec3 colour = mix(mix(night, dawn, early), morning, late);
+  vec2 star = floor(p * 80.0);
+  colour += vec3(0.50) * step(0.990, hash(star)) * smoothstep(0.22, 0.0, length(fract(p * 80.0) - 0.5)) * smoothstep(0.55, 0.95, up) * (1.0 - smoothstep(0.0, 0.35, day));
+
+  vec2 sun = vec2(0.15 * reach, flat_ - 0.06 + 0.34 * day);
+  float far = length(p - sun);
+  colour += vec3(0.42, 0.235, 0.105) * exp(-far * 3.2) * (glow + 0.25 * late) + vec3(0.42, 0.27, 0.15) * smoothstep(0.042, 0.037, far) * smoothstep(0.05, 0.4, day);
+
+  // High cloud, lit from below as the sun comes up.
+  float veil = clouds(vec2(p.x * 1.3 - time * 0.010, p.y * 4.2 + 3.0));
+  float lower = clouds(vec2(p.x * 1.3 - time * 0.010, p.y * 4.2 + 3.22));
+  float sheet = smoothstep(0.42, 0.75, veil) * smoothstep(0.02, 0.35, up);
+  vec3 lit = mix(mix(vec3(0.095, 0.122, 0.150), vec3(0.820, 0.470, 0.350), early), vec3(0.955, 0.965, 0.965), late);
+  colour = mix(colour, lit * (0.80 + 1.1 * (lower - veil + 0.10)), sheet * 0.62);
+
+  // A storm in the distance, with rain under it. It lights up slowly from inside and never flickers.
+  vec2 s = p - vec2(-0.01 * reach, 0.03);
+  float lump = clouds(s * 5.0 + vec2(time * 0.012, -time * 0.006));
+  float tower = smoothstep(0.02, 0.16, lump * 0.62 - length(s * vec2(1.15, 1.9)) + 0.02) * smoothstep(-0.115, -0.07, s.y + 0.04 * lump);
+  float relief = clamp(0.5 + (lump - clouds(s * 5.0 + vec2(time * 0.012 - 0.22, 0.24 - time * 0.006))) * 2.4, 0.0, 1.0);
+  float slot = floor(time / 8.0), since = fract(time / 8.0) * 8.0;
+  float flash = smoothstep(0.0, 0.25, since) * exp(-since * 1.1) * (1.0 - early * 0.8);
+  vec2 heart = vec2((hash(vec2(slot, 2.0)) - 0.5) * 0.22, 0.03 * hash(vec2(slot, 5.0)));
+  vec3 storm = mix(mix(vec3(0.062, 0.080, 0.106), vec3(0.235, 0.280, 0.325), relief), mix(vec3(0.320, 0.300, 0.340), vec3(0.760, 0.520, 0.430), relief), early);
+  storm = mix(storm, mix(vec3(0.560, 0.630, 0.670), vec3(0.860, 0.890, 0.900), relief), late);
+  storm += vec3(0.42, 0.48, 0.60) * flash * exp(-length(s - heart) * 8.0) * (0.4 + relief);
+  float shaft = smoothstep(0.20, 0.05, abs(s.x - 0.02 + s.y * 0.25)) * smoothstep(0.0, -0.06, s.y) * step(flat_ - 0.03, p.y);
+  shaft *= 0.45 + 0.55 * noise(vec2((s.x + s.y * 0.25) * 60.0, s.y * 3.0 + time * 1.1));
+  colour = mix(colour, storm * 0.85 + vec3(0.02), shaft * 0.55);
+  colour = mix(colour, storm, tower);
+
+  // Snow peaks rise on the right.
+  for (int i = 0; i < 3; i++) {
+    float k = float(i), seed = 9.3 * k + 3.0;
+    float climb = smoothstep(0.04 + 0.05 * k, 0.46, x);
+    // Straight slopes between sharp tops, at three sizes.
+    float tooth = 0.0, size_ = 0.56, wide = 3.1 + 0.8 * k;
+    for (int j = 0; j < 4; j++) {
+      float at = p.x * wide + seed + float(j) * 3.7, cell = floor(at), part = fract(at);
+      tooth += size_ * mix(hash(vec2(cell, seed)), hash(vec2(cell + 1.0, seed)), part);
+      size_ *= 0.46; wide *= 2.7;
+    }
+    float top = flat_ - 0.03 + climb * (0.36 - 0.09 * k) * (0.25 + 0.95 * tooth);
+    float depth = top - p.y;
+    if (depth > 0.0 && climb > 0.0) {
+      vec2 face = vec2((p.x + (noise(vec2(p.x * 7.0 + seed, depth * 5.0)) - 0.5) * depth * 1.6) * (9.0 + 3.0 * k) + seed, depth * 4.5 + seed);
+      float light = clamp(0.50 + (ridge(face + vec2(0.07, 0.012)) - ridge(face)) * 2.6, 0.0, 1.0);
+      float cap = smoothstep(0.20, 0.05, depth + 0.10 * noise(face * 3.0) + 0.05 * k) * (0.35 + 0.65 * light);
+      vec3 rock = mix(mix(vec3(0.050, 0.072, 0.096), vec3(0.250, 0.235, 0.290), early), vec3(0.590, 0.665, 0.710), late);
+      vec3 white = mix(mix(vec3(0.270, 0.335, 0.400), vec3(0.950, 0.660, 0.530), early), vec3(0.960, 0.970, 0.975), late);
+      vec3 mist = mix(mix(vec3(0.075, 0.105, 0.130), vec3(0.560, 0.420, 0.370), early), vec3(0.820, 0.855, 0.865), late);
+      colour = mix(mix(rock, white, cap), mist, smoothstep(0.02, 0.30, depth) * 0.85);
+    }
+  }
+
+  // Low hills, with a far forest fire glowing behind them on the left.
+  float hill = flat_ + 0.020 + 0.055 * noise(vec2(p.x * 2.3, 4.0)) + 0.008 * noise(vec2(p.x * 34.0, 8.0));
+  vec2 f = p - vec2(-0.37 * reach, hill);
+  float burn = 0.85 + 0.15 * noise(vec2(time * 0.8, 3.0));
+  float smoke = clouds(vec2(f.x * 5.0 - f.y * 2.2 + time * 0.02, f.y * 5.0 - time * 0.05));
+  float plume = (1.0 - smoothstep(0.0, 0.10 + max(f.y, 0.0) * 0.35, abs(f.x - f.y * 0.55))) * smoothstep(0.0, 0.03, f.y) * smoothstep(0.42, 0.05, f.y) * smoothstep(0.30, 0.62, smoke);
+  colour = mix(colour, mix(vec3(0.105, 0.075, 0.068), vec3(0.560, 0.570, 0.575), late), plume * 0.55);
+  colour += vec3(0.78, 0.270, 0.070) * exp(-length(f * vec2(1.0, 2.2)) * 9.0) * burn * (1.0 - 0.85 * late);
+  vec3 land = mix(mix(vec3(0.026, 0.038, 0.050), vec3(0.130, 0.125, 0.145), early), vec3(0.725, 0.780, 0.795), late);
+  float below = hill - p.y;
+  vec3 field = land * (0.86 + 0.30 * noise(vec2(p.x / (max(below, 0.0) + 0.08) * 1.6, 1.4 / (max(below, 0.0) + 0.05))));
+  colour = mix(colour, field, smoothstep(-0.001, 0.003, below));
+
+  // Fog lies on the plain in front of everything.
+  float bank = clouds(vec2(p.x * 1.5 + time * 0.018, p.y * 8.0)) * exp(-121.0 * (p.y - flat_ + 0.075) * (p.y - flat_ + 0.075));
+  vec3 fog = mix(mix(vec3(0.185, 0.225, 0.250), vec3(0.760, 0.590, 0.500), early), vec3(0.925, 0.935, 0.930), late);
+  colour = mix(colour, fog, clamp(bank * 1.35, 0.0, 0.85));
+  return colour;
+}
+`;
+
+const SOURCES: Record<SkyName, string> = {rain: RAIN, thunder: THUNDER, snow: SNOW, fire: FIRE, cold: COLD, wind: WIND, all: ALL};
 /** The scenes are soft, so they are drawn at no more than this many pixels and stretched to fit. */
 const MOST_PIXELS = 1_500_000;
 

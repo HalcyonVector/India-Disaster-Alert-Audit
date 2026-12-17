@@ -1,6 +1,7 @@
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Sky} from './Backdrop';
 import {useFrame} from './Chart';
 import {day, plural} from './data';
 import type {Lamp, Results} from './data';
@@ -21,7 +22,9 @@ export function Board({data, onOpen}: {data: Results; onOpen: (type: string) => 
   const from = Math.floor(Math.min(...starts) / DAY_MS) * DAY_MS;
   const to = at(data.newest);
   return (
-    <VStack as="header" className="page board">
+    <VStack as="header" className="scene">
+      <Sky of="all" force={0} />
+      <VStack className="page board">
       <VStack className="two-up">
         <Heading level={1} className="title">Do India’s disaster warnings arrive in time?</Heading>
         <VStack gap={4}>
@@ -60,6 +63,7 @@ export function Board({data, onOpen}: {data: Results; onOpen: (type: string) => 
       <Text as="p" display="block" color="secondary" className="aside">
         None so far of {data.waiting.map(type => TYPES[type].one).join(', ').replace(/, ([^,]*)$/, ' or $1')}. Each gets its own tab when its first warning arrives. A warning that names two dangers is in both rows.
       </Text>
+      </VStack>
     </VStack>
   );
 }

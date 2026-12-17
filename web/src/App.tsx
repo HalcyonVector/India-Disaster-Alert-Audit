@@ -30,9 +30,9 @@ type Open = (type: string) => void;
 const SITE = 'India Disaster Alert Audit';
 
 /** Pages run between night and morning, and the theme's two modes are those two kinds of light. */
-const Light = ({of, tint = OVERVIEW, children}: {of: Mood; tint?: string; children: ReactNode}) => (
+const Light = ({of, className = '', children}: {of: Mood; className?: string; children: ReactNode}) => (
   <Theme theme={forecastTheme} mode={of === 'night' ? 'dark' : 'light'}>
-    <VStack className={`light of-${tint}`}>{children}</VStack>
+    <VStack className={`light ${className}`}>{children}</VStack>
   </Theme>
 );
 
@@ -51,48 +51,42 @@ const Glows = () => (
   </svg>
 );
 
-const Dusk = () => <VStack className="dusk" aria-hidden="true" />;
+/** An open stretch of the scene, where the light changes between two sections. */
+const Gap = ({of}: {of: string}) => <VStack className={`gap ${of}`} aria-hidden="true" />;
 
 function Overview({data, onOpen}: {data: Results; onOpen: Open}) {
   return (
     <>
-      <Light of="night">
-        <Board data={data} onOpen={onOpen} />
-        <Relays data={data} />
-        {data.late && <LateWarning example={data.late} />}
-      </Light>
-      <VStack className="dawn" aria-hidden="true" />
+      <Board data={data} onOpen={onOpen} />
+      <Relays data={data} />
+      {data.late && <LateWarning example={data.late} />}
+      <Gap of="sunrise" />
       <Light of="morning">
         <States data={data} />
         <Wording data={data} />
         <Advice data={data} />
       </Light>
-      <Dusk />
+      <Gap of="sunset" />
     </>
   );
 }
 
-type Page = {mood: Mood; show: (data: Results) => ReactNode; after?: (data: Results) => ReactNode};
-
-/** What each type shows before the part that every type shares. Cold opens in morning light. */
-const PAGES: Record<string, Page> = {
-  fog: {
-    mood: 'night',
-    show: data => (
-      <>
-        <FogNight data={data} />
-        <FogScores data={data} />
-        <Nights data={data} />
-        <FogMap data={data} />
-      </>
-    ),
-  },
-  rain: {mood: 'night', show: data => <><RainDays data={data} /><RainScores data={data} /></>},
-  thunder: {mood: 'night', show: data => <><Storms data={data} /><ThunderScores data={data} /></>},
-  snow: {mood: 'night', show: data => <Snowline data={data} />},
-  fire: {mood: 'night', show: data => <><Fires data={data} /><FireFacts data={data} /></>},
-  cold: {mood: 'morning', show: data => <Cold data={data} />, after: data => <ColdNotes data={data} />},
-  wind: {mood: 'night', show: data => <><Wind data={data} /><WindNotes data={data} /></>},
+/** What each type shows before the part that every type shares. */
+const PAGES: Record<string, (data: Results) => ReactNode> = {
+  fog: data => (
+    <>
+      <FogNight data={data} />
+      <FogScores data={data} />
+      <Nights data={data} />
+      <FogMap data={data} />
+    </>
+  ),
+  rain: data => <><RainDays data={data} /><RainScores data={data} /></>,
+  thunder: data => <><Storms data={data} /><ThunderScores data={data} /></>,
+  snow: data => <Snowline data={data} />,
+  fire: data => <><Fires data={data} /><FireFacts data={data} /></>,
+  cold: data => <><Cold data={data} /><ColdNotes data={data} /></>,
+  wind: data => <><Wind data={data} /><WindNotes data={data} /></>,
 };
 
 /** A type that has appeared in the feed but has no study of its own yet. */
@@ -105,20 +99,12 @@ const Plain = ({data, type}: {data: Results; type: string}) => (
   </VStack>
 );
 
-function TypePage({data, type}: {data: Results; type: string}) {
-  const page = PAGES[type];
-  const mood = page?.mood ?? 'night';
-  return (
-    <>
-      <Light of={mood} tint={type}>{page ? page.show(data) : <Plain data={data} type={type} />}</Light>
-      {mood === 'morning' && <Dusk />}
-      <Light of="night" tint={type}>
-        {page?.after?.(data)}
-        <Passage data={data} type={type} />
-      </Light>
-    </>
-  );
-}
+const TypePage = ({data, type}: {data: Results; type: string}) => (
+  <>
+    {PAGES[type]?.(data) ?? <Plain data={data} type={type} />}
+    <Passage data={data} type={type} />
+  </>
+);
 
 const typeInAddress = () => new URLSearchParams(window.location.search).get('type') ?? OVERVIEW;
 
@@ -156,7 +142,8 @@ export default function App() {
   return (
     <>
       <Glows />
-      <Light of="night" tint={type}>
+      {/* Cold is the one page in morning light. */}
+      <Light of={type === 'cold' ? 'morning' : 'night'} className={`stage of-${type}`}>
         <VStack className="page top">
           <Text weight="semibold">{SITE}</Text>
           {data && (
@@ -166,18 +153,19 @@ export default function App() {
             </TabList>
           )}
         </VStack>
+        {data ? (
+          <VStack as="main" id="dashboard" key={type} ref={main} tabIndex={-1}>
+            {type === OVERVIEW ? <Overview data={data} onOpen={open} /> : <TypePage data={data} type={type} />}
+          </VStack>
+        ) : (
+          <VStack as="main" className="waiting">
+            {hasFailed
+              ? <Banner status="error" title="The results did not load" description="Check your connection and reload the page." />
+              : <Text color="secondary">Loading the latest warnings</Text>}
+          </VStack>
+        )}
+        <VStack className="nightfall" aria-hidden="true" />
       </Light>
-      {data ? (
-        <VStack as="main" id="dashboard" key={type} ref={main} tabIndex={-1}>
-          {type === OVERVIEW ? <Overview data={data} onOpen={open} /> : <TypePage data={data} type={type} />}
-        </VStack>
-      ) : (
-        <VStack as="main" className="waiting">
-          {hasFailed
-            ? <Banner status="error" title="The results did not load" description="Check your connection and reload the page." />
-            : <Text color="secondary">Loading the latest warnings</Text>}
-        </VStack>
-      )}
       <Footer data={data} />
     </>
   );

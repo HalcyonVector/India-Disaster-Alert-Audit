@@ -31,6 +31,7 @@ export function Footer({data}: {data: Results | null}) {
             <Line><Out href="https://mesonet.agron.iastate.edu/request/download.phtml">Iowa Environmental Mesonet</Out>: airport weather reports</Line>
             <Line><Out href="https://gpm.nasa.gov/data/imerg">NASA IMERG</Out>: satellite rain estimates, as archived by the Mesonet</Line>
             <Line><Out href="https://firms.modaps.eosdis.nasa.gov/active_fire/">NASA FIRMS</Out>: satellite fire detections</Line>
+            <Line><Out href="https://www.geonames.org/">GeoNames</Out>: names and positions of towns, under CC BY 4.0</Line>
             <Line><Out href="https://github.com/shrinivas-sn/india-disaster-alerts-api">India Disaster Alerts API</Out>: IDs of alerts from before collection began</Line>
           </VStack>
           <VStack gap={3}>

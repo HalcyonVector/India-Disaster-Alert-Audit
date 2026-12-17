@@ -180,6 +180,34 @@ a:active { color: var(--color-text-accent); }
 .cap { fill: #f2f7fb; }
 .cap.is-medium { fill: var(--late); }
 
+/* Find your place. The map is the country from above at night, with every town a lamp. */
+.of-place { --color-background-body: #080f18; --color-background-surface: #122030; --color-background-popover: #122030; --color-text-secondary: #b5c4d0; --color-border: #24374a; }
+.orbit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 4rem); }
+.orbit-words { gap: var(--spacing-6); }
+.orbit .title { font-size: clamp(2.5rem, 5vw, 5rem); }
+.orbit-place { gap: var(--spacing-2); padding-top: var(--spacing-4); }
+.orbit-name { font-size: clamp(2.5rem, 5.4vw, 5.2rem); line-height: 0.98; font-weight: 600; font-stretch: 78%; letter-spacing: -0.03em; color: var(--lamp); }
+.orbit-next { align-items: start; padding-top: var(--spacing-2); }
+.orbit-map { position: relative; width: 100%; max-width: min(760px, 76svh); justify-self: end; }
+.orbit-map .chart > svg { cursor: pointer; touch-action: pan-y; }
+.orbit-lamps { position: absolute; inset: 0 auto auto 0; width: 100%; mix-blend-mode: screen; }
+.orbit-city { opacity: 0.75; }
+.scene .chart text.orbit-here { font-size: 18px; font-weight: 600; }
+.orbit-ring { fill: none; stroke: var(--color-background-body); stroke-width: 6; }
+.orbit-key { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-1) var(--spacing-5); padding-top: var(--spacing-3); }
+.orbit-key > * { display: flex; align-items: center; gap: var(--spacing-2); min-height: 26px; }
+.inline-link { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+.log { margin: 0; padding: 0; list-style: none; }
+.log-row { display: grid; grid-template-columns: 120px minmax(0, 7fr) minmax(0, 5fr); gap: var(--spacing-4) clamp(1.5rem, 3vw, 3rem); padding-block: var(--spacing-6); border-top: 1px solid var(--color-border); }
+.log-words, .log-facts { gap: var(--spacing-2); min-width: 0; }
+.log p { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.log-event { font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
+.log-text { max-width: 58ch; }
+.stamp { align-items: center; gap: var(--spacing-1); }
+.stamp > svg { width: 100%; display: block; }
+.stamp-area { fill: var(--band); stroke: var(--color-text-secondary); stroke-linejoin: round; }
+.stamp-here { fill: var(--lamp); stroke: var(--color-background-body); stroke-width: 2; }
+
 /* Fire. */
 .fires { padding-block: clamp(2rem, 4vw, 3.5rem); }
 .ember { fill: var(--late); }
@@ -228,7 +256,7 @@ a:active { color: var(--color-text-accent); }
 .footer-bar > :first-child { margin-inline-end: auto; }
 
 @media (max-width: 860px) {
-  .two-up, .state, .three-up, .score, .nights, .map, .storm, .asides, .storms-words, .cold-rows, .footer-columns { grid-template-columns: minmax(0, 1fr); }
+  .two-up, .state, .three-up, .score, .nights, .map, .storm, .asides, .storms-words, .orbit, .cold-rows, .footer-columns { grid-template-columns: minmax(0, 1fr); }
   .two-up { align-items: start; }
   .top { flex-direction: column; align-items: stretch; }
   .board-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--spacing-4); padding-block: var(--spacing-2); }
@@ -236,10 +264,13 @@ a:active { color: var(--color-text-accent); }
   .board-note { text-align: end; font-size: 0.8rem; max-width: 12rem; }
   .board-days { grid-template-columns: minmax(0, 1fr); }
   .board-days > :first-child { display: none; }
-  .console-controls { width: 100%; }
+  .console-controls { width: 100%; flex-wrap: wrap; }
   .clocks { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
   .state { gap: var(--spacing-2); }
   .map-words { order: 0; }
+  .orbit-map { justify-self: stretch; }
+  .log-row { grid-template-columns: 80px minmax(0, 1fr); gap: var(--spacing-3) var(--spacing-4); }
+  .log-facts { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

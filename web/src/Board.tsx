@@ -1,3 +1,4 @@
+import type {MouseEvent} from 'react';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
@@ -5,7 +6,7 @@ import {Sky} from './Backdrop';
 import {useFrame} from './Chart';
 import {day, plural} from './data';
 import type {Lamp, Results} from './data';
-import {TYPES, addressOf} from './types';
+import {PLACE, TYPES, addressOf} from './types';
 
 const HIGH = 76;
 const MARGIN = 10;
@@ -21,6 +22,12 @@ export function Board({data, onOpen}: {data: Results; onOpen: (type: string) => 
   const starts = rows.map(([, lamps]) => at(lamps[0][0]));
   const from = Math.floor(Math.min(...starts) / DAY_MS) * DAY_MS;
   const to = at(data.newest);
+  /** A plain click changes the page in place. A click meant for a new tab is left to the browser. */
+  const follow = (event: MouseEvent, type: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    onOpen(type);
+  };
   return (
     <VStack as="header" className="scene">
       <Sky of="all" force={0} />
@@ -29,7 +36,7 @@ export function Board({data, onOpen}: {data: Results; onOpen: (type: string) => 
         <Heading level={1} className="title">Do India’s disaster warnings arrive in time?</Heading>
         <VStack gap={4}>
           <Text as="p" display="block" className="lede">
-            {data.warnings} official warnings of {rows.length} kinds since {day(data.from)}. Each lamp is one of them. Open a row for its own dashboard.
+            {data.warnings} official warnings of {rows.length} kinds since {day(data.from)}. Each lamp is one of them. Open a row for its own dashboard, or <a href={addressOf(PLACE)} className="inline-link" onClick={event => follow(event, PLACE)}>find your own place</a>.
           </Text>
           <VStack className="night-key">
             <Text><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="4" className="is-late" /></svg>Passed on after an hour</Text>
@@ -43,11 +50,7 @@ export function Board({data, onOpen}: {data: Results; onOpen: (type: string) => 
             <a
               href={addressOf(type)}
               className="board-row"
-              onClick={event => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                event.preventDefault();
-                onOpen(type);
-              }}
+              onClick={event => follow(event, type)}
             >
               <span className="board-name">{TYPES[type].name}</span>
               <Row lamps={lamps} from={from} to={to} />

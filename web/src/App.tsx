@@ -14,16 +14,17 @@ import {FogScores, Nights} from './Fog';
 import {FogMap} from './FogMap';
 import {Footer} from './Footer';
 import {Passage} from './Passage';
+import {Place} from './Place';
 import {RainDays, RainScores} from './Rain';
 import {Relays} from './Relays';
 import {Snowline} from './Snow';
 import {Storms, ThunderScores} from './Thunder';
 import {Advice, LateWarning, States, Wording} from './Warnings';
 import {Wind, WindNotes} from './Wind';
-import {plural} from './data';
-import type {Results} from './data';
+import {plural, useFile} from './data';
+import type {Airfield, Results} from './data';
 import {forecastTheme} from './themes/forecast/forecast.js';
-import {OVERVIEW, TYPES, addressOf} from './types';
+import {OVERVIEW, PLACE, TYPES, addressOf} from './types';
 
 type Mood = 'night' | 'morning';
 type Open = (type: string) => void;
@@ -71,16 +72,25 @@ function Overview({data, onOpen}: {data: Results; onOpen: Open}) {
   );
 }
 
-/** What each type shows before the part that every type shares. */
-const PAGES: Record<string, (data: Results) => ReactNode> = {
-  fog: data => (
+/** One chosen airport drives both the runway and the chart of its nights. */
+function FogPage({data}: {data: Results}) {
+  const {file: others} = useFile<Airfield[]>('airfields.json');
+  const [name, setName] = useState(data.amritsar.name);
+  const airfields = [data.amritsar, ...(others ?? [])];
+  const airfield = airfields.find(item => item.name === name)!;
+  return (
     <>
-      <FogNight data={data} />
+      <FogNight airfield={airfield} airfields={airfields} onChoose={setName} />
       <FogScores data={data} />
-      <Nights data={data} />
+      <Nights airfield={airfield} />
       <FogMap data={data} />
     </>
-  ),
+  );
+}
+
+/** What each type shows before the part that every type shares. */
+const PAGES: Record<string, (data: Results) => ReactNode> = {
+  fog: data => <FogPage data={data} />,
   rain: data => <><RainDays data={data} /><RainScores data={data} /></>,
   thunder: data => <><Storms data={data} /><ThunderScores data={data} /></>,
   snow: data => <Snowline data={data} />,
@@ -109,24 +119,20 @@ const TypePage = ({data, type}: {data: Results; type: string}) => (
 const typeInAddress = () => new URLSearchParams(window.location.search).get('type') ?? OVERVIEW;
 
 export default function App() {
-  const [data, setData] = useState<Results | null>(null);
-  const [hasFailed, setHasFailed] = useState(false);
+  const {file: data, hasFailed} = useFile<Results>('data.json');
   const [wanted, setWanted] = useState(typeInAddress);
   const main = useRef<HTMLElement>(null);
   const hasMoved = useRef(false);
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data.json`)
-      .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then(setData, () => setHasFailed(true));
     const follow = () => setWanted(typeInAddress());
     window.addEventListener('popstate', follow);
     return () => window.removeEventListener('popstate', follow);
   }, []);
 
   const types = data ? Object.keys(data.types).sort((a, b) => data.types[b].warnings - data.types[a].warnings) : [];
-  const type = types.includes(wanted) ? wanted : OVERVIEW;
+  const type = wanted === PLACE || types.includes(wanted) ? wanted : OVERVIEW;
   useEffect(() => {
-    document.title = type === OVERVIEW ? SITE : `${TYPES[type].name} warnings, ${SITE}`;
+    document.title = type === OVERVIEW ? SITE : type === PLACE ? `Find your place, ${SITE}` : `${TYPES[type].name} warnings, ${SITE}`;
     // A row opened on the overview is gone afterwards, so the keyboard continues from the new page.
     if (hasMoved.current && document.activeElement === document.body) main.current?.focus({preventScroll: true});
   }, [type]);
@@ -149,13 +155,14 @@ export default function App() {
           {data && (
             <TabList value={type} onChange={open} role="tablist" aria-label="Disaster types">
               <Tab value={OVERVIEW} label="All" panelId="dashboard" />
+              <Tab value={PLACE} label="Your place" panelId="dashboard" />
               {types.map(name => <Tab key={name} value={name} label={TYPES[name].name} panelId="dashboard" />)}
             </TabList>
           )}
         </VStack>
         {data ? (
           <VStack as="main" id="dashboard" key={type} ref={main} tabIndex={-1}>
-            {type === OVERVIEW ? <Overview data={data} onOpen={open} /> : <TypePage data={data} type={type} />}
+            {type === OVERVIEW ? <Overview data={data} onOpen={open} /> : type === PLACE ? <Place data={data} /> : <TypePage data={data} type={type} />}
           </VStack>
         ) : (
           <VStack as="main" className="waiting">

@@ -22,7 +22,7 @@ LEFT_OUT = {"PPLX", "PPLQ"}
 def names_by_code(text):
     """{code: plain name} for the states or districts of India."""
     rows = (line.split("\t") for line in text.splitlines() if line.startswith("IN."))
-    return {row[0]: row[2].removesuffix(" Division") for row in rows}
+    return {row[0]: row[2].removesuffix(" Division").removesuffix(" district") for row in rows}
 
 
 def pick(text, states, districts):

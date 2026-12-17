@@ -1,5 +1,5 @@
 import {useLayoutEffect, useRef, useState} from 'react';
-import type {KeyboardEvent, PointerEvent, ReactNode} from 'react';
+import type {ReactNode, SVGProps} from 'react';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
 
@@ -26,11 +26,7 @@ type Props = {
   label: string;
   tip?: Tip | null;
   onLeave?: () => void;
-  svgProps?: {
-    onPointerMove: (event: PointerEvent<SVGSVGElement>) => void;
-    onKeyDown: (event: KeyboardEvent<SVGSVGElement>) => void;
-    tabIndex: number;
-  };
+  svgProps?: Pick<SVGProps<SVGSVGElement>, 'onPointerMove' | 'onKeyDown' | 'onClick' | 'tabIndex'>;
   children: ReactNode;
 };
 

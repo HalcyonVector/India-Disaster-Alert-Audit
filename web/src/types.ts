@@ -18,6 +18,8 @@ export const TYPES: Record<string, Words> = {
 };
 
 export const OVERVIEW = 'all';
+/** The page where people look up their own town. */
+export const PLACE = 'place';
 
 /** The address of a type's dashboard. Each is a page of its own, so it can be linked to. */
 export const addressOf = (type: string) => (type === OVERVIEW ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}?type=${type}`);

@@ -6,7 +6,7 @@ import {Chart, useFrame} from './Chart';
 import type {Tip} from './Chart';
 import {More} from './More';
 import {day, fogIn, hourLabel, plural} from './data';
-import type {FogScore, Results} from './data';
+import type {Airfield, FogScore, Results} from './data';
 
 export function FogScores({data}: {data: Results}) {
   const {fog} = data;
@@ -69,8 +69,8 @@ export function Score({name, what, score}: {name: string; what: string; score: F
 const SHOWN = 30;
 const REPORT_HOURS = 0.5;
 
-export function Nights({data}: {data: Results}) {
-  const {nights, fog_nights: total, warned} = data.amritsar;
+export function Nights({airfield}: {airfield: Airfield}) {
+  const {name, nights, fog_nights: total, warned} = airfield;
   const frame = useFrame();
   const [tip, setTip] = useState<Tip | null>(null);
   const recent = nights.slice(-SHOWN);
@@ -82,10 +82,10 @@ export function Nights({data}: {data: Results}) {
   return (
     <VStack as="section" className="page part nights">
       <VStack className="nights-words">
-        <Heading level={2} className="headline">At Amritsar, {total - warned} of {total} fog nights had no alert</Heading>
+        <Heading level={2} className="headline">At {name}, {total - warned} of {plural(total, 'fog night')} had no alert</Heading>
         <VStack gap={3}>
           <Text as="p" display="block" color="secondary">
-            Each row is one night at the airport, noon to noon.{nights.length > SHOWN ? ` The latest ${SHOWN} are shown.` : ''} The long bars are the hours an alert was in force.
+            Each row is one night at the airport, noon to noon.{nights.length > SHOWN ? ` The latest ${SHOWN} are shown.` : ''} The long bars are the hours an alert was in force. Rain or hill cloud can also bring visibility under 200 m. Choose another airport at the top of the page.
           </Text>
           <VStack className="night-key">
             <Text><svg width="26" height="10" aria-hidden="true"><rect width="26" height="10" className="is-late" /></svg>Dense fog, no alert</Text>
@@ -101,7 +101,7 @@ export function Nights({data}: {data: Results}) {
           })}
         />
       </VStack>
-      <Chart frame={frame} height={height} tip={tip} onLeave={() => setTip(null)} label="Dense fog and alerts in force at Amritsar airport, by night">
+      <Chart frame={frame} height={height} tip={tip} onLeave={() => setTip(null)} label={`Dense fog and alerts in force at ${name} airport, by night`}>
         {(isNarrow ? [0, 6, 12, 18, 24] : [0, 3, 6, 9, 12, 15, 18, 21, 24]).map(hour => (
           <text key={hour} x={x(hour)} y={14} textAnchor={hour === 0 ? 'start' : hour === 24 ? 'end' : 'middle'}>{hourLabel(hour + 12)}</text>
         ))}

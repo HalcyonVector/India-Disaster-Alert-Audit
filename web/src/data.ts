@@ -1,4 +1,5 @@
-/** The shape of public/data.json, written by analysis/build_site.py, and the helpers that word it. */
+/** The shapes of the files in public/, written by analysis/build_site.py, and the helpers that word them. */
+import {useEffect, useState} from 'react';
 
 export type Share = {count: number; total: number; percent: number; interval: [number, number]};
 /** Issued at (Indian time), delay in minutes, share of valid time lost, state index, event index, type indexes. */
@@ -6,6 +7,8 @@ export type Relay = [string, number, number | null, number, number, number[]];
 export type Night = {night: string; readings: [number, number][]; alerts: [number, number][]};
 /** Name, longitude, latitude, nights under 200 m, and how many of those had no fog alert. */
 export type Airport = [string, number, number, number, number];
+/** An airport with at least one night under 200 m. Those besides Amritsar are in airfields.json. */
+export type Airfield = {name: string; fog_nights: number; warned: number; nights: Night[]};
 export type State = {
   name: string;
   delay: {median_minutes: number} | null;
@@ -100,11 +103,62 @@ export type Results = {
     check: {airport_reported_when_satellite_wet: Share; satellite_wet_when_airport_reported: Share};
     map: RainMap;
   };
-  amritsar: {fog_nights: number; warned: number; nights: Night[]};
+  amritsar: Airfield;
   cell_degrees: number;
   cells: [number, number, number, number][];
   airports: Airport[];
 };
+
+/** A warning number, with the rain in millimetres the satellite put on that town if it could be read. */
+export type Hit = number | [warning: number, rain: number];
+/** Name, district and state indexes, longitude, latitude, and the warnings that covered it. Largest towns first. */
+export type Town = [string, number, number, number, number, Hit[]];
+export const NO_RELAY = 'none';
+export const OWN = 'own';
+/** Minutes after which a relay counts as late. */
+export const LATE = 60;
+export type Warning = [
+  issued: string,
+  opens: string,
+  closes: string,
+  types: string[],
+  event: string,
+  sender: string,
+  /** Minutes until a state passed it on, or why there is no such figure. */
+  wait: number | typeof NO_RELAY | typeof OWN | 'soon',
+  measured: ['sight' | 'thunder' | 'fires' | 'wind' | 'cold', number, string[]] | null,
+  shape: number,
+  text: string,
+  language: string,
+];
+/** The contents of places.json. A shape is a list of rings, and a ring a flat list of longitudes and latitudes. */
+export type Places = {from: string; states: string[]; districts: string[]; towns: Town[]; warnings: Warning[]; shapes: number[][][]};
+
+export const numberOf = (hit: Hit) => (typeof hit === 'number' ? hit : hit[0]);
+
+/** Where a town is: "Punjab", with the district in front where it has another name. */
+export const within = ([name, district, state]: Town, {districts, states}: Places) =>
+  [...new Set([districts[district], states[state]])].filter(word => word && word !== name).join(', ') || states[state];
+
+export const KM_PER_DEGREE = 111.2;
+export const kmBetween = ([, , , lon, lat]: Town, east: number, north: number) =>
+  Math.hypot((east - lon) * Math.cos((lat * Math.PI) / 180), north - lat) * KM_PER_DEGREE;
+
+/** A results file, loaded once a page needs it. */
+export function useFile<File>(name: string) {
+  const [file, setFile] = useState<File | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
+  useEffect(() => {
+    let isCurrent = true;
+    fetch(`${import.meta.env.BASE_URL}${name}`)
+      .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then(found => isCurrent && setFile(found), () => isCurrent && setHasFailed(true));
+    return () => {
+      isCurrent = false;
+    };
+  }, [name]);
+  return {file, hasFailed};
+}
 
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 

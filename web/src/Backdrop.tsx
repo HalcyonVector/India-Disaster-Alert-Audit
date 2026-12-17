@@ -130,6 +130,7 @@ const SKIES: Record<SkyName, Props['create']> = {
   fire: createSky('fire'),
   cold: createSky('cold'),
   wind: createSky('wind'),
+  place: createSky('place'),
   all: createSky('all'),
 };
 

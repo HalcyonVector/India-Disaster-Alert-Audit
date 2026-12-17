@@ -8,7 +8,7 @@ import {Backdrop, prefersStill, untilGone} from './Backdrop';
 import {useFrame} from './Chart';
 import {createScene} from './runway';
 import {day, duration, fogIn, hourLabel} from './data';
-import type {Night, Results} from './data';
+import type {Airfield, Night} from './data';
 
 const HOURS = 24;
 const NOON = 12;
@@ -34,10 +34,10 @@ const reportAt = ({readings}: Night, hour: number) => (readings.findLast(([at]) 
 const isCovered = ({alerts}: Night, hour: number) => alerts.some(([from, to]) => from <= hour && hour <= to);
 
 /** What happened that night, in one or two sentences worked out from the reports. */
-function story(night: Night) {
+function story(night: Night, airport: string) {
   const {foggy} = fogIn(night);
   const began = foggy[0];
-  const fog = `Dense fog reached Amritsar airport at ${timeOf(began)}.`;
+  const fog = `Visibility at ${airport} airport fell below 200 m at ${timeOf(began)}.`;
   if (isCovered(night, began)) return `${fog} An alert was already in force.`;
   const first = night.alerts.filter(([from]) => from > began && from <= foggy.at(-1)! + 0.5)[0];
   if (!first) return `${fog} No fog alert on the public feed covered it all night.`;
@@ -54,8 +54,12 @@ function longestWait(nights: Night[]) {
   return nights.reduce((best, night) => (wait(night) > wait(best) ? night : best)).night;
 }
 
-export function FogNight({data}: {data: Results}) {
-  const nights = data.amritsar.nights.filter(night => fogIn(night).foggy.length > 0);
+const foggyNights = ({nights}: Airfield) => nights.filter(night => fogIn(night).foggy.length > 0);
+
+type Props = {airfield: Airfield; airfields: Airfield[]; onChoose: (name: string) => void};
+
+export function FogNight({airfield, airfields, onChoose}: Props) {
+  const nights = foggyNights(airfield);
   const [chosen, setChosen] = useState(() => longestWait(nights));
   const night = nights.find(item => item.night === chosen)!;
   const began = fogIn(night).foggy[0];
@@ -79,11 +83,17 @@ export function FogNight({data}: {data: Results}) {
     if (hour >= HOURS) setIsPlaying(false);
   }, [hour]);
 
-  const choose = (next: string | null) => {
+  const choose = (next: string | null, from = nights) => {
     if (!next) return;
     setChosen(next);
-    setHour(Math.max(fogIn(nights.find(item => item.night === next)!).foggy[0] - 3, 0));
+    setHour(Math.max(fogIn(from.find(item => item.night === next)!).foggy[0] - 3, 0));
     setIsPlaying(!prefersStill());
+  };
+  const chooseAirport = (next: string | null) => {
+    const found = airfields.find(({name}) => name === next);
+    if (!found) return;
+    onChoose(found.name);
+    choose(longestWait(foggyNights(found)), foggyNights(found));
   };
   const play = () => {
     if (hour >= HOURS) setHour(Math.max(began - 3, 0));
@@ -98,7 +108,7 @@ export function FogNight({data}: {data: Results}) {
       </VStack>
       <VStack className="page hero-words">
         <Heading level={1} className="title">Did the fog warnings come in time?</Heading>
-        <Text as="p" display="block" className="lede">{story(night)}</Text>
+        <Text as="p" display="block" className="lede">{story(night, airfield.name)}</Text>
       </VStack>
       <VStack className="page console">
         <VStack className="console-top">
@@ -109,7 +119,8 @@ export function FogNight({data}: {data: Results}) {
           </VStack>
           <VStack className="console-controls">
             <Button label={isPlaying ? 'Pause' : 'Play the night'} variant="secondary" onClick={play} />
-            <Selector label="Night beginning" isLabelHidden width={170} value={chosen} onChange={choose} options={nights.map(item => ({value: item.night, label: `Night of ${day(item.night)}`}))} />
+            <Selector label="Airport" isLabelHidden width={190} value={airfield.name} onChange={chooseAirport} options={airfields.map(({name}) => ({value: name, label: name}))} />
+            <Selector label="Night beginning" isLabelHidden width={170} value={chosen} onChange={next => choose(next)} options={nights.map(item => ({value: item.night, label: `Night of ${day(item.night)}`}))} />
           </VStack>
         </VStack>
         <Strip night={night} hour={hour} onMove={value => { setIsPlaying(false); setHour(value); }} />

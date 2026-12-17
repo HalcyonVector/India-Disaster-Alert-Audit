@@ -6,7 +6,7 @@
  */
 import type {Scene} from './runway';
 
-export type SkyName = 'rain' | 'thunder' | 'snow' | 'fire' | 'cold' | 'wind' | 'all';
+export type SkyName = 'rain' | 'thunder' | 'snow' | 'fire' | 'cold' | 'wind' | 'place' | 'all';
 
 const VERTEX = `
 attribute vec2 corner;
@@ -380,7 +380,32 @@ vec3 scene(vec2 uv, vec2 p) {
 }
 `;
 
-const SOURCES: Record<SkyName, string> = {rain: RAIN, thunder: THUNDER, snow: SNOW, fire: FIRE, cold: COLD, wind: WIND, all: ALL};
+/** The night side of the Earth from orbit: stars, the thin glow of the air at its edge, and cloud by moonlight. */
+const PLACE = `
+vec3 scene(vec2 uv, vec2 p) {
+  vec2 centre = vec2(0.35, -2.62);
+  float above = length(p - centre) - 3.02;
+  vec2 grid = p * 190.0, cell = floor(grid);
+  float star = step(0.9972, hash(cell)) * (0.35 + 0.5 * hash(cell + 5.0)) * smoothstep(0.35, 0.18, length(fract(grid) - 0.5));
+  vec3 colour = vec3(0.012, 0.020, 0.038) + vec3(0.62, 0.70, 0.80) * star * smoothstep(0.02, 0.10, above);
+
+  // The surface turns slowly below.
+  vec2 ground = turn(time * 0.0016) * (p - centre) * 2.1;
+  float swirl = clouds(ground * 1.4 + 3.0);
+  float cover = smoothstep(0.42, 0.86, clouds(ground * 2.6 + vec2(swirl * 1.9, time * 0.006)));
+  vec3 earth = mix(vec3(0.020, 0.042, 0.066), vec3(0.028, 0.062, 0.082), swirl) + vec3(0.085, 0.112, 0.140) * cover;
+  earth *= 0.75 + 0.5 * smoothstep(-0.9, 0.0, above);
+  colour = mix(earth, colour, smoothstep(-0.002, 0.002, above));
+
+  // The air glows green just above the edge, with blue below it.
+  float band = (above - 0.020) / 0.010;
+  colour += vec3(0.120, 0.300, 0.290) * exp(-band * band) * (0.75 + 0.35 * noise(vec2(p.x * 2.0 + time * 0.03, 1.0)));
+  colour += vec3(0.045, 0.125, 0.185) * (above > 0.0 ? exp(-above / 0.028) : exp(above / 0.075));
+  return colour;
+}
+`;
+
+const SOURCES: Record<SkyName, string> = {rain: RAIN, thunder: THUNDER, snow: SNOW, fire: FIRE, cold: COLD, wind: WIND, place: PLACE, all: ALL};
 /** The scenes are soft, so they are drawn at no more than this many pixels and stretched to fit. */
 const MOST_PIXELS = 1_500_000;
 

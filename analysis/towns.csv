@@ -20,7 +20,7 @@ Bhopal,Bhopal,Madhya Pradesh,77.403,23.255,1798218
 Rasapudipalem,Visakhapatnam,Andhra Pradesh,83.316,17.733,1728128
 Pimpri-Chinchwad,Pune,Maharashtra,73.804,18.619,1727692
 Patna,Patna,Bihar,85.136,25.594,1684297
-Kallakurichi,Kallakurichi district,Tamil Nadu,78.959,11.734,1682687
+Kallakurichi,Kallakurichi,Tamil Nadu,78.959,11.734,1682687
 Ludhiana,Ludhiana,Punjab,75.854,30.912,1618879
 Nashik,Nashik,Maharashtra,73.791,19.997,1486053
 Madurai,Madurai,Tamil Nadu,78.12,9.919,1465625
@@ -60,7 +60,7 @@ Guwahati,Kamrup Metropolitan,Assam,91.746,26.184,962334
 Hubballi,Dharwad,Karnataka,75.134,15.348,943788
 Mysuru,Mysore,Karnataka,76.639,12.298,920550
 Salem,Salem,Tamil Nadu,78.155,11.654,917414
-Gurugram,Gurugram district,Haryana,77.026,28.46,886519
+Gurugram,Gurugram,Haryana,77.026,28.46,886519
 Bhubaneswar,Khordha,Odisha,85.834,20.272,885363
 Bhiwandi,Thane,Maharashtra,73.059,19.3,874032
 Jalandhar,Jalandhar,Punjab,75.579,31.326,868929
@@ -139,10 +139,10 @@ Bilaspur,Bilaspur,Chhattisgarh,82.155,22.08,365579
 Bhilwara,Bhilwara District,Rajasthan,74.641,25.347,359483
 Brahmapur,Ganjam,Odisha,84.793,19.312,356598
 Muzaffarpur,Muzaffarpur,Bihar,85.391,26.123,354462
-Punasa,Khandwa district,Madhya Pradesh,76.393,22.235,350000
+Punasa,Khandwa,Madhya Pradesh,76.393,22.235,350000
 Muzaffarnagar,Muzaffarnagar,Uttar Pradesh,77.703,29.471,349706
 Avadi,Thiruvallur,Tamil Nadu,80.11,13.115,345996
-Kadapa,YSR district,Andhra Pradesh,78.823,14.48,344893
+Kadapa,YSR,Andhra Pradesh,78.823,14.48,344893
 Kukatpally,Medchal Malkajgiri,Telangana,78.414,17.485,341709
 Kamarhati,North 24 Parganas,West Bengal,88.375,22.671,332965
 Mathura,Mathura,Uttar Pradesh,77.672,27.503,330511
@@ -193,7 +193,7 @@ Rourkela,Sundargarh,Odisha,84.864,22.225,273317
 Durg,Durg,Chhattisgarh,81.276,21.191,268806
 Anantapur,Anantapur,Andhra Pradesh,77.608,14.678,267161
 Ratlam,Ratlam,Madhya Pradesh,75.04,23.33,264914
-Ranipet,Ranipet district,Tamil Nadu,79.333,12.925,264330
+Ranipet,Ranipet,Tamil Nadu,79.333,12.925,264330
 Lal Bahadur Nagar,Rangareddi,Telangana,78.558,17.348,261987
 Arrah,Bhojpur,Bihar,84.663,25.556,261430
 Gajuwaka,Visakhapatnam,Andhra Pradesh,83.217,17.7,258944
@@ -217,7 +217,7 @@ Uluberiya,Haora,West Bengal,88.099,22.476,235345
 Sivakasi,Virudhunagar,Tamil Nadu,77.798,9.45,234704
 Karur,Karur,Tamil Nadu,78.081,10.958,234191
 Raichur,Raichur,Karnataka,77.356,16.205,234073
-Pallavaram,Chengalpattu district,Tamil Nadu,80.15,12.968,233984
+Pallavaram,Chengalpattu,Tamil Nadu,80.15,12.968,233984
 Ooty,Nilgiris,Tamil Nadu,76.695,11.413,233426
 Pali,Pali District,Rajasthan,73.323,25.773,230075
 Hosur,Krishnagiri,Tamil Nadu,77.833,12.736,229528
@@ -248,7 +248,7 @@ Nangloi Jat,West Delhi,Delhi,77.068,28.68,205596
 Secunderabad,Medchal Malkajgiri,Telangana,78.543,17.504,204182
 Deoghar,Deogarh,Jharkhand,86.699,24.49,203123
 Chapra,Saran,Bihar,84.747,25.78,202352
-Khandwa,Khandwa district,Madhya Pradesh,76.351,21.824,200738
+Khandwa,Khandwa,Madhya Pradesh,76.351,21.824,200738
 Puri,Puri,Odisha,85.825,19.798,200564
 Morena,Morena,Madhya Pradesh,77.995,26.499,200482
 Gyanpur,Bhadohi,Uttar Pradesh,82.466,25.333,200000
@@ -286,12 +286,12 @@ Shivpuri,Shivpuri,Madhya Pradesh,77.662,25.424,179977
 Surendranagar,Surendranagar,Gujarat,71.649,22.727,179628
 Neyveli,Cuddalore,Tamil Nadu,79.499,11.609,179150
 Silchar,Cachar,Assam,92.798,24.827,178865
-Proddatur,YSR district,Andhra Pradesh,78.548,14.75,177797
+Proddatur,YSR,Andhra Pradesh,78.548,14.75,177797
 Hugli,Hugli,West Bengal,88.397,22.909,177005
 Hashtsal,West Delhi,Delhi,77.058,28.634,176877
 Amroha,Amroha,Uttar Pradesh,78.47,28.903,176253
 Chhindwara,Chhindwara,Madhya Pradesh,78.94,22.057,175052
-Tambaram,Chengalpattu district,Tamil Nadu,80.127,12.925,174787
+Tambaram,Chengalpattu,Tamil Nadu,80.127,12.925,174787
 Bhetia,Saraikela,Jharkhand,86.141,22.793,174355
 Pathankot,Pathankot,Punjab,75.653,32.275,174306
 Badlapur,Thane,Maharashtra,73.266,19.155,174226
@@ -394,7 +394,7 @@ Patan,Patan,Gujarat,72.13,23.851,133737
 Gonda City,Gonda,Uttar Pradesh,81.953,27.132,133583
 Dhaulpur,Dhaulpur,Rajasthan,77.88,26.693,133075
 Gondia,Gondiya,Maharashtra,80.192,21.46,132813
-Palakkad,Palakkad district,Kerala,76.654,10.773,132728
+Palakkad,Palakkad,Kerala,76.654,10.773,132728
 Bettiah,Pashchim Champaran,Bihar,84.503,26.802,132209
 Palwal,Palwal,Haryana,77.325,28.145,131926
 Raniganj,Paschim Bardhaman,West Bengal,87.131,23.616,131261
@@ -444,7 +444,7 @@ Jetpur,Rajkot,Gujarat,70.623,21.755,118302
 Uppal Kalan,Medchal Malkajgiri,Telangana,78.559,17.406,118259
 Gudivada,Krishna,Andhra Pradesh,80.996,16.435,118167
 Baran,Baran,Rajasthan,76.517,25.1,117992
-Narmadapuram,Narmadapuram district,Madhya Pradesh,77.727,22.747,117988
+Narmadapuram,Narmadapuram,Madhya Pradesh,77.727,22.747,117988
 Amreli,Amreli,Gujarat,71.212,21.6,117967
 Pudukkottai,Pudukkottai,Tamil Nadu,78.821,10.381,117630
 Narasaraopet,Palnadu,Andhra Pradesh,80.049,16.235,117489
@@ -460,7 +460,7 @@ Khargone,Khargone,Madhya Pradesh,75.614,21.823,116150
 Baidyabati,Hugli,West Bengal,88.326,22.785,115504
 Basti,Basti,Uttar Pradesh,82.716,26.788,115115
 Gangavati,Koppal,Karnataka,76.529,15.431,114642
-Ambur,Tirupattur district,Tamil Nadu,78.716,12.792,114608
+Ambur,Tirupattur,Tamil Nadu,78.716,12.792,114608
 Giridih,Giridih,Jharkhand,86.309,24.186,114533
 Wardha,Wardha,Maharashtra,78.598,20.739,113759
 Tadepalligudem,West Godavari,Andhra Pradesh,81.527,16.815,112655
@@ -519,7 +519,7 @@ Chilakalurupet,Palnadu,Andhra Pradesh,80.167,16.09,101398
 Malappuram,Malappuram,Kerala,76.082,11.042,101386
 Banswara,Banswara District,Rajasthan,74.442,23.541,101017
 Chirmiri,Manendragarh Chirimiri Bharatpur,Chhattisgarh,82.353,23.191,100800
-Itarsi,Narmadapuram district,Madhya Pradesh,77.762,22.615,100574
+Itarsi,Narmadapuram,Madhya Pradesh,77.762,22.615,100574
 Vasco da Gama,South Goa,Goa,73.816,15.396,100485
 Gangtok,Gangtok,Sikkim,88.612,27.326,100286
 Datia,Datia,Madhya Pradesh,78.459,25.673,100284
@@ -556,7 +556,7 @@ Zerakpur,Ajitgarh,Punjab,76.821,30.656,95553
 Tiruchengode,Namakkal,Tamil Nadu,77.894,11.38,95335
 Closepet,Ramanagara,Karnataka,77.281,12.722,95167
 Emmiganur,Kurnool,Andhra Pradesh,77.483,15.772,95149
-Vaniyambadi,Tirupattur district,Tamil Nadu,78.62,12.682,95061
+Vaniyambadi,Tirupattur,Tamil Nadu,78.62,12.682,95061
 Kovilpatti,Thoothukkudi,Tamil Nadu,77.87,9.172,95057
 Parli Vaijnath,Bid,Maharashtra,76.532,18.851,94863
 Mainpuri,Mainpuri,Uttar Pradesh,79.029,27.229,94619
@@ -578,7 +578,7 @@ Bhandara,Bhandara,Maharashtra,79.649,21.168,91845
 Molarband,South East,Delhi,77.314,28.503,91402
 Bagaha,Gaya,Bihar,85.06,24.529,91383
 Rayachoti,Annamayya,Andhra Pradesh,78.751,14.057,91234
-Kadayanallur,Tenkasi district,Tamil Nadu,77.342,9.073,90364
+Kadayanallur,Tenkasi,Tamil Nadu,77.342,9.073,90364
 Valparai,Coimbatore,Tamil Nadu,76.951,10.327,90353
 Pollachi,Coimbatore,Tamil Nadu,77.008,10.658,90180
 Kavali,Nellore,Andhra Pradesh,79.994,14.916,90099
@@ -611,7 +611,7 @@ Jharia,Dhanbad,Jharkhand,86.415,23.741,86938
 Karaikal,Karaikal,Puducherry,79.833,10.917,86838
 Kamthi,Nagpur,Maharashtra,79.197,21.216,86793
 Hansi,Hisar,Haryana,75.963,29.102,86770
-Mayiladuthurai,Mayiladuthurai district,Tamil Nadu,79.655,11.104,86660
+Mayiladuthurai,Mayiladuthurai,Tamil Nadu,79.655,11.104,86660
 Anakapalle,Anakapalli,Andhra Pradesh,83.004,17.691,86519
 Maduravoyal,Thiruvallur,Tamil Nadu,80.163,13.068,86195
 Sarni,Betul,Madhya Pradesh,78.172,22.103,86141
@@ -635,7 +635,7 @@ Mansa,Mansa,Punjab,75.402,29.988,82956
 Jangipur,Murshidabad,West Bengal,88.077,24.47,82548
 Gobindgarh,Fatehgarh Sahib,Punjab,76.302,30.671,82266
 Saunda,Ramgarh,Jharkhand,85.327,23.665,81915
-Maraimalainagar,Chengalpattu district,Tamil Nadu,80.025,12.798,81872
+Maraimalainagar,Chengalpattu,Tamil Nadu,80.025,12.798,81872
 Ashoknagar,Ashoknagar,Madhya Pradesh,77.731,24.576,81828
 Phulwari Sharif,Patna,Bihar,85.072,25.578,81740
 Mhow,Indore,Madhya Pradesh,75.765,22.559,81702
@@ -658,7 +658,7 @@ Kottagudem,Bhadradri Kothagudem,Telangana,80.618,17.551,79819
 Nawabganj,Bara Banki,Uttar Pradesh,81.198,26.931,79246
 Gokak,Belgaum,Karnataka,74.824,16.169,79121
 Tikamgarh,Tikamgarh,Madhya Pradesh,78.831,24.743,79106
-Arakkonam,Ranipet district,Tamil Nadu,79.671,13.084,79080
+Arakkonam,Ranipet,Tamil Nadu,79.671,13.084,79080
 Araria,Araria,Bihar,87.513,26.149,79021
 Koch Bihar,Cooch Behar District,West Bengal,89.445,26.325,78737
 Kharakvasla,Pune,Maharashtra,73.775,18.44,78684
@@ -685,7 +685,7 @@ Kundla,Amreli,Gujarat,71.306,21.342,76809
 Visnagar,Mahesana,Gujarat,72.552,23.699,76753
 Kannauj,Kannauj,Uttar Pradesh,79.919,27.055,76714
 Khajoori Khas,North East Delhi,Delhi,77.259,28.71,76640
-Neelankarai,Chengalpattu district,Tamil Nadu,80.259,12.95,76600
+Neelankarai,Chengalpattu,Tamil Nadu,80.259,12.95,76600
 Nagina,Bijnor,Uttar Pradesh,78.436,29.444,76593
 Badagara,Kozhikode,Kerala,75.581,11.598,76493
 Fazilka,Fazilka,Punjab,74.028,30.402,76492
@@ -751,9 +751,9 @@ Bapatla,Bapatla,Andhra Pradesh,80.467,15.904,70777
 Fatehabad,Fatehabad District,Haryana,75.456,29.515,70777
 Beypore,Kozhikode,Kerala,75.806,11.172,70751
 Koppal,Koppal,Karnataka,76.155,15.345,70698
-Badvel,YSR district,Andhra Pradesh,79.063,14.745,70626
+Badvel,YSR,Andhra Pradesh,79.063,14.745,70626
 Dadri,Gautam Buddha Nagar,Uttar Pradesh,77.554,28.553,70609
-Thenkasi,Tenkasi district,Tamil Nadu,77.315,8.96,70545
+Thenkasi,Tenkasi,Tamil Nadu,77.315,8.96,70545
 Suratgarh,Ganganagar,Rajasthan,73.9,29.322,70536
 Auraiya,Auraiya,Uttar Pradesh,79.509,26.465,70508
 Palani,Dindigul,Tamil Nadu,77.521,10.45,70467
@@ -806,11 +806,11 @@ Koratla,Jagitial,Telangana,78.712,18.822,66504
 Rishikesh,Dehradun,Uttarakhand,78.293,30.108,66390
 Goyerkata,Jalpaiguri,West Bengal,89.026,26.7,66358
 Mandamarri,Mancherial,Telangana,79.475,18.965,66176
-Puliyankudi,Tenkasi district,Tamil Nadu,77.398,9.175,66034
+Puliyankudi,Tenkasi,Tamil Nadu,77.398,9.175,66034
 Palasa,Srikakulam,Andhra Pradesh,84.41,18.773,65833
 Gohana,Sonipat,Haryana,76.702,29.138,65708
-Pulivendla,YSR district,Andhra Pradesh,78.225,14.421,65706
-Chengalpattu,Chengalpattu district,Tamil Nadu,79.977,12.692,65689
+Pulivendla,YSR,Andhra Pradesh,78.225,14.421,65706
+Chengalpattu,Chengalpattu,Tamil Nadu,79.977,12.692,65689
 Wadgaon Kolhati,Aurangabad,Maharashtra,75.236,19.843,65620
 Ladnun,Nagaur District,Rajasthan,74.4,27.653,65575
 Supaul,Supaul,Bihar,86.595,26.115,65437
@@ -831,8 +831,8 @@ Halol,Panch Mahals,Gujarat,73.472,22.503,64265
 Kodar,Suryapet,Telangana,79.966,16.998,64234
 Bangarda Chhota,Indore,Madhya Pradesh,75.814,22.744,64213
 Tadepalle,Guntur,Andhra Pradesh,80.6,16.483,64149
-Tirupattur,Tirupattur district,Tamil Nadu,78.568,12.492,64125
-Chinnachowk,YSR district,Andhra Pradesh,78.835,14.475,64053
+Tirupattur,Tirupattur,Tamil Nadu,78.568,12.492,64125
+Chinnachowk,YSR,Andhra Pradesh,78.835,14.475,64053
 Bishnupur,Bankura,West Bengal,87.32,23.074,64041
 Amur,Nizamabad,Telangana,78.277,18.793,64023
 Baheri,Bareilly,Uttar Pradesh,79.497,28.774,63953
@@ -933,7 +933,7 @@ Sherkot,Bijnor,Uttar Pradesh,78.574,29.327,57361
 Katras,Dhanbad,Jharkhand,86.298,23.798,57349
 Macherla,Palnadu,Andhra Pradesh,79.435,16.476,57290
 Naksalbari,Darjeeling,West Bengal,88.22,26.683,57283
-Sankarankovil,Tenkasi district,Tamil Nadu,77.541,9.17,57277
+Sankarankovil,Tenkasi,Tamil Nadu,77.541,9.17,57277
 Mulbagal,Kolar,Karnataka,78.393,13.164,57276
 Kandukur,Nellore,Andhra Pradesh,79.904,15.215,57246
 Tiruvalla,Pattanamtitta,Kerala,76.575,9.382,57223
@@ -971,7 +971,7 @@ Mandapeta,Konaseema,Andhra Pradesh,81.929,16.863,56063
 Tirur,Malappuram,Kerala,75.921,10.914,56058
 Ropar,Rupnagar,Punjab,76.527,30.969,56038
 Namakkal,Namakkal,Tamil Nadu,78.165,11.221,55997
-Arcot,Ranipet district,Tamil Nadu,79.319,12.906,55955
+Arcot,Ranipet,Tamil Nadu,79.319,12.906,55955
 Laharpur,Sitapur,Uttar Pradesh,80.903,27.708,55911
 Viramgam,Ahmadabad,Gujarat,72.05,23.126,55821
 Islampur,Uttar Dinajpur,West Bengal,88.19,26.265,55691
@@ -1027,7 +1027,7 @@ Pallichal,Thiruvananthapuram,Kerala,77.026,8.45,53861
 Tandoni,Karur,Tamil Nadu,78.094,10.926,53854
 Parvatipuram,Parvathipuram Manyam,Andhra Pradesh,83.426,18.784,53844
 Kotharia,Rajkot,Gujarat,70.819,22.234,53794
-Ottapalam,Palakkad district,Kerala,76.378,10.774,53792
+Ottapalam,Palakkad,Kerala,76.378,10.774,53792
 Didwana,Nagaur District,Rajasthan,74.575,27.401,53749
 Begampur,North West Delhi,Delhi,77.067,28.727,53682
 Gaddi Annaram,Rangareddi,Telangana,78.524,17.367,53622
@@ -1092,7 +1092,7 @@ Hilsa,Nalanda,Bihar,85.282,25.316,51052
 Rampura Phul,Bathinda,Punjab,75.243,30.276,51023
 Fatwa,Patna,Bihar,85.305,25.51,50961
 Tundla,Firozabad,Uttar Pradesh,78.237,27.215,50939
-Mannarakkat,Palakkad district,Kerala,76.464,10.992,50921
+Mannarakkat,Palakkad,Kerala,76.464,10.992,50921
 Metpalle,Jagitial,Telangana,78.626,18.847,50902
 Naya Gaon,Ajitgarh,Punjab,76.793,30.775,50869
 Repalle,Bapatla,Andhra Pradesh,80.83,16.018,50866
@@ -1137,7 +1137,7 @@ Biaora,Rajgarh,Madhya Pradesh,76.911,23.921,49093
 Naugachhia,Bhagalpur,Bihar,87.099,25.388,49069
 Kanuru,Krishna,Andhra Pradesh,80.691,16.499,49006
 Dehu Road,Pune,Maharashtra,73.732,18.682,48961
-Piparia,Narmadapuram district,Madhya Pradesh,78.355,22.757,48826
+Piparia,Narmadapuram,Madhya Pradesh,78.355,22.757,48826
 Barpeta,Barpeta,Assam,91.006,26.323,48824
 Gooty,Anantapur,Andhra Pradesh,77.638,15.118,48658
 Tamluk,Purba Medinipur,West Bengal,87.926,22.301,48646
@@ -1171,7 +1171,7 @@ Pithoragarh,Pithoragarh,Uttarakhand,80.209,29.583,47571
 Ballia,Begusarai,Bihar,86.314,25.421,47550
 Bihta,Patna,Bihar,84.871,25.559,47549
 Atrauli,Aligarh,Uttar Pradesh,78.286,28.03,47512
-Walajapet,Ranipet district,Tamil Nadu,79.366,12.925,47498
+Walajapet,Ranipet,Tamil Nadu,79.366,12.925,47498
 Koraput,Koraput,Odisha,82.71,18.812,47468
 Umarkhed,Yavatmal,Maharashtra,77.689,19.601,47458
 Gudalur,Theni,Tamil Nadu,77.25,9.678,47419
@@ -1215,7 +1215,7 @@ Khordha,Khordha,Odisha,85.616,20.183,46205
 Atarra,District Banda,Uttar Pradesh,80.572,25.286,46168
 Barbigha,Sheikhpura,Bihar,85.733,25.217,46075
 Merta,Nagaur District,Rajasthan,74.034,26.649,46070
-Jammalamadugu,YSR district,Andhra Pradesh,78.383,14.847,46069
+Jammalamadugu,YSR,Andhra Pradesh,78.383,14.847,46069
 Garhwa,Garhwa,Jharkhand,83.808,24.16,46059
 Nawanshahr,Shahid Bhagat Singh Nagar,Punjab,76.116,31.125,46024
 Ranavav,Porbandar,Gujarat,69.745,21.687,46018
@@ -1235,7 +1235,7 @@ Pandhurna,Chhindwara,Madhya Pradesh,78.526,21.596,45479
 Shertallai,Alappuzha,Kerala,76.34,9.686,45474
 Kodur,Malappuram,Kerala,76.07,11.015,45459
 Giddarbaha,Muktsar,Punjab,74.666,30.2,45370
-Meddappakkam,Chengalpattu district,Tamil Nadu,80.194,12.917,45356
+Meddappakkam,Chengalpattu,Tamil Nadu,80.194,12.917,45356
 Nandikotkur,Nandyal,Andhra Pradesh,78.266,15.857,45343
 Khalilabad,Sant Kabir Nagar,Uttar Pradesh,83.072,26.773,45321
 Chittaranjan,Paschim Bardhaman,West Bengal,86.903,23.857,45305
@@ -1249,7 +1249,7 @@ Tumsar,Bhandara,Maharashtra,79.733,21.383,44869
 Rameswaram,Ramanathapuram,Tamil Nadu,79.313,9.289,44856
 Bangarapet,Kolar,Karnataka,78.178,12.991,44849
 Tanda,District Rampur,Uttar Pradesh,78.942,28.976,44822
-Visharam,Ranipet district,Tamil Nadu,79.278,12.918,44786
+Visharam,Ranipet,Tamil Nadu,79.278,12.918,44786
 Thiruthani,Thiruvallur,Tamil Nadu,79.616,13.176,44781
 Digras,Yavatmal,Maharashtra,77.718,20.104,44767
 Maradu,Ernakulam,Kerala,76.324,9.937,44704
@@ -1274,7 +1274,7 @@ Anekal,Bangalore Urban,Karnataka,77.696,12.711,44260
 Akkarampalle,Tirupati,Andhra Pradesh,79.42,13.65,44219
 Nidadavole,East Godavari,Andhra Pradesh,81.672,16.906,44173
 Raisen,Raisen,Madhya Pradesh,77.781,23.33,44162
-Guduvancheri,Chengalpattu district,Tamil Nadu,80.061,12.845,44098
+Guduvancheri,Chengalpattu,Tamil Nadu,80.061,12.845,44098
 Varangaon,Jalgaon,Maharashtra,75.91,21.018,44067
 Sihora,Jabalpur,Madhya Pradesh,80.104,23.487,44048
 Chidawa,Jhunjhunu District,Rajasthan,75.64,28.239,43953
@@ -1282,7 +1282,7 @@ Ahmadpur,Latur,Maharashtra,76.937,18.706,43936
 Olavanna,Kozhikode,Kerala,75.832,11.218,43895
 Gobardanga,North 24 Parganas,West Bengal,88.755,22.877,43808
 Melmadai,Madurai,Tamil Nadu,78.15,9.926,43797
-Saint Thomas Mount,Chengalpattu district,Tamil Nadu,80.196,13.003,43795
+Saint Thomas Mount,Chengalpattu,Tamil Nadu,80.196,13.003,43795
 Yellandu,Bhadradri Kothagudem,Telangana,80.321,17.591,43787
 Haflong,Dima Hasao District,Assam,93.017,25.165,43756
 Polavaram,Eluru,Andhra Pradesh,81.644,17.248,43710
@@ -1290,8 +1290,8 @@ Kanuru,Krishna,Andhra Pradesh,81.255,16.286,43696
 Bodupal,Medchal Malkajgiri,Telangana,78.584,17.419,43692
 Ramachandrapuram,Konaseema,Andhra Pradesh,82.029,16.836,43657
 Panachikkad,Kottayam,Kerala,76.541,9.53,43595
-Shoranur,Palakkad district,Kerala,76.271,10.762,43533
-Pallikaranai,Chengalpattu district,Tamil Nadu,80.215,12.938,43493
+Shoranur,Palakkad,Kerala,76.271,10.762,43533
+Pallikaranai,Chengalpattu,Tamil Nadu,80.215,12.938,43493
 Kandhla,Shamli,Uttar Pradesh,77.271,29.321,43387
 Barwala,Hisar,Haryana,75.908,29.367,43384
 Nilithi,West Delhi,Delhi,77.056,28.652,43371
@@ -1364,7 +1364,7 @@ Kudappanakkunnu,Thiruvananthapuram,Kerala,76.961,8.551,41583
 Paithan,Aurangabad,Maharashtra,75.386,19.475,41536
 Kodinar,Gir Somnath,Gujarat,70.702,20.794,41492
 Pileru,Annamayya,Andhra Pradesh,78.939,13.656,41489
-Pirayiri,Palakkad district,Kerala,76.632,10.765,41359
+Pirayiri,Palakkad,Kerala,76.632,10.765,41359
 Ramganj Mandi,Kota,Rajasthan,75.943,24.646,41328
 Vaijapur,Aurangabad,Maharashtra,74.728,19.927,41296
 Kannamangalam,Malappuram,Kerala,75.985,11.075,41260
@@ -1376,7 +1376,7 @@ Triprangod,Malappuram,Kerala,75.949,10.842,41167
 Chakan,Pune,Maharashtra,73.864,18.761,41113
 Bharthana,District Etawah,Uttar Pradesh,79.222,26.752,41055
 Patti,Tarn Taran,Punjab,74.858,31.281,40976
-Jalarpet,Tirupattur district,Tamil Nadu,78.573,12.57,40959
+Jalarpet,Tirupattur,Tamil Nadu,78.573,12.57,40959
 Talcher,Angul District,Odisha,85.234,20.949,40841
 Thottada,Kannur,Kerala,75.421,11.839,40818
 Kalliyoor,Thiruvananthapuram,Kerala,77.013,8.431,40816
@@ -1395,7 +1395,7 @@ Naila,Janjgir-Champa,Chhattisgarh,82.567,22.021,40561
 Nannambra,Malappuram,Kerala,75.908,10.992,40543
 Manapparai,Tiruchirappalli,Tamil Nadu,78.426,10.608,40510
 Boyampalaiyam,Tiruppur,Tamil Nadu,77.354,11.149,40503
-Kallakkurichchi,Kallakurichi district,Tamil Nadu,78.959,11.74,40449
+Kallakkurichchi,Kallakurichi,Tamil Nadu,78.959,11.74,40449
 Kulathummal,Thiruvananthapuram,Kerala,77.081,8.507,40448
 Ettumanur,Kottayam,Kerala,76.559,9.669,40438
 Ghatampur,Kanpur,Uttar Pradesh,80.168,26.153,40435
@@ -1507,7 +1507,7 @@ Tirupati NMA,Tirupati,Andhra Pradesh,79.486,13.632,37968
 Gauribidanur,Chikkaballapur,Karnataka,77.517,13.611,37947
 Tasgaon,Sangli,Maharashtra,74.602,17.037,37945
 Agar,Agar Malwa,Madhya Pradesh,76.016,23.712,37917
-Rajakilpakkam,Chengalpattu district,Tamil Nadu,80.17,12.919,37906
+Rajakilpakkam,Chengalpattu,Tamil Nadu,80.17,12.919,37906
 Gharonda Neemka Bangar,East Delhi,Delhi,77.288,28.616,37876
 Dibai,Bulandshahr,Uttar Pradesh,78.262,28.208,37873
 Robertsganj,Sonbhadra,Uttar Pradesh,83.068,24.689,37855
@@ -1543,7 +1543,7 @@ Dongargarh,Raj Nandgaon,Chhattisgarh,80.755,21.189,37372
 Phulbani,Kandhamal,Odisha,84.231,20.481,37371
 Malayinkeezhu,Thiruvananthapuram,Kerala,77.037,8.49,37350
 Attingal,Thiruvananthapuram,Kerala,76.815,8.696,37346
-Perunkalattu,Chengalpattu district,Tamil Nadu,80.082,12.918,37342
+Perunkalattu,Chengalpattu,Tamil Nadu,80.082,12.918,37342
 Morsi,Amravati,Maharashtra,78.013,21.34,37333
 Pilibangan,Hanumangarh,Rajasthan,74.101,29.45,37288
 Nelamangala,Bangalore Rural,Karnataka,77.394,13.1,37232
@@ -1574,7 +1574,7 @@ Yaval,Jalgaon,Maharashtra,75.698,21.168,36706
 Tilda Newra,Raipur,Chhattisgarh,81.802,21.553,36682
 Kattivakkam,Chennai,Tamil Nadu,80.317,13.217,36617
 Peringottupulam,Malappuram,Kerala,76.099,11.027,36602
-Sohna,Gurugram district,Haryana,77.065,28.247,36552
+Sohna,Gurugram,Haryana,77.065,28.247,36552
 Patamundai,Kendrapara,Odisha,86.561,20.578,36528
 Kodaikanal,Dindigul,Tamil Nadu,77.489,10.239,36501
 Ichchapuram,Srikakulam,Andhra Pradesh,84.687,19.114,36493
@@ -1612,7 +1612,7 @@ Partur,Jalna,Maharashtra,76.215,19.599,35883
 Talakkad,Malappuram,Kerala,75.931,10.885,35820
 Krishnarajasagara,Mysore,Karnataka,76.383,12.44,35805
 Jhabua,Jhabua,Madhya Pradesh,74.591,22.768,35753
-Madipakkam,Chengalpattu district,Tamil Nadu,80.199,12.962,35752
+Madipakkam,Chengalpattu,Tamil Nadu,80.199,12.962,35752
 Karala,North West Delhi,Delhi,77.035,28.735,35730
 Gariadhar,Bhavnagar,Gujarat,71.577,21.539,35692
 Kakrala,Budaun,Uttar Pradesh,79.195,27.893,35690
@@ -1623,7 +1623,7 @@ Islampur,Nalanda,Bihar,85.206,25.141,35641
 Kaipamangalam,Thrissur District,Kerala,76.139,10.335,35626
 Medchal,Medchal Malkajgiri,Telangana,78.481,17.63,35611
 Ganaur,Sonipat,Haryana,77.018,29.13,35603
-Sholinganallur,Chengalpattu district,Tamil Nadu,80.231,12.89,35602
+Sholinganallur,Chengalpattu,Tamil Nadu,80.231,12.89,35602
 Kovur,Nellore,Andhra Pradesh,79.985,14.501,35600
 Tuljapur,Osmanabad,Maharashtra,76.07,18.008,35596
 Barpeta Road,Barpeta,Assam,90.969,26.503,35571
@@ -1639,7 +1639,7 @@ Rajpipla,Narmada,Gujarat,73.5,21.867,35392
 Dharangaon,Jalgaon,Maharashtra,75.274,21.012,35375
 Mahemdavad,Kheda,Gujarat,72.756,22.824,35368
 Karamsad,Anand,Gujarat,72.904,22.542,35285
-Surandai,Tenkasi district,Tamil Nadu,77.419,8.976,35272
+Surandai,Tenkasi,Tamil Nadu,77.419,8.976,35272
 Manali,Chennai,Tamil Nadu,80.267,13.167,35248
 Waris Aliganj,Nawada,Bihar,85.64,25.017,35243
 Pulgaon,Wardha,Maharashtra,78.321,20.722,35238
@@ -1660,7 +1660,7 @@ Podaturpet,Thiruvallur,Tamil Nadu,79.485,13.282,35000
 Shahabad,District Rampur,Uttar Pradesh,79.01,28.567,34962
 Peruvallur,Malappuram,Kerala,75.933,11.105,34941
 Rairangpur,Mayurbhanj,Odisha,86.174,22.267,34929
-Sirkazhi,Mayiladuthurai district,Tamil Nadu,79.736,11.237,34927
+Sirkazhi,Mayiladuthurai,Tamil Nadu,79.736,11.237,34927
 Kichha,Udham Singh Nagar,Uttarakhand,79.52,28.912,34904
 Vijayapura,Bangalore Rural,Karnataka,77.802,13.297,34866
 Hebbagodi,Bangalore Urban,Karnataka,77.681,12.826,34827
@@ -1784,7 +1784,7 @@ Pirzadaguda,Medchal Malkajgiri,Telangana,78.59,17.395,32586
 Hisua,Nawada,Bihar,85.417,24.834,32585
 Shamshabad,Rangareddi,Telangana,78.418,17.252,32583
 Vallabh Vidyanagar,Anand,Gujarat,72.9,22.533,32581
-Erraguntla,YSR district,Andhra Pradesh,78.54,14.639,32574
+Erraguntla,YSR,Andhra Pradesh,78.54,14.639,32574
 Edappal,Malappuram,Kerala,76.008,10.783,32550
 Manuguru,Bhadradri Kothagudem,Telangana,80.827,17.93,32539
 Soro,Baleshwar,Odisha,86.688,21.279,32531
@@ -1803,7 +1803,7 @@ Anta,Baran,Rajasthan,76.3,25.15,32377
 Gajendragarh,Gadag,Karnataka,75.97,15.736,32359
 Narsinghgarh,Rajgarh,Madhya Pradesh,77.093,23.708,32329
 Kalyandurg,Anantapur,Andhra Pradesh,77.106,14.545,32328
-Chittur,Palakkad district,Kerala,76.747,10.7,32298
+Chittur,Palakkad,Kerala,76.747,10.7,32298
 Madhapar,Kutch,Gujarat,69.699,23.238,32293
 Chhabra,Baran,Rajasthan,76.844,24.665,32285
 Manamadurai,Sivaganga,Tamil Nadu,78.471,9.673,32257
@@ -1849,7 +1849,7 @@ Thanneermukkom,Alappuzha,Kerala,76.381,9.663,31525
 Parur,Ernakulam,Kerala,76.23,10.148,31503
 Gomoh,Dhanbad,Jharkhand,86.152,23.874,31495
 Elur,Ernakulam,Kerala,76.283,10.067,31468
-Chemmumiahpet,YSR district,Andhra Pradesh,78.812,14.463,31416
+Chemmumiahpet,YSR,Andhra Pradesh,78.812,14.463,31416
 Jalalpur,Ambedkar Nagar,Uttar Pradesh,82.739,26.312,31388
 Kharagpur,Munger,Bihar,86.556,25.124,31385
 Sri Madhopur,Sikar District,Rajasthan,75.597,27.466,31366
@@ -1889,20 +1889,20 @@ Pamban,Ramanathapuram,Tamil Nadu,79.211,9.279,30926
 Banda,Sagar,Madhya Pradesh,78.961,24.045,30923
 Kalakkadu,Tirunelveli Kattabo,Tamil Nadu,77.549,8.514,30921
 Kondagaon,Kondagaon,Chhattisgarh,81.664,19.591,30921
-Puthuppariyaram,Palakkad district,Kerala,76.629,10.813,30895
+Puthuppariyaram,Palakkad,Kerala,76.629,10.813,30895
 Vilangudi,Madurai,Tamil Nadu,78.094,9.946,30884
 Rudarpur,Deoria,Uttar Pradesh,83.613,26.445,30873
-Sholinghur,Ranipet district,Tamil Nadu,79.42,13.118,30856
+Sholinghur,Ranipet,Tamil Nadu,79.42,13.118,30856
 Manavadar,Junagadh,Gujarat,70.138,21.498,30850
 Puraini,Bhagalpur,Bihar,86.98,25.143,30829
 Deulgaon Raja,Buldhana,Maharashtra,76.038,20.018,30827
 Dharmadam,Kannur,Kerala,75.465,11.775,30804
-Madurantakam,Chengalpattu district,Tamil Nadu,79.885,12.512,30796
+Madurantakam,Chengalpattu,Tamil Nadu,79.885,12.512,30796
 Kizhuvalam-Koonthalloor,Thiruvananthapuram,Kerala,76.81,8.663,30770
 Dharamsala,Kangra,Himachal Pradesh,76.32,32.22,30764
 Pedana,Krishna,Andhra Pradesh,81.144,16.256,30721
 Kaij,Bid,Maharashtra,76.067,18.714,30704
-Kallamchavadi,Chengalpattu district,Tamil Nadu,80.131,12.953,30702
+Kallamchavadi,Chengalpattu,Tamil Nadu,80.131,12.953,30702
 Un,Banas Kantha,Gujarat,71.77,23.887,30671
 Vadanappally,Thrissur District,Kerala,76.081,10.469,30657
 Irimbiliyam,Malappuram,Kerala,76.092,10.862,30635
@@ -1930,20 +1930,20 @@ Rehli,Sagar,Madhya Pradesh,79.063,23.637,30329
 Udaipur,Jhunjhunu District,Rajasthan,75.472,27.723,30264
 Taramangalam,Salem,Tamil Nadu,77.97,11.694,30222
 Amla,Betul,Madhya Pradesh,78.128,21.925,30215
-Tirukkoyilur,Kallakurichi district,Tamil Nadu,79.203,11.966,30212
+Tirukkoyilur,Kallakurichi,Tamil Nadu,79.203,11.966,30212
 Musiri,Tiruchirappalli,Tamil Nadu,78.444,10.953,30209
 Hirakud,Sambalpur,Odisha,83.873,21.525,30207
 Khair,Aligarh,Uttar Pradesh,77.842,27.942,30173
 Rajauli,Nawada,Bihar,85.5,24.645,30170
 Kakkalapalle,Anantapur,Andhra Pradesh,77.567,14.642,30128
 Cherukavu,Malappuram,Kerala,75.909,11.173,30126
-Seoni Malwa,Narmadapuram district,Madhya Pradesh,77.466,22.45,30100
+Seoni Malwa,Narmadapuram,Madhya Pradesh,77.466,22.45,30100
 Oddanchathiram,Dindigul,Tamil Nadu,77.75,10.48,30064
 Fatehpur Sikri,Agra,Uttar Pradesh,77.66,27.094,30026
 Azhiyur,Kozhikode,Kerala,75.56,11.693,30023
 Byadgi,Haveri,Karnataka,75.487,14.673,30014
 Birpara,Alipurduar,West Bengal,89.145,26.704,30000
-Cherpulassery,Palakkad district,Kerala,76.309,10.877,30000
+Cherpulassery,Palakkad,Kerala,76.309,10.877,30000
 Multai,Betul,Madhya Pradesh,78.258,21.775,29976
 Holenarasipura,Hassan,Karnataka,76.243,12.786,29974
 Talaja,Bhavnagar,Gujarat,72.035,21.353,29948
@@ -1996,7 +1996,7 @@ Ibrahimpatnam,NTR,Andhra Pradesh,80.514,16.583,29432
 Vadakku Valliyur,Tirunelveli Kattabo,Tamil Nadu,77.612,8.383,29417
 Jamtara,Jamtara,Jharkhand,86.803,23.963,29415
 Khedbrahma,Sabarkantha,Gujarat,73.046,24.03,29402
-Tirukkalikkunram,Chengalpattu district,Tamil Nadu,80.055,12.608,29391
+Tirukkalikkunram,Chengalpattu,Tamil Nadu,80.055,12.608,29391
 Talakkolattur,Kozhikode,Kerala,75.758,11.354,29388
 Palkonda,Parvathipuram Manyam,Andhra Pradesh,83.756,18.604,29378
 Cheruthazham,Kannur,Kerala,75.263,12.081,29348
@@ -2027,7 +2027,7 @@ Ponmana,Kollam,Kerala,76.52,9.008,29139
 Mahendragarh,Mahendragarh,Haryana,76.153,28.269,29128
 Mudalgi,Belgaum,Karnataka,74.968,16.337,29128
 Nakrekal,Nalgonda District,Telangana,79.428,17.163,29126
-Unamaucheri,Chengalpattu district,Tamil Nadu,80.107,12.861,29122
+Unamaucheri,Chengalpattu,Tamil Nadu,80.107,12.861,29122
 Gorai,Mumbai Suburban,Maharashtra,72.783,19.25,29107
 Uttamapalaiyam,Theni,Tamil Nadu,77.327,9.807,29050
 Khandela,Sikar District,Rajasthan,75.502,27.605,29044
@@ -2060,15 +2060,15 @@ Soron,Kasganj,Uttar Pradesh,78.746,27.891,28683
 Mukher,Nanded,Maharashtra,77.368,18.706,28647
 Vandiyur,Madurai,Tamil Nadu,78.161,9.909,28646
 Alandi,Pune,Maharashtra,73.899,18.678,28645
-Pattambi,Palakkad district,Kerala,76.184,10.8,28632
+Pattambi,Palakkad,Kerala,76.184,10.8,28632
 Tekkali,Srikakulam,Andhra Pradesh,84.235,18.606,28631
 Duliajan,Dibrugarh,Assam,95.318,27.36,28626
 Duliajan Oil Town,Dibrugarh,Assam,95.314,27.358,28626
 Karaippudur,Tiruppur,Tamil Nadu,77.306,11.057,28602
-Ambikapuram,Palakkad district,Kerala,76.653,10.794,28592
+Ambikapuram,Palakkad,Kerala,76.653,10.794,28592
 Suryampalaiyam,Namakkal,Tamil Nadu,77.712,11.404,28585
 Motipur,Muzaffarpur,Bihar,85.161,26.253,28572
-Alangulam,Tenkasi district,Tamil Nadu,77.499,8.864,28558
+Alangulam,Tenkasi,Tamil Nadu,77.499,8.864,28558
 Addanki,Bapatla,Andhra Pradesh,79.973,15.811,28547
 Bemetara,Bemetara,Chhattisgarh,81.534,21.716,28536
 Milak,District Rampur,Uttar Pradesh,79.17,28.61,28505
@@ -2107,7 +2107,7 @@ Atholi,Kozhikode,Kerala,75.76,11.389,28213
 Shiggaon,Haveri,Karnataka,75.225,14.991,28207
 Pandua,Hugli,West Bengal,88.286,23.075,28205
 Punch,Punch,Jammu and Kashmir,74.093,33.77,28197
-Kottaikadu,Chengalpattu district,Tamil Nadu,79.982,12.256,28172
+Kottaikadu,Chengalpattu,Tamil Nadu,79.982,12.256,28172
 Hangal,Haveri,Karnataka,75.125,14.765,28159
 Jhadeshwar,Bharuch,Gujarat,73.032,21.714,28148
 Polur,Tiruvannamalai,Tamil Nadu,79.124,12.512,28123
@@ -2133,7 +2133,7 @@ Bamor Kalan,Shivpuri,Madhya Pradesh,78.151,24.893,27860
 Umargam,Valsad,Gujarat,72.75,20.197,27859
 Nalbari,Nalbari,Assam,91.44,26.439,27839
 Pallikunnu,Kannur,Kerala,75.357,11.89,27820
-Trittala,Palakkad district,Kerala,76.129,10.803,27796
+Trittala,Palakkad,Kerala,76.129,10.803,27796
 Vadnagar,Mahesana,Gujarat,72.639,23.786,27790
 Jaswantnagar,District Etawah,Uttar Pradesh,78.903,26.883,27777
 Afzalgarh,Bijnor,Uttar Pradesh,78.674,29.394,27753
@@ -2161,7 +2161,7 @@ Pachor,Rajgarh,Madhya Pradesh,76.734,23.71,27396
 Azhoor,Thiruvananthapuram,Kerala,76.799,8.644,27390
 Miranpur,Muzaffarnagar,Uttar Pradesh,77.949,29.29,27390
 Sadri,Pali District,Rajasthan,73.453,25.186,27390
-Kullattur,Chengalpattu district,Tamil Nadu,80.195,12.942,27374
+Kullattur,Chengalpattu,Tamil Nadu,80.195,12.942,27374
 Balussheri,Kozhikode,Kerala,75.829,11.447,27363
 Kalanwali,Sirsa,Haryana,74.972,29.836,27355
 Kadodara,Surat,Gujarat,72.962,21.162,27336
@@ -2212,7 +2212,7 @@ Pirthipur,Niwari,Madhya Pradesh,78.752,25.208,26883
 Vepagunta,Visakhapatnam,Andhra Pradesh,83.216,17.778,26881
 Nocchad,Kozhikode,Kerala,75.755,11.527,26857
 Vadipatti,Madurai,Tamil Nadu,77.961,10.085,26830
-Shenkottai,Tenkasi district,Tamil Nadu,77.246,8.977,26823
+Shenkottai,Tenkasi,Tamil Nadu,77.246,8.977,26823
 Edaccheri,Kozhikode,Kerala,75.625,11.682,26819
 Banmankhi,Purnia,Bihar,87.194,25.889,26806
 Srinivaspur,Kolar,Karnataka,78.212,13.339,26793
@@ -2220,7 +2220,7 @@ Chandur,Chandrapur,Maharashtra,79.172,19.734,26755
 Indapur,Raigarh,Maharashtra,73.25,18.3,26752
 Varappuzha,Ernakulam,Kerala,76.272,10.076,26750
 Kemri,District Rampur,Uttar Pradesh,79.205,28.807,26726
-Alattur,Palakkad district,Kerala,76.533,10.65,26720
+Alattur,Palakkad,Kerala,76.533,10.65,26720
 Bela,Bhojpur,Bihar,84.431,25.557,26707
 Krishnapuram,Alappuzha,Kerala,76.523,9.152,26705
 Kartarpur,Jalandhar,Punjab,75.498,31.443,26701
@@ -2257,7 +2257,7 @@ Anjad,Barwani,Madhya Pradesh,75.055,22.042,26289
 Kotturu,Vijayanagar,Karnataka,76.22,14.824,26289
 Chinnalapatti,Dindigul,Tamil Nadu,77.923,10.285,26285
 Narasannapeta,Srikakulam,Andhra Pradesh,84.045,18.414,26280
-Ongallur-II,Palakkad district,Kerala,76.219,10.79,26273
+Ongallur-II,Palakkad,Kerala,76.219,10.79,26273
 Rampur,District Saharanpur,Uttar Pradesh,77.453,29.806,26257
 Aklera,Jhalawar District,Rajasthan,76.567,24.413,26240
 Mirganj,Gopalganj,Bihar,84.335,26.373,26240
@@ -2383,7 +2383,7 @@ Rania,Sirsa,Haryana,74.837,29.525,25123
 Mugalivakkam,Kancheepuram,Tamil Nadu,80.165,13.021,25117
 Thazhecode,Kozhikode,Kerala,75.976,11.323,25116
 Saiha,Saiha,Mizoram,92.981,22.492,25110
-Chinna Salem,Kallakurichi district,Tamil Nadu,78.874,11.634,25106
+Chinna Salem,Kallakurichi,Tamil Nadu,78.874,11.634,25106
 Vayalar,Alappuzha,Kerala,76.339,9.712,25094
 Ahraura,Mirzapur,Uttar Pradesh,83.033,25.016,25075
 Rampachodavaram,Alluri Sitharama Raju,Andhra Pradesh,81.776,17.441,25074
@@ -2393,20 +2393,20 @@ Kantai,Muzaffarpur,Bihar,85.297,26.214,25051
 Kharkhauda,Sonipat,Haryana,76.911,28.879,25051
 Kanigiri,Prakasam,Andhra Pradesh,79.507,15.406,25045
 Chengannur,Alappuzha,Kerala,76.615,9.316,25043
-Sohagpur,Narmadapuram district,Madhya Pradesh,78.195,22.701,25040
+Sohagpur,Narmadapuram,Madhya Pradesh,78.195,22.701,25040
 Chandauli,Chandauli District,Uttar Pradesh,83.268,25.258,25035
 Paramathi Velur,Namakkal,Tamil Nadu,77.956,11.192,25012
 Velur,Namakkal,Tamil Nadu,78.001,11.108,25012
 Naubatpur,Patna,Bihar,84.961,25.499,25011
 Sandi,Hardoi,Uttar Pradesh,79.952,27.289,25008
-Kolasib,Kolasib district,Mizoram,92.679,24.224,25000
+Kolasib,Kolasib,Mizoram,92.679,24.224,25000
 Marayur,Idukki,Kerala,77.162,10.276,25000
 Padam,Kargil,Ladakh,76.885,33.467,25000
 Shiraguppi,,Maharashtra,74.709,16.619,25000
 Abu,Sirohi,Rajasthan,72.718,24.594,24981
 Sadulshahar,Ganganagar,Rajasthan,74.176,29.909,24980
 Borawar,Nagaur District,Rajasthan,74.676,27.024,24975
-Marutharod,Palakkad district,Kerala,76.699,10.775,24963
+Marutharod,Palakkad,Kerala,76.699,10.775,24963
 Gajwel,Siddipet,Telangana,78.683,17.848,24961
 Devarshola,Nilgiris,Tamil Nadu,76.44,11.544,24954
 Kunda,District Pratapgarh,Uttar Pradesh,81.514,25.717,24948
@@ -2423,7 +2423,7 @@ Kushtagi,Koppal,Karnataka,76.191,15.756,24878
 Churi,Ranchi,Jharkhand,85.013,23.655,24876
 Vellalur,Coimbatore,Tamil Nadu,77.026,10.977,24872
 Sriperumbudur,Kancheepuram,Tamil Nadu,79.942,12.968,24864
-Muthutala,Palakkad district,Kerala,76.16,10.835,24861
+Muthutala,Palakkad,Kerala,76.16,10.835,24861
 Mahwa,Dausa,Rajasthan,76.932,27.046,24846
 Kandahar,Nanded,Maharashtra,77.192,18.873,24843
 Avilala,Tirupati,Andhra Pradesh,79.421,13.611,24839
@@ -2471,7 +2471,7 @@ Kant,Shajahanpur,Uttar Pradesh,79.792,27.81,24430
 Bhokardan,Jalna,Maharashtra,75.77,20.258,24416
 Maheshwar,Khargone,Madhya Pradesh,75.587,22.176,24411
 Thiruthuraipoondi,Thiruvarur,Tamil Nadu,79.633,10.528,24404
-Meenambakkam,Chengalpattu district,Tamil Nadu,80.175,12.985,24334
+Meenambakkam,Chengalpattu,Tamil Nadu,80.175,12.985,24334
 Chiknayakanhalli,Tumkur,Karnataka,76.621,13.416,24292
 Maharajgani,Siwan,Bihar,84.504,26.11,24282
 Ayanavelikulangara Vadakku,Kollam,Kerala,76.523,9.043,24268
@@ -2522,7 +2522,7 @@ Nasrullahganj,Sehore,Madhya Pradesh,77.271,22.684,23788
 Sarjamda,Purbi Singhbhum,Jharkhand,86.226,22.748,23788
 Narakal,Ernakulam,Kerala,76.222,10.038,23760
 Lalgudi,Tiruchirappalli,Tamil Nadu,78.819,10.874,23740
-Ulundurpet,Kallakurichi district,Tamil Nadu,79.287,11.691,23734
+Ulundurpet,Kallakurichi,Tamil Nadu,79.287,11.691,23734
 Lalganj,District Pratapgarh,Uttar Pradesh,81.705,25.932,23728
 Malakpur Kohi Rangpur,New Delhi,Delhi,77.121,28.54,23726
 Nivari,Niwari,Madhya Pradesh,78.8,25.349,23724
@@ -2562,7 +2562,7 @@ Kuchera,Nagaur District,Rajasthan,73.971,26.987,23468
 Pattiyurgramam,Alappuzha,Kerala,76.501,9.177,23460
 Sevilimedu,Kancheepuram,Tamil Nadu,79.686,12.808,23454
 Pawni,Bhandara,Maharashtra,79.636,20.792,23450
-Manesar,Gurugram district,Haryana,76.94,28.353,23448
+Manesar,Gurugram,Haryana,76.94,28.353,23448
 Chhatapur,Supaul,Bihar,87.005,26.22,23425
 Tuneri,Kozhikode,Kerala,75.635,11.697,23421
 Urmar,Hoshiarpur,Punjab,75.635,31.681,23419
@@ -2570,7 +2570,7 @@ Lonar,Buldhana,Maharashtra,76.52,19.985,23416
 Pugalur,Karur,Tamil Nadu,78.021,11.074,23408
 Ramtek,Nagpur,Maharashtra,79.327,21.396,23404
 Monoharpur,Purba Medinipur,West Bengal,88.079,22.108,23362
-Injambakkam,Chengalpattu district,Tamil Nadu,80.249,12.916,23346
+Injambakkam,Chengalpattu,Tamil Nadu,80.249,12.916,23346
 Mandawa,Jhunjhunu District,Rajasthan,75.148,28.055,23335
 Maharajpur,Chhatarpur,Madhya Pradesh,79.732,25.019,23328
 Soygaon,Aurangabad,Maharashtra,75.618,20.596,23320
@@ -2589,7 +2589,7 @@ Bissau,Jhunjhunu District,Rajasthan,75.077,28.247,23227
 Colachel,Kanniyakumari,Tamil Nadu,77.258,8.179,23227
 Sahibganj,Muzaffarpur,Bihar,84.927,26.308,23224
 Karmala,Solapur,Maharashtra,75.194,18.408,23199
-Tharangambadi,Mayiladuthurai district,Tamil Nadu,79.854,11.028,23191
+Tharangambadi,Mayiladuthurai,Tamil Nadu,79.854,11.028,23191
 Hinakallu,Mysore,Karnataka,76.602,12.33,23162
 Thiruvankulam,Ernakulam,Kerala,76.367,9.947,23160
 Tiruverumbur,Tiruchirappalli,Tamil Nadu,78.769,10.794,23156
@@ -2608,8 +2608,8 @@ Pallikonda,Vellore,Tamil Nadu,78.943,12.905,23067
 Asifabad,Kumuram Bheem Asifabad,Telangana,79.284,19.359,23059
 Pipri,Aurangabad,Maharashtra,75.535,19.794,23047
 Indargarh,Datia,Madhya Pradesh,78.562,25.911,23045
-Sivagiri,Tenkasi district,Tamil Nadu,77.429,9.345,23040
-Vadakkanandal,Kallakurichi district,Tamil Nadu,78.835,11.782,23034
+Sivagiri,Tenkasi,Tamil Nadu,77.429,9.345,23040
+Vadakkanandal,Kallakurichi,Tamil Nadu,78.835,11.782,23034
 Ancharakandy,Kannur,Kerala,75.485,11.884,23030
 Trikarpur South,Kasaragod District,Kerala,75.185,12.116,22991
 Hukeri,Belgaum,Karnataka,74.602,16.231,22988
@@ -2618,7 +2618,7 @@ Dooru Verinag,Anantnag,Jammu and Kashmir,75.232,33.559,22968
 Pehladpur Bangar,North Delhi,Delhi,77.081,28.751,22968
 Tiruchanur,Tirupati,Andhra Pradesh,79.449,13.607,22963
 Kanhan,Nagpur,Maharashtra,79.24,21.229,22945
-Gopavaram,YSR district,Andhra Pradesh,78.573,14.784,22936
+Gopavaram,YSR,Andhra Pradesh,78.573,14.784,22936
 Vattalkundu,Dindigul,Tamil Nadu,77.759,10.161,22928
 Dhamanagar,Bhadrak,Odisha,86.45,20.917,22920
 Saidpur,Ghazipur,Uttar Pradesh,83.224,25.537,22904
@@ -2695,7 +2695,7 @@ Panniyannur,Kannur,Kerala,75.576,11.749,22308
 Adanattutekkumuri Kizhakku,Kollam,Kerala,76.514,9.079,22250
 Ankola,Uttar Kannada,Karnataka,74.305,14.66,22249
 Mariahu,Jaunpur,Uttar Pradesh,82.604,25.604,22248
-Kilapavoor,Tenkasi district,Tamil Nadu,77.431,8.909,22231
+Kilapavoor,Tenkasi,Tamil Nadu,77.431,8.909,22231
 Purwa,District Unnao,Uttar Pradesh,80.774,26.458,22220
 Attimarappatti,Thoothukkudi,Tamil Nadu,78.105,8.74,22218
 Dasnapur,Adilabad,Telangana,78.512,19.654,22216
@@ -2720,7 +2720,7 @@ Siwana,Barmer District,Rajasthan,72.422,25.652,22067
 Deoli,Tonk,Rajasthan,75.38,25.757,22065
 Kizhuparamba,Malappuram,Kerala,76.024,11.253,22062
 Palai,Kottayam,Kerala,76.683,9.713,22056
-Chhanera,Khandwa district,Madhya Pradesh,76.695,21.961,22052
+Chhanera,Khandwa,Madhya Pradesh,76.695,21.961,22052
 Marakkanam,Villupuram,Tamil Nadu,79.942,12.192,22034
 Chhatrapur,Ganjam,Odisha,84.984,19.356,22027
 Bhinga,Shrawasti,Uttar Pradesh,81.934,27.703,22016
@@ -2733,7 +2733,7 @@ Sakti,Sakti,Chhattisgarh,82.961,22.027,21955
 Karuvanthuruthy,Kozhikode,Kerala,75.823,11.172,21952
 Kollivayal,Nilgiris,Tamil Nadu,76.482,11.5,21943
 Sancoale,South Goa,Goa,73.904,15.378,21923
-Polichalur,Chengalpattu district,Tamil Nadu,80.142,12.989,21906
+Polichalur,Chengalpattu,Tamil Nadu,80.142,12.989,21906
 Bhabhar,Banas Kantha,Gujarat,71.597,24.072,21894
 Nowrozabad,Umaria District,Madhya Pradesh,80.981,23.352,21883
 Laungowal,Sangrur,Punjab,75.681,30.194,21880
@@ -2785,7 +2785,7 @@ Asika,Ganjam,Odisha,84.66,19.611,21428
 Guruvayur,Thrissur District,Kerala,76.041,10.594,21416
 Lalru,Ajitgarh,Punjab,76.799,30.492,21394
 Chotila,Surendranagar,Gujarat,71.196,22.423,21364
-Vasudevanallur,Tenkasi district,Tamil Nadu,77.412,9.242,21361
+Vasudevanallur,Tenkasi,Tamil Nadu,77.412,9.242,21361
 Kuju,Ramgarh,Jharkhand,85.51,23.725,21356
 Padmanabhapuram,Kanniyakumari,Tamil Nadu,77.326,8.245,21342
 Mandawar,Bijnor,Uttar Pradesh,78.127,29.487,21339
@@ -2805,7 +2805,7 @@ Sanaur,Patiala,Punjab,76.458,30.302,21201
 Reethapuram,Kanniyakumari,Tamil Nadu,77.248,8.184,21177
 Kottappally,Kozhikode,Kerala,75.661,11.613,21169
 Serchhip,Serchhip,Mizoram,92.847,23.293,21158
-Pudupattanam,Chengalpattu district,Tamil Nadu,80.15,12.509,21151
+Pudupattanam,Chengalpattu,Tamil Nadu,80.15,12.509,21151
 Telhara,Akola,Maharashtra,76.839,21.027,21146
 Narkher,Nagpur,Maharashtra,78.534,21.472,21127
 Ajnala,Amritsar,Punjab,74.763,31.845,21107
@@ -2836,7 +2836,7 @@ Sarauli,Bareilly,Uttar Pradesh,79.092,28.494,20923
 Adampur,Jalandhar,Punjab,75.715,31.432,20922
 Badnawar,Dhar,Madhya Pradesh,75.233,23.022,20917
 Banga,Shahid Bhagat Singh Nagar,Punjab,75.995,31.189,20906
-Heli Mandi,Gurugram district,Haryana,76.757,28.345,20906
+Heli Mandi,Gurugram,Haryana,76.757,28.345,20906
 Chincholi,Gulbarga,Karnataka,77.419,17.465,20897
 Hungund,Bagalkot,Karnataka,76.059,16.062,20877
 Thaikkattussery,Alappuzha,Kerala,76.344,9.771,20874
@@ -2849,7 +2849,7 @@ Begun,Chittaurgarh,Rajasthan,75.0,24.983,20836
 Lawngtlai,Lawngtlai,Mizoram,92.899,22.533,20830
 Nandri,Jodhpur,Rajasthan,73.101,26.312,20827
 Dhing,Nagaon,Assam,92.473,26.468,20826
-Vadakarai Kil Pidagai,Tenkasi district,Tamil Nadu,77.274,9.04,20821
+Vadakarai Kil Pidagai,Tenkasi,Tamil Nadu,77.274,9.04,20821
 Clement Town,Dehradun,Uttarakhand,78.009,30.264,20806
 Sonepur,Subarnapur,Odisha,83.917,20.833,20770
 Kaikalur,Eluru,Andhra Pradesh,81.214,16.552,20763
@@ -2860,7 +2860,7 @@ Muthukulam,Alappuzha,Kerala,76.459,9.217,20740
 Alipur,North Delhi,Delhi,77.133,28.799,20736
 Achampet,Nagarkurnool,Telangana,78.638,16.398,20721
 Ghorabandha,Purbi Singhbhum,Jharkhand,86.271,22.772,20718
-Koduvayur,Palakkad district,Kerala,76.659,10.687,20703
+Koduvayur,Palakkad,Kerala,76.659,10.687,20703
 Samalapuram,Coimbatore,Tamil Nadu,77.198,11.072,20691
 Chakia,Purba Champaran,Bihar,85.047,26.416,20686
 Jining,West Siang,Arunachal Pradesh,94.854,28.216,20684
@@ -2897,7 +2897,7 @@ Baud,Baudh,Odisha,84.326,20.838,20424
 Nimaj,Pali District,Rajasthan,74.001,26.15,20424
 Korochi,Kolhapur,Maharashtra,74.445,16.719,20420
 Tufanganj,Cooch Behar District,West Bengal,89.665,26.317,20420
-Pataudi,Gurugram district,Haryana,76.779,28.325,20418
+Pataudi,Gurugram,Haryana,76.779,28.325,20418
 Dharur,Bid,Maharashtra,76.109,18.82,20417
 Pariyaram,Kannur,Kerala,75.325,12.059,20405
 French Rocks,Mandya,Karnataka,76.674,12.501,20399
@@ -2926,12 +2926,12 @@ Srinagar,Garhwal,Uttarakhand,78.783,30.222,20216
 Kataiya,Gopalganj,Bihar,84.083,26.568,20193
 Nirmali,Supaul,Bihar,86.585,26.314,20189
 Surajpur,Surajpur,Chhattisgarh,82.868,23.213,20189
-Puliyankannu,Ranipet district,Tamil Nadu,79.308,12.939,20171
+Puliyankannu,Ranipet,Tamil Nadu,79.308,12.939,20171
 Morwa,Panch Mahals,Gujarat,73.839,22.905,20168
 Pattyam,Kannur,Kerala,75.564,11.793,20161
 Kaimori,Jabalpur,Madhya Pradesh,79.744,23.385,20154
 Mau,Bhind,Madhya Pradesh,78.671,26.266,20147
-Pudussery West,Palakkad district,Kerala,76.728,10.788,20140
+Pudussery West,Palakkad,Kerala,76.728,10.788,20140
 Mau Aimma,Prayagraj,Uttar Pradesh,81.923,25.695,20123
 Chinnavadampatti,Coimbatore,Tamil Nadu,76.984,11.061,20122
 Falakata,Alipurduar,West Bengal,89.204,26.52,20119
@@ -3020,7 +3020,7 @@ Visavadar,Junagadh,Gujarat,70.75,21.34,19515
 Pinahat,Agra,Uttar Pradesh,78.376,26.885,19511
 Pennadam,Cuddalore,Tamil Nadu,79.242,11.404,19494
 Nainwa,Bundi District,Rajasthan,75.85,25.771,19485
-Rameswaram,YSR district,Andhra Pradesh,78.543,14.74,19483
+Rameswaram,YSR,Andhra Pradesh,78.543,14.74,19483
 Jansath,Muzaffarnagar,Uttar Pradesh,77.85,29.325,19467
 Santrampur,Mahisagar,Gujarat,73.895,23.19,19465
 Richha,Bareilly,Uttar Pradesh,79.523,28.695,19459
@@ -3070,7 +3070,7 @@ Kadikkad,Thrissur District,Kerala,75.98,10.671,19147
 Biswanath Chariali,Biswanath,Assam,93.147,26.726,19145
 Siwani,Bhiwani,Haryana,75.615,28.909,19143
 Honnavar,Uttar Kannada,Karnataka,74.445,14.281,19109
-Jalladiampet,Chengalpattu district,Tamil Nadu,80.208,12.92,19100
+Jalladiampet,Chengalpattu,Tamil Nadu,80.208,12.92,19100
 Torur,Mahabubabad,Telangana,79.659,17.584,19100
 Mir Pur Turk,North East Delhi,Delhi,77.264,28.705,19098
 Bhitarwar,Gwalior,Madhya Pradesh,78.111,25.792,19096
@@ -3151,7 +3151,7 @@ Kim,Surat,Gujarat,72.927,21.401,18638
 Mamsapuram,Virudhunagar,Tamil Nadu,77.588,9.5,18635
 Mangattidam,Kannur,Kerala,75.544,11.843,18627
 Silvani,Raisen,Madhya Pradesh,78.441,23.303,18623
-Tyagadurgam,Kallakurichi district,Tamil Nadu,79.077,11.741,18605
+Tyagadurgam,Kallakurichi,Tamil Nadu,79.077,11.741,18605
 Kharupatia,Darrang,Assam,92.147,26.518,18599
 Palappallam,Kanniyakumari,Tamil Nadu,77.248,8.209,18589
 Palaiyampatti,Virudhunagar,Tamil Nadu,78.098,9.539,18576
@@ -3199,7 +3199,7 @@ Naldurg,Osmanabad,Maharashtra,76.282,17.817,18341
 Thasra,Kheda,Gujarat,73.212,22.798,18337
 Bada Malhera,Chhatarpur,Madhya Pradesh,79.307,24.564,18335
 Kakori,Lucknow District,Uttar Pradesh,80.786,26.868,18332
-Alangayam,Tirupattur district,Tamil Nadu,78.752,12.622,18327
+Alangayam,Tirupattur,Tamil Nadu,78.752,12.622,18327
 Cheranmahadevi,Tirunelveli Kattabo,Tamil Nadu,77.57,8.675,18327
 Ramjibanpur,Paschim Medinipur,West Bengal,87.609,22.828,18318
 Hutagalli,Mysore,Karnataka,76.586,12.342,18308
@@ -3260,7 +3260,7 @@ Honnali,Davanagere,Karnataka,75.645,14.24,17928
 Titabor Town,Jorhat,Assam,94.194,26.592,17920
 Samdari,Barmer District,Rajasthan,72.579,25.813,17915
 Saiyad-ul-ajaib,South Delhi,Delhi,77.204,28.519,17914
-Pudunagaram,Palakkad district,Kerala,76.684,10.68,17892
+Pudunagaram,Palakkad,Kerala,76.684,10.68,17892
 Bayad,Arvalli,Gujarat,73.215,23.223,17886
 Kanjari,Kheda,Gujarat,72.921,22.612,17881
 Vadlapudi,Nellore,Andhra Pradesh,79.804,14.311,17881
@@ -3340,7 +3340,7 @@ Bareta,Mansa,Punjab,75.696,29.864,17432
 Kavisuryanagar,Ganjam,Odisha,84.76,19.581,17430
 Puthur,Thrissur District,Kerala,76.279,10.487,17430
 Hat Piplia,Dewas,Madhya Pradesh,76.3,22.769,17419
-Bhundsi,Gurugram district,Haryana,77.061,28.351,17410
+Bhundsi,Gurugram,Haryana,77.061,28.351,17410
 Naregal,Gadag,Karnataka,75.808,15.573,17403
 Bermo,Bokaro,Jharkhand,85.935,23.788,17401
 Khongapani,Manendragarh Chirimiri Bharatpur,Chhattisgarh,82.163,23.191,17400
@@ -3407,7 +3407,7 @@ Eravattur,Kozhikode,Kerala,75.738,11.58,17016
 Nawabganj,Gonda,Uttar Pradesh,82.141,26.864,17015
 Maghar,Sant Kabir Nagar,Uttar Pradesh,83.128,26.756,17011
 Varam,Kannur,Kerala,75.413,11.9,17008
-Ongallur-I,Palakkad district,Kerala,76.219,10.803,16998
+Ongallur-I,Palakkad,Kerala,76.219,10.803,16998
 Bicholim,North Goa,Goa,73.946,15.593,16986
 Hukumpeta,East Godavari,Andhra Pradesh,81.802,16.989,16985
 Valvachatottam,Kanniyakumari,Tamil Nadu,77.256,8.28,16965
@@ -3431,7 +3431,7 @@ Sultanpur,Kapurthala,Punjab,75.196,31.215,16877
 Ahor,Jalore,Rajasthan,72.78,25.369,16867
 Siralkoppa,Shimoga,Karnataka,75.25,14.381,16864
 Sithurajapuram,Virudhunagar,Tamil Nadu,77.787,9.421,16860
-Vandalur,Chengalpattu district,Tamil Nadu,80.081,12.892,16852
+Vandalur,Chengalpattu,Tamil Nadu,80.081,12.892,16852
 Moreh,Tengnoupal,Manipur,94.301,24.251,16847
 Chelamartam,Ernakulam,Kerala,76.457,10.137,16844
 Challapalle,Krishna,Andhra Pradesh,80.931,16.118,16841
@@ -3444,7 +3444,7 @@ Arkalgud,Hassan,Karnataka,76.06,12.762,16810
 Kamakhyanagar,Dhenkanal,Odisha,85.545,20.934,16810
 Budhni,Sehore,Madhya Pradesh,77.681,22.787,16808
 Pinarayi,Kannur,Kerala,75.481,11.805,16801
-Pachchal,Tirupattur district,Tamil Nadu,78.555,12.511,16789
+Pachchal,Tirupattur,Tamil Nadu,78.555,12.511,16789
 Navalpattu,Tiruchirappalli,Tamil Nadu,78.776,10.751,16788
 Vathirairuppu,Virudhunagar,Tamil Nadu,77.639,9.635,16784
 Sivagiri,Erode,Tamil Nadu,77.788,11.12,16779
@@ -3457,12 +3457,12 @@ Vada,Palghar,Maharashtra,73.148,19.653,16750
 Kadod,Surat,Gujarat,73.22,21.217,16747
 Valavanur,Villupuram,Tamil Nadu,79.582,11.921,16745
 Khapat,Porbandar,Gujarat,69.613,21.654,16744
-Babai,Narmadapuram district,Madhya Pradesh,77.935,22.703,16741
+Babai,Narmadapuram,Madhya Pradesh,77.935,22.703,16741
 Andada,Bharuch,Gujarat,73.022,21.656,16730
 Beri Khas,Jhajjar,Haryana,76.577,28.701,16727
 Dera Mandi,South Delhi,Delhi,77.176,28.436,16725
 Chanaje,Raigarh,Maharashtra,72.953,18.861,16714
-Samburvadakara,Tenkasi district,Tamil Nadu,77.388,8.999,16709
+Samburvadakara,Tenkasi,Tamil Nadu,77.388,8.999,16709
 Thorapadi,Vellore,Tamil Nadu,79.124,12.892,16700
 Karingal,Kanniyakumari,Tamil Nadu,77.243,8.236,16691
 Nal Khera,Agar Malwa,Madhya Pradesh,76.243,23.836,16690
@@ -3477,7 +3477,7 @@ Baihar,Balaghat,Madhya Pradesh,80.55,22.101,16650
 Malihabad,Lucknow District,Uttar Pradesh,80.711,26.922,16649
 Jhusi,Prayagraj,Uttar Pradesh,81.906,25.437,16642
 Trajpar,Morbi,Gujarat,70.867,22.816,16637
-Pudusseri,Palakkad district,Kerala,76.786,10.758,16629
+Pudusseri,Palakkad,Kerala,76.786,10.758,16629
 Pattamadai,Tirunelveli Kattabo,Tamil Nadu,77.584,8.673,16625
 Cuncolim,South Goa,Goa,73.994,15.177,16623
 Pathalgaon,Jashpur,Chhattisgarh,83.464,22.557,16613
@@ -3534,7 +3534,7 @@ Bahula,Paschim Bardhaman,West Bengal,87.165,23.652,16264
 Ayyampettai,Thanjavur,Tamil Nadu,79.18,10.901,16263
 Naroli,Dadra & Nagar Haveli,Dadra and Nagar Haveli and Daman and Diu,72.942,20.274,16260
 Nuh,Nuh,Haryana,77.001,28.103,16260
-Thimiri,Ranipet district,Tamil Nadu,79.308,12.828,16246
+Thimiri,Ranipet,Tamil Nadu,79.308,12.828,16246
 Ellakkudi,Tiruchirappalli,Tamil Nadu,78.75,10.806,16244
 Kamalganj,Ferrukhabad,Uttar Pradesh,79.631,27.262,16222
 Bhikangaon,Khargone,Madhya Pradesh,75.964,21.868,16217
@@ -3548,12 +3548,12 @@ Sanwer,Indore,Madhya Pradesh,75.827,22.974,16150
 Nallavila,Kanniyakumari,Tamil Nadu,77.344,8.205,16138
 Kamayakkavundanpatti,Theni,Tamil Nadu,77.32,9.739,16134
 Bijapur,Bijapur,Chhattisgarh,80.816,18.794,16129
-Kuthalam,Mayiladuthurai district,Tamil Nadu,79.562,11.074,16125
+Kuthalam,Mayiladuthurai,Tamil Nadu,79.562,11.074,16125
 Chengalam,Kottayam,Kerala,76.468,9.597,16111
 Cherukunnu,Kannur,Kerala,75.287,11.996,16111
 Kuda,Chumoukedima,Nagaland,93.739,25.891,16108
 Chevvoor,Thrissur District,Kerala,76.209,10.459,16086
-Vaniyamkulam,Palakkad district,Kerala,76.334,10.783,16085
+Vaniyamkulam,Palakkad,Kerala,76.334,10.783,16085
 Tevaram,Theni,Tamil Nadu,77.281,9.897,16079
 Bhiloda,Arvalli,Gujarat,73.247,23.768,16074
 Shahi,Bareilly,Uttar Pradesh,79.318,28.55,16064
@@ -3640,7 +3640,7 @@ Narayankher,Sangareddy,Telangana,77.773,18.034,15610
 Salangaippalaiyam,Erode,Tamil Nadu,77.571,11.426,15609
 Baberu,District Banda,Uttar Pradesh,80.704,25.547,15607
 Danta,Sikar District,Rajasthan,75.187,27.296,15594
-Badshahpur,Gurugram district,Haryana,77.049,28.393,15593
+Badshahpur,Gurugram,Haryana,77.049,28.393,15593
 Chengala,Kasaragod District,Kerala,75.05,12.498,15588
 Haripad,Alappuzha,Kerala,76.455,9.284,15588
 Gulgam,Kupwara,Jammu and Kashmir,74.217,34.55,15587
@@ -3712,14 +3712,14 @@ Kangeyanallur,Vellore,Tamil Nadu,79.151,12.951,15177
 Buguda,Ganjam,Odisha,84.791,19.808,15176
 Khapa,Nagpur,Maharashtra,78.982,21.422,15175
 Petlawad,Jhabua,Madhya Pradesh,74.798,23.011,15174
-Mahabalipuram,Chengalpattu district,Tamil Nadu,80.193,12.621,15172
+Mahabalipuram,Chengalpattu,Tamil Nadu,80.193,12.621,15172
 Ghantapada,Angul District,Odisha,85.188,20.935,15169
 Sultan Pur,South Delhi,Delhi,77.161,28.496,15160
 Lormi,Mungeli,Chhattisgarh,81.702,22.274,15156
 Ottakkadai,Madurai,Tamil Nadu,78.189,9.958,15152
 Korwai,Vidisha,Madhya Pradesh,78.04,24.118,15136
 Kenda,Puruliya,West Bengal,86.515,23.196,15131
-Ayikudi,Tenkasi district,Tamil Nadu,77.345,9.003,15129
+Ayikudi,Tenkasi,Tamil Nadu,77.345,9.003,15129
 Karamuck,Thrissur District,Kerala,76.104,10.484,15129
 Pupri,Sitamarhi,Bihar,85.703,26.471,15129
 Saligram,Udupi,Karnataka,74.709,13.499,15123
@@ -3808,7 +3808,7 @@ Dongargaon,Raj Nandgaon,Chhattisgarh,80.851,20.972,14693
 Khanpur,Bulandshahr,Uttar Pradesh,78.065,28.534,14688
 Nilaiyur,Madurai,Tamil Nadu,78.06,9.857,14684
 Walajabad,Kancheepuram,Tamil Nadu,79.824,12.79,14684
-Kamalapuram,YSR district,Andhra Pradesh,78.669,14.598,14677
+Kamalapuram,YSR,Andhra Pradesh,78.669,14.598,14677
 Bhalpara,Gir Somnath,Gujarat,70.387,20.914,14676
 Manantheri,Kannur,Kerala,75.609,11.841,14667
 Chhawala,South West Delhi,Delhi,77.003,28.563,14662
@@ -3830,7 +3830,7 @@ Thazhakara,Alappuzha,Kerala,76.567,9.25,14596
 Bariarpur,Munger,Bihar,86.576,25.288,14595
 Wadgaon,Pune,Maharashtra,73.639,18.739,14595
 Gautampura,Indore,Madhya Pradesh,75.519,22.987,14584
-Kaveripak,Ranipet district,Tamil Nadu,79.462,12.909,14583
+Kaveripak,Ranipet,Tamil Nadu,79.462,12.909,14583
 Gamdi,Anand,Gujarat,72.968,22.572,14582
 Deori,Gondiya,Maharashtra,80.367,21.068,14579
 Ammapettai,Thanjavur,Tamil Nadu,79.32,10.795,14572
@@ -3866,7 +3866,7 @@ Karari,Kaushambi District,Uttar Pradesh,81.427,25.452,14403
 Tendukheda,Damoh,Madhya Pradesh,79.539,23.396,14399
 Jandli,Ambala,Haryana,76.796,30.357,14397
 Bhimnagar,Wardha,Maharashtra,78.584,20.724,14394
-Alapakam,Chengalpattu district,Tamil Nadu,80.111,12.894,14390
+Alapakam,Chengalpattu,Tamil Nadu,80.111,12.894,14390
 Brahmakulam,Thrissur District,Kerala,76.069,10.581,14390
 Manjathala,Nilgiris,Tamil Nadu,76.779,11.362,14383
 Lanja,Ratnagiri,Maharashtra,73.55,16.861,14377
@@ -3952,7 +3952,7 @@ Kesrisinghpur,Ganganagar,Rajasthan,73.621,29.948,14010
 Kozhukkallur,Kozhikode,Kerala,75.708,11.515,14007
 Tenambakkam,Kancheepuram,Tamil Nadu,79.734,12.81,13994
 Avinissery,Thrissur District,Kerala,76.23,10.47,13983
-Takkolam,Ranipet district,Tamil Nadu,79.733,13.016,13983
+Takkolam,Ranipet,Tamil Nadu,79.733,13.016,13983
 Srimushnam,Cuddalore,Tamil Nadu,79.404,11.401,13971
 Karuppur,Salem,Tamil Nadu,78.092,11.717,13967
 Kodala,Ganjam,Odisha,84.941,19.624,13965
@@ -3988,7 +3988,7 @@ Basugaon,Chirang,Assam,90.42,26.467,13849
 Kunkuri,Jashpur,Chhattisgarh,83.951,22.742,13846
 Bhimavaram,Hanamkonda,Telangana,79.539,18.03,13841
 Savgadh,Sabarkantha,Gujarat,72.95,23.616,13841
-Udayendram,Tirupattur district,Tamil Nadu,78.623,12.696,13837
+Udayendram,Tirupattur,Tamil Nadu,78.623,12.696,13837
 Nagrota,Jammu,Jammu and Kashmir,74.913,32.801,13836
 Barod,Agar Malwa,Madhya Pradesh,75.812,23.789,13834
 Cheruthuruthi,Thrissur District,Kerala,76.274,10.746,13828
@@ -4012,15 +4012,15 @@ Malsisar,Jhunjhunu District,Rajasthan,75.297,28.354,13719
 Pennathur,Tiruvannamalai,Tamil Nadu,79.226,12.247,13718
 Mangawan,Rewa,Madhya Pradesh,81.546,24.668,13700
 Sivni,Akola,Maharashtra,77.049,20.688,13699
-Pandhana,Khandwa district,Madhya Pradesh,76.225,21.698,13694
+Pandhana,Khandwa,Madhya Pradesh,76.225,21.698,13694
 Radaur,Yamunanagar,Haryana,77.152,30.027,13690
 Amethi,Amethi,Uttar Pradesh,81.805,26.157,13684
 Tekanpur,Gwalior,Madhya Pradesh,78.283,25.994,13681
 Kannadiparamba,Kannur,Kerala,75.403,11.937,13677
 Pratapgarh,District Pratapgarh,Uttar Pradesh,81.942,25.895,13672
 Kalanaur,Gurdaspur,Punjab,75.151,32.012,13671
-Vengavasal,Chengalpattu district,Tamil Nadu,80.169,12.899,13671
-Tirupporur,Chengalpattu district,Tamil Nadu,80.19,12.726,13666
+Vengavasal,Chengalpattu,Tamil Nadu,80.169,12.899,13671
+Tirupporur,Chengalpattu,Tamil Nadu,80.19,12.726,13666
 Karikad,Thrissur District,Kerala,76.068,10.701,13656
 Sanquelim,North Goa,Goa,74.008,15.564,13651
 Tikri,Baghpat,Uttar Pradesh,77.355,29.229,13646
@@ -4044,8 +4044,8 @@ Nandelav,Bharuch,Gujarat,72.996,21.72,13583
 Gopamau,Hardoi,Uttar Pradesh,80.285,27.535,13581
 Badarwas,Shivpuri,Madhya Pradesh,77.565,24.975,13571
 Tingalachi,Kanniyakumari,Tamil Nadu,77.304,8.201,13567
-Achanputtur,Tenkasi district,Tamil Nadu,77.297,9.041,13566
-Singapperumalkovil,Chengalpattu district,Tamil Nadu,80.007,12.759,13566
+Achanputtur,Tenkasi,Tamil Nadu,77.297,9.041,13566
+Singapperumalkovil,Chengalpattu,Tamil Nadu,80.007,12.759,13566
 Lanji,Balaghat,Madhya Pradesh,80.541,21.502,13558
 Ara,Ramgarh,Jharkhand,85.541,23.76,13547
 Sanaswadi,Pune,Maharashtra,74.109,18.664,13543
@@ -4053,7 +4053,7 @@ Pudu,Dakshina Kannada,Karnataka,74.967,12.867,13533
 Lohogaon,Pune,Maharashtra,73.927,18.599,13529
 Anuppankulam,Virudhunagar,Tamil Nadu,77.843,9.419,13526
 Patiali,Kasganj,Uttar Pradesh,78.998,27.691,13515
-Farrukhnagar,Gurugram district,Haryana,76.824,28.447,13513
+Farrukhnagar,Gurugram,Haryana,76.824,28.447,13513
 Shahpur,Palamu,Jharkhand,84.054,24.031,13513
 Karimangalam,Dharmapuri,Tamil Nadu,78.203,12.309,13511
 Dhakuakhana,Lakhimpur,Assam,94.457,27.201,13502
@@ -4102,7 +4102,7 @@ Kuttyattur,Kannur,Kerala,75.488,11.97,13244
 Hajan,Bandipore,Jammu and Kashmir,74.617,34.299,13239
 Kanor,Udaipur,Rajasthan,74.265,24.434,13239
 Kaniyarakod-Kizhakumuri,Thrissur District,Kerala,76.434,10.744,13236
-Tirumullaivasal,Mayiladuthurai district,Tamil Nadu,79.837,11.24,13234
+Tirumullaivasal,Mayiladuthurai,Tamil Nadu,79.837,11.24,13234
 Bhadkodara,Bharuch,Gujarat,73.015,21.604,13233
 Kodumudi,Erode,Tamil Nadu,77.884,11.078,13225
 Uklana,Hisar,Haryana,75.878,29.511,13219
@@ -4173,13 +4173,13 @@ Katavallur,Thrissur District,Kerala,76.07,10.717,12912
 Serula,North Goa,Goa,73.843,15.548,12908
 Karivali,Thane,Maharashtra,73.038,19.292,12907
 Bilaua,Gwalior,Madhya Pradesh,78.275,26.05,12893
-Mundi,Khandwa district,Madhya Pradesh,76.493,22.067,12889
+Mundi,Khandwa,Madhya Pradesh,76.493,22.067,12889
 Curtorim,South Goa,Goa,74.022,15.276,12886
 Tati,Ranchi,Jharkhand,85.438,23.377,12878
 Lakhipur,Cachar,Assam,93.009,24.793,12871
 Shahpur,Rajkot,Gujarat,70.771,22.156,12867
 Sakri,Bilaspur,Chhattisgarh,82.082,22.105,12861
-Thirumittacode-II,Palakkad district,Kerala,76.161,10.732,12855
+Thirumittacode-II,Palakkad,Kerala,76.161,10.732,12855
 Puluvappatti,Coimbatore,Tamil Nadu,76.816,10.963,12853
 Ratannagar,Churu District,Rajasthan,74.955,28.213,12841
 Chandla,Chhatarpur,Madhya Pradesh,80.193,25.071,12838
@@ -4257,23 +4257,23 @@ Gua,Pashchim Singhbhum,Jharkhand,85.388,22.214,12554
 Samarvarni,Dadra & Nagar Haveli,Dadra and Nagar Haveli and Daman and Diu,73.008,20.256,12553
 Uniara,Tonk,Rajasthan,76.026,25.915,12551
 Nagothana,Raigarh,Maharashtra,73.135,18.542,12549
-Sembedu,Ranipet district,Tamil Nadu,79.563,13.13,12548
+Sembedu,Ranipet,Tamil Nadu,79.563,13.13,12548
 Singarva,Ahmadabad,Gujarat,72.697,23.023,12547
 Akoda,Bhind,Madhya Pradesh,78.904,26.533,12534
 Hansot,Bharuch,Gujarat,72.808,21.585,12525
-Ammur,Ranipet district,Tamil Nadu,79.363,12.975,12513
+Ammur,Ranipet,Tamil Nadu,79.363,12.975,12513
 Hadiaya,Barnala,Punjab,75.502,30.328,12507
 Kondur,Cuddalore,Tamil Nadu,79.704,11.754,12506
 Chundal,Thrissur District,Kerala,76.092,10.624,12502
 Vengurla,Sindhudurg,Maharashtra,73.632,15.861,12498
 Vedasandur,Dindigul,Tamil Nadu,77.95,10.531,12493
 Mayyil,Kannur,Kerala,75.438,11.985,12490
-Karunguli,Chengalpattu district,Tamil Nadu,79.904,12.533,12485
+Karunguli,Chengalpattu,Tamil Nadu,79.904,12.533,12485
 Siat,Pali District,Rajasthan,73.738,25.888,12472
 Dunetha,Daman District,Dadra and Nagar Haveli and Daman and Diu,72.851,20.429,12470
 Navelim,North Goa,Goa,73.983,15.533,12469
 Arumbavur,Perambalur,Tamil Nadu,78.73,11.381,12467
-Pudur,Tenkasi district,Tamil Nadu,77.208,9.0,12457
+Pudur,Tenkasi,Tamil Nadu,77.208,9.0,12457
 Vaddu,Ballari,Karnataka,76.631,15.187,12453
 Marandahalli,Dharmapuri,Tamil Nadu,78.003,12.388,12451
 Bomminayakkanpatti,Salem,Tamil Nadu,78.055,11.682,12448
@@ -4315,7 +4315,7 @@ Pavaratti,Thrissur District,Kerala,76.062,10.565,12299
 Athmallik,Angul District,Odisha,84.535,20.721,12298
 Atmakur,Wanaparthy,Telangana,77.809,16.338,12297
 Parnera,Valsad,Gujarat,72.948,20.561,12296
-Hatwans,Narmadapuram district,Madhya Pradesh,78.346,22.768,12295
+Hatwans,Narmadapuram,Madhya Pradesh,78.346,22.768,12295
 Barjora,Bankura,West Bengal,87.29,23.428,12294
 Tharike,Ludhiana,Punjab,75.782,30.867,12294
 Bhagdawada,Valsad,Gujarat,72.914,20.433,12291
@@ -4360,7 +4360,7 @@ Sankheda,Chhotaudepur,Gujarat,73.578,22.17,12077
 Bori,Nagpur,Maharashtra,79.004,20.912,12072
 Peragam,Thrissur District,Kerala,76.024,10.599,12072
 Habibpur,Bhagalpur,Bihar,86.947,25.238,12063
-Pachmarhi,Narmadapuram district,Madhya Pradesh,78.433,22.468,12062
+Pachmarhi,Narmadapuram,Madhya Pradesh,78.433,22.468,12062
 Trimbak,Nashik,Maharashtra,73.529,19.933,12056
 Saurikh,Kannauj,Uttar Pradesh,79.488,27.031,12055
 Karukkalvadi,Salem,Tamil Nadu,78.013,11.671,12052
@@ -4385,7 +4385,7 @@ Colva,South Goa,Goa,73.923,15.28,12000
 Dayapar,Kutch,Gujarat,68.902,23.634,12000
 Etikoppaka,Anakapalli,Andhra Pradesh,82.733,17.5,12000
 Khairabad,Kota,Rajasthan,75.931,24.66,11993
-Karumbakkam,Chengalpattu district,Tamil Nadu,80.091,12.702,11992
+Karumbakkam,Chengalpattu,Tamil Nadu,80.091,12.702,11992
 Sailana,Ratlam,Madhya Pradesh,74.923,23.462,11989
 Paramati,Namakkal,Tamil Nadu,78.021,11.154,11986
 Cavelossim,South Goa,Goa,73.942,15.173,11983
@@ -4507,7 +4507,7 @@ Rajgamar,Korba,Chhattisgarh,82.833,22.382,11544
 Uppala,Kasaragod District,Kerala,74.901,12.684,11542
 Kolazhi,Thrissur District,Kerala,76.219,10.572,11540
 Dharmaram,Karimnagar,Telangana,79.489,18.304,11537
-Panapakkam,Ranipet district,Tamil Nadu,79.566,12.921,11536
+Panapakkam,Ranipet,Tamil Nadu,79.566,12.921,11536
 Tsrar Sharif,Badgam,Jammu and Kashmir,74.765,33.863,11533
 Chakai,Jamui,Bihar,86.398,24.549,11525
 Patrasaer,Bankura,West Bengal,87.533,23.197,11520
@@ -4532,7 +4532,7 @@ Narayanavanam,Tirupati,Andhra Pradesh,79.589,13.426,11432
 Pudur,Vellore,Tamil Nadu,79.144,12.998,11432
 Sargur,Mysore,Karnataka,76.396,12.0,11425
 Nagina,Nuh,Haryana,76.982,27.917,11417
-Modameedipalle,YSR district,Andhra Pradesh,78.561,14.736,11397
+Modameedipalle,YSR,Andhra Pradesh,78.561,14.736,11397
 Azhagiapandipuram,Kanniyakumari,Tamil Nadu,77.444,8.301,11392
 Kadiyampatti,Salem,Tamil Nadu,78.096,11.872,11390
 Kuttali,Kozhikode,Kerala,75.767,11.585,11389
@@ -4588,7 +4588,7 @@ Marungur,Kanniyakumari,Tamil Nadu,77.504,8.172,11236
 Kadambuttur,Thiruvallur,Tamil Nadu,79.862,13.098,11235
 Srirampura,Mysore,Karnataka,76.622,12.255,11234
 Shivatkar,Pune,Maharashtra,74.214,18.102,11228
-Rayagiri,Tenkasi district,Tamil Nadu,77.448,9.304,11223
+Rayagiri,Tenkasi,Tamil Nadu,77.448,9.304,11223
 Anandnagar,Maharajganj,Uttar Pradesh,83.272,27.101,11220
 Chandur,Medak,Telangana,78.1,17.875,11220
 Chapra,Karimganj,Assam,92.558,24.87,11220
@@ -4627,7 +4627,7 @@ Bisenda Buzurg,District Banda,Uttar Pradesh,80.619,25.404,11100
 Kulattur,Tiruchirappalli,Tamil Nadu,78.551,10.705,11083
 Bhattian,Ludhiana,Punjab,75.829,30.961,11066
 Hanur,Chamrajnagar,Karnataka,77.302,12.087,11066
-Cheyyur,Chengalpattu district,Tamil Nadu,80.003,12.349,11060
+Cheyyur,Chengalpattu,Tamil Nadu,80.003,12.349,11060
 Chiramanangad,Thrissur District,Kerala,76.118,10.69,11060
 Kottaram,Kanniyakumari,Tamil Nadu,77.524,8.119,11055
 Ghogaon,Khargone,Madhya Pradesh,75.747,21.916,11054
@@ -4692,7 +4692,7 @@ Kalappanayakkanpatti,Namakkal,Tamil Nadu,78.244,11.328,10831
 Sangmeshwar,Nashik,Maharashtra,74.528,20.55,10815
 Dispur,Kamrup Metropolitan,Assam,91.801,26.136,10812
 Nangavalli,Salem,Tamil Nadu,77.891,11.762,10809
-Nemili,Ranipet district,Tamil Nadu,79.617,12.978,10806
+Nemili,Ranipet,Tamil Nadu,79.617,12.978,10806
 Jali,Uttar Kannada,Karnataka,74.531,13.99,10802
 Tekkumbagam,Ernakulam,Kerala,76.417,10.123,10798
 Ajjampur,Chikmagalur,Karnataka,76.007,13.728,10795
@@ -4816,13 +4816,13 @@ Amha,Supaul,Bihar,86.691,26.052,10396
 Champua,Kendujhar,Odisha,85.665,22.067,10394
 Peraiyur,Madurai,Tamil Nadu,77.79,9.736,10394
 Manglya,Indore,Madhya Pradesh,75.926,22.815,10393
-Nattarampalli,Tirupattur district,Tamil Nadu,78.512,12.592,10390
+Nattarampalli,Tirupattur,Tamil Nadu,78.512,12.592,10390
 Umrangso,Dima Hasao District,Assam,92.738,25.512,10376
 Eraniel,Kanniyakumari,Tamil Nadu,77.317,8.206,10375
 Kampur Town,Nagaon,Assam,92.659,26.16,10371
 Pfutsero,Phek,Nagaland,94.298,25.57,10371
 Kannivadi,Dindigul,Tamil Nadu,77.83,10.379,10369
-Acharapakkam,Chengalpattu district,Tamil Nadu,79.817,12.403,10362
+Acharapakkam,Chengalpattu,Tamil Nadu,79.817,12.403,10362
 Amanpur,Kasganj,Uttar Pradesh,78.738,27.712,10362
 Lohian,Jalandhar,Punjab,75.21,31.162,10362
 Lilia,Amreli,Gujarat,71.364,21.537,10359
@@ -4848,7 +4848,7 @@ Kishangarh,Alwar,Rajasthan,76.73,27.819,10288
 Pullambadi,Tiruchirappalli,Tamil Nadu,78.91,10.941,10288
 Sankaramanallur,Tiruppur,Tamil Nadu,77.362,10.481,10283
 Baikunthpur,Rewa,Madhya Pradesh,81.41,24.728,10282
-Ilanji,Tenkasi district,Tamil Nadu,77.28,8.96,10282
+Ilanji,Tenkasi,Tamil Nadu,77.28,8.96,10282
 Sukhpur Solhani,Supaul,Bihar,86.544,26.064,10281
 Telwa,Supaul,Bihar,86.517,26.088,10269
 Sultanpur,Raisen,Madhya Pradesh,77.934,23.138,10268
@@ -4903,15 +4903,15 @@ Sirpur,Kumuram Bheem Asifabad,Telangana,79.576,19.48,10116
 Palsud,Barwani,Madhya Pradesh,74.969,21.826,10113
 Mirik,Darjeeling,West Bengal,88.19,26.888,10109
 Baliapur,Dhanbad,Jharkhand,86.526,23.722,10097
-Valaiyampattu,Tirupattur district,Tamil Nadu,78.635,12.693,10076
+Valaiyampattu,Tirupattur,Tamil Nadu,78.635,12.693,10076
 Ekma,Supaul,Bihar,86.612,26.054,10072
 Kamalabaria N.C.,Jorhat,Assam,94.193,26.768,10071
 Mayiladi,Kanniyakumari,Tamil Nadu,77.506,8.155,10070
-Omkareshwar,Khandwa district,Madhya Pradesh,76.15,22.242,10063
-Kalavai,Ranipet district,Tamil Nadu,79.42,12.77,10057
+Omkareshwar,Khandwa,Madhya Pradesh,76.15,22.242,10063
+Kalavai,Ranipet,Tamil Nadu,79.42,12.77,10057
 Udpura,Kota,Rajasthan,75.975,24.734,10051
 Bastar,Bastar,Chhattisgarh,81.93,19.203,10048
-Alwarkurichchi,Tenkasi district,Tamil Nadu,77.395,8.784,10045
+Alwarkurichchi,Tenkasi,Tamil Nadu,77.395,8.784,10045
 Jahangirpur,Gautam Buddha Nagar,Uttar Pradesh,77.705,28.179,10042
 Gavaravaram,Eluru,Andhra Pradesh,81.083,16.716,10029
 Jagnair,Agra,Uttar Pradesh,77.602,26.864,10023
@@ -4977,7 +4977,7 @@ Jhundpura,Morena,Madhya Pradesh,77.501,26.347,9803
 Devikapuram,Tiruvannamalai,Tamil Nadu,79.253,12.498,9800
 Borigumma,,Chhattisgarh,82.553,19.047,9785
 Khera Khurd,North Delhi,Delhi,77.1,28.776,9777
-Muddanuru,YSR district,Andhra Pradesh,78.393,14.687,9775
+Muddanuru,YSR,Andhra Pradesh,78.393,14.687,9775
 Namli,Ratlam,Madhya Pradesh,75.06,23.461,9774
 Wajegaon,Nanded,Maharashtra,77.346,19.144,9772
 Patha Deosar,Kulgam,Jammu and Kashmir,75.072,33.634,9765
@@ -5042,7 +5042,7 @@ Panrra,Dhanbad,Jharkhand,86.723,23.8,9563
 Konanur,Hassan,Karnataka,76.05,12.63,9555
 Kawant,Chhotaudepur,Gujarat,74.051,22.093,9553
 Kumbi,Bishnupur,Manipur,93.813,24.433,9546
-Bhilakhedi,Narmadapuram district,Madhya Pradesh,77.704,22.599,9540
+Bhilakhedi,Narmadapuram,Madhya Pradesh,77.704,22.599,9540
 Venkatachalapuram,Virudhunagar,Tamil Nadu,77.91,9.375,9540
 Vaittilingapuram,Virudhunagar,Tamil Nadu,77.61,9.475,9538
 Goshainganj,Lucknow District,Uttar Pradesh,81.108,26.768,9537
@@ -5074,10 +5074,10 @@ Nohan,Rupnagar,Punjab,76.571,31.034,9439
 Nurpur Kalan,Rupnagar,Punjab,76.483,31.167,9437
 Jiraun Kasba,Niwari,Madhya Pradesh,78.656,25.121,9426
 Pennathur,Vellore,Tamil Nadu,79.111,12.847,9425
-Kailasagiri,Tirupattur district,Tamil Nadu,78.712,12.836,9421
+Kailasagiri,Tirupattur,Tamil Nadu,78.712,12.836,9421
 Nagri Kalan,Dhanbad,Jharkhand,86.344,23.816,9410
 Sufipind,Jalandhar,Punjab,75.639,31.277,9406
-Alappakkam,Chengalpattu district,Tamil Nadu,79.995,12.676,9404
+Alappakkam,Chengalpattu,Tamil Nadu,79.995,12.676,9404
 Isapur,Chandrapur,Maharashtra,79.326,19.884,9398
 Shahpur,Dindori,Madhya Pradesh,81.004,23.024,9394
 Walni,Nagpur,Maharashtra,79.087,21.323,9393
@@ -5102,7 +5102,7 @@ Vegarai,Namakkal,Tamil Nadu,77.968,11.09,9330
 Jallaram,Peddapalli,Telangana,79.571,18.724,9329
 Pannaipuram,Theni,Tamil Nadu,77.284,9.866,9323
 Hajarmachi,Satara,Maharashtra,74.231,17.314,9317
-Panpuli,Tenkasi district,Tamil Nadu,77.25,9.021,9313
+Panpuli,Tenkasi,Tamil Nadu,77.25,9.021,9313
 Badagabettu,Udupi,Karnataka,74.8,13.333,9309
 Chottanikkara,Ernakulam,Kerala,76.381,9.936,9308
 Sohana,Ajitgarh,Punjab,76.707,30.689,9306
@@ -5194,7 +5194,7 @@ Chekonidhara,Jorhat,Assam,94.211,26.735,9026
 Dediapada,Narmada,Gujarat,73.59,21.628,9026
 Kodivalasa,Thiruvallur,Tamil Nadu,79.425,13.255,9024
 Bhilad,Valsad,Gujarat,72.886,20.277,9022
-Manamodu,Mayiladuthurai district,Tamil Nadu,79.595,11.197,9017
+Manamodu,Mayiladuthurai,Tamil Nadu,79.595,11.197,9017
 Ottappatti,Madurai,Tamil Nadu,78.09,9.896,9016
 Jorethang,,Sikkim,88.323,27.107,9009
 Sohagi,Rewa,Madhya Pradesh,81.696,24.982,9009
@@ -5338,7 +5338,7 @@ Nangal Chaudhri,Mahendragarh,Haryana,76.112,27.893,8538
 Kotra,District Jalaun,Uttar Pradesh,79.309,25.808,8534
 Valpoi,North Goa,Goa,74.137,15.532,8532
 Belsor,Nalbari,Assam,91.352,26.382,8523
-Manalurpettai,Kallakurichi district,Tamil Nadu,79.092,12.008,8523
+Manalurpettai,Kallakurichi,Tamil Nadu,79.092,12.008,8523
 Sultanpur,Haridwar,Uttarakhand,78.11,29.755,8518
 Manu,Dhalai,Tripura,91.989,23.999,8515
 Sundarapandiyam,Virudhunagar,Tamil Nadu,77.674,9.613,8513
@@ -5386,11 +5386,11 @@ Maibong,Dima Hasao District,Assam,93.138,25.301,8364
 Vavarai,Kanniyakumari,Tamil Nadu,77.162,8.292,8362
 Desamangalam,Thrissur District,Kerala,76.232,10.755,8355
 Tikarapara,Rayagada,Odisha,83.495,19.624,8346
-Alagapuram,Kallakurichi district,Tamil Nadu,78.918,11.887,8345
+Alagapuram,Kallakurichi,Tamil Nadu,78.918,11.887,8345
 Perur,Coimbatore,Tamil Nadu,76.913,10.975,8341
 Rakholi,Dadra & Nagar Haveli,Dadra and Nagar Haveli and Daman and Diu,73.033,20.217,8339
-Dommaranandyala,YSR district,Andhra Pradesh,78.364,14.864,8337
-Tiruvengadam,Tenkasi district,Tamil Nadu,77.675,9.259,8337
+Dommaranandyala,YSR,Andhra Pradesh,78.364,14.864,8337
+Tiruvengadam,Tenkasi,Tamil Nadu,77.675,9.259,8337
 Mandrem,North Goa,Goa,73.723,15.653,8336
 Raghunandanpur,Murshidabad,West Bengal,87.973,24.651,8335
 Wail,Ganderbal,Jammu and Kashmir,74.804,34.271,8335
@@ -5448,7 +5448,7 @@ Lansdowne,Garhwal,Uttarakhand,78.68,29.842,8198
 Umsning,Ri-Bhoi,Meghalaya,91.888,25.736,8198
 Beerwah,Badgam,Jammu and Kashmir,74.596,34.012,8192
 Chainpur,Palamu,Jharkhand,84.047,24.012,8188
-Velappakkam,Ranipet district,Tamil Nadu,79.296,12.853,8174
+Velappakkam,Ranipet,Tamil Nadu,79.296,12.853,8174
 Ramnagar,Udhampur,Jammu and Kashmir,75.311,32.807,8166
 Nallamadu,Eluru,Andhra Pradesh,81.355,16.88,8164
 Priol,North Goa,Goa,73.983,15.417,8164
@@ -5465,8 +5465,8 @@ Chitalwana,Jalore,Rajasthan,71.661,24.909,8141
 Makkinayakkinpatti,Coimbatore,Tamil Nadu,77.029,10.645,8134
 Milattur,Thanjavur,Tamil Nadu,79.239,10.858,8131
 Bhanupratappur,Uttar Bastar Kanker,Chhattisgarh,81.073,20.31,8125
-Covelong,Chengalpattu district,Tamil Nadu,80.251,12.787,8124
-Jaffrabad,Tirupattur district,Tamil Nadu,78.608,12.691,8121
+Covelong,Chengalpattu,Tamil Nadu,80.251,12.787,8124
+Jaffrabad,Tirupattur,Tamil Nadu,78.608,12.691,8121
 Azhikkal,Kannur,Kerala,75.305,11.94,8117
 Badagrama,Udupi,Karnataka,74.747,13.191,8117
 Reodhar,Sirohi,Rajasthan,72.526,24.62,8117
@@ -5485,7 +5485,7 @@ Vehicle Factory Area Jabalpur,Jabalpur,Madhya Pradesh,79.977,23.227,8087
 Musafir-Khana,Amethi,Uttar Pradesh,81.796,26.378,8081
 Gokak Falls,Belgaum,Karnataka,74.778,16.188,8080
 Nasvadi,Chhotaudepur,Gujarat,73.732,22.045,8076
-Tajpura,Ranipet district,Tamil Nadu,79.319,12.893,8075
+Tajpura,Ranipet,Tamil Nadu,79.319,12.893,8075
 Satghara,Madhubani,Bihar,86.168,26.398,8060
 Nuapatna,Cuttack,Odisha,85.469,20.446,8057
 Kumar Kaibarta Gaon,Jorhat,Assam,94.236,26.751,8056
@@ -5539,7 +5539,7 @@ Kanwat,Sikar District,Rajasthan,75.699,27.589,7903
 Alamelumangapuram,Vellore,Tamil Nadu,79.187,12.942,7900
 Ghumarwin,Bilaspur,Himachal Pradesh,76.715,31.442,7899
 Purihasa,Purbi Singhbhum,Jharkhand,86.193,22.745,7897
-Garhi Harsaru,Gurugram district,Haryana,76.939,28.445,7894
+Garhi Harsaru,Gurugram,Haryana,76.939,28.445,7894
 Dehari,Valsad,Gujarat,72.741,20.153,7892
 Rampur,Kalahandi,Odisha,83.52,20.198,7892
 Kottaikavundanpatti,Salem,Tamil Nadu,78.069,11.72,7891
@@ -5549,7 +5549,7 @@ Chintapalle,Alluri Sitharama Raju,Andhra Pradesh,82.351,17.871,7888
 Mamit,Mamit,Mizoram,92.49,23.927,7884
 Sahapur,Haora,West Bengal,88.167,22.524,7883
 Avanur,Thrissur District,Kerala,76.175,10.602,7879
-Ordnance Factory Itarsi,Narmadapuram district,Madhya Pradesh,77.865,22.573,7878
+Ordnance Factory Itarsi,Narmadapuram,Madhya Pradesh,77.865,22.573,7878
 Shangus,Anantnag,Jammu and Kashmir,75.284,33.697,7875
 Sewai,Ramgarh,Jharkhand,85.678,23.618,7874
 Cherpu,Thrissur District,Kerala,76.199,10.431,7864
@@ -5562,7 +5562,7 @@ Minakshipuram,Theni,Tamil Nadu,77.371,9.991,7846
 Amini,Lakshadweep,Lakshadweep,72.719,11.114,7843
 Titabar,Jorhat,Assam,94.204,26.601,7836
 Pardi Sondhpur,Valsad,Gujarat,72.94,20.62,7833
-Nallur,Tenkasi district,Tamil Nadu,77.517,8.87,7828
+Nallur,Tenkasi,Tamil Nadu,77.517,8.87,7828
 Banavar,Hassan,Karnataka,76.163,13.41,7827
 Elattur,Erode,Tamil Nadu,77.308,11.387,7827
 Sedaikavundanur,Salem,Tamil Nadu,78.181,11.64,7823
@@ -5582,7 +5582,7 @@ Jhakal Mandi,Fatehabad District,Haryana,75.825,29.808,7788
 Chicalim,South Goa,Goa,73.842,15.398,7787
 Vilachcheri,Madurai,Tamil Nadu,78.06,9.894,7787
 Meru,Hazaribag,Jharkhand,85.467,24.01,7780
-Settithangal,Ranipet district,Tamil Nadu,79.337,12.957,7780
+Settithangal,Ranipet,Tamil Nadu,79.337,12.957,7780
 Narasimharajapura,Chikmagalur,Karnataka,75.512,13.611,7775
 Dandedih,Giridih,Jharkhand,86.327,24.163,7769
 Mallar,Udupi,Karnataka,74.761,13.214,7765
@@ -5591,8 +5591,8 @@ Chandrapada,Palghar,Maharashtra,72.882,19.362,7750
 Kannanur,Kanniyakumari,Tamil Nadu,77.292,8.279,7747
 Beltangadi,Dakshina Kannada,Karnataka,75.27,12.979,7746
 Dalavaipatti,Salem,Tamil Nadu,78.083,11.661,7732
-Kawnpur,Kolasib district,Mizoram,92.676,24.048,7732
-Ammanur,Ranipet district,Tamil Nadu,79.653,13.065,7731
+Kawnpur,Kolasib,Mizoram,92.676,24.048,7732
+Ammanur,Ranipet,Tamil Nadu,79.653,13.065,7731
 Barkot,Uttarkashi,Uttarakhand,78.206,30.809,7725
 Thaikattussery,Thrissur District,Kerala,76.244,10.46,7724
 Fateh Nangal,Gurdaspur,Punjab,75.319,31.945,7721
@@ -5613,7 +5613,7 @@ Jhagrakhand,Manendragarh Chirimiri Bharatpur,Chhattisgarh,82.198,23.194,7680
 Akalgarh,Ludhiana,Punjab,75.646,30.76,7678
 Kulappuram,Kanniyakumari,Tamil Nadu,77.149,8.322,7677
 Beltangadi,Shimoga,Karnataka,75.3,13.983,7676
-Vaithisvarankoil,Mayiladuthurai district,Tamil Nadu,79.707,11.196,7676
+Vaithisvarankoil,Mayiladuthurai,Tamil Nadu,79.707,11.196,7676
 Nattalam,Kanniyakumari,Tamil Nadu,77.235,8.28,7674
 Tarichar Kalan,Niwari,Madhya Pradesh,78.89,25.412,7674
 Bajna,Mathura,Uttar Pradesh,77.678,27.898,7673
@@ -5641,7 +5641,7 @@ Ateli Mandi,Mahendragarh,Haryana,76.26,28.101,7619
 Terur,Kanniyakumari,Tamil Nadu,77.465,8.173,7615
 Sorbhog,Barpeta,Assam,90.886,26.486,7614
 Longleng,Longleng,Nagaland,94.818,26.49,7613
-Navalur,Chengalpattu district,Tamil Nadu,80.226,12.845,7610
+Navalur,Chengalpattu,Tamil Nadu,80.226,12.845,7610
 Gogapur,Ujjain,Madhya Pradesh,75.517,23.557,7608
 Manda,Palghar,Maharashtra,72.797,19.568,7605
 Jangalpur,Dhanbad,Jharkhand,86.579,23.827,7603
@@ -5919,7 +5919,7 @@ Paloor,Kanniyakumari,Tamil Nadu,77.236,8.243,6818
 Todi,Bhilwara District,Rajasthan,74.261,25.112,6816
 Elayirampannai,Virudhunagar,Tamil Nadu,77.825,9.27,6814
 Harekala,Dakshina Kannada,Karnataka,74.915,12.843,6814
-Moragudi,YSR district,Andhra Pradesh,78.379,14.863,6812
+Moragudi,YSR,Andhra Pradesh,78.379,14.863,6812
 Murakambattu,Chittoor,Andhra Pradesh,79.119,13.246,6812
 Varamballi,Udupi,Karnataka,74.763,13.364,6809
 Choozhal,Kanniyakumari,Tamil Nadu,77.128,8.31,6807
@@ -5953,7 +5953,7 @@ Selamba,Narmada,Gujarat,73.822,21.518,6717
 Sapotra,Karauli,Rajasthan,76.752,26.293,6716
 Waghai,The Dangs,Gujarat,73.501,20.77,6715
 Kantabamsuguda,Alluri Sitharama Raju,Andhra Pradesh,82.883,18.323,6714
-Veparala,YSR district,Andhra Pradesh,78.348,14.857,6712
+Veparala,YSR,Andhra Pradesh,78.348,14.857,6712
 Kiadgira,Vikarabad,Telangana,77.433,17.253,6711
 Shivrajpur,Panch Mahals,Gujarat,73.609,22.423,6705
 Anwari,Kaimur District,Bihar,83.623,25.153,6702
@@ -6007,7 +6007,7 @@ S. Rayavaram,Anakapalli,Andhra Pradesh,82.806,17.455,6568
 Shivnandanpur,Surajpur,Chhattisgarh,82.953,23.19,6567
 Surgana,Nashik,Maharashtra,73.637,20.56,6566
 Anjira,Jajpur,Odisha,86.034,20.826,6561
-Cholapuram,Tenkasi district,Tamil Nadu,77.568,9.352,6557
+Cholapuram,Tenkasi,Tamil Nadu,77.568,9.352,6557
 Seota,Ramgarh,Jharkhand,85.521,23.668,6554
 Kokernag,Anantnag,Jammu and Kashmir,75.318,33.578,6553
 Bela Megh,Samastipur,Bihar,85.774,25.711,6540
@@ -6112,7 +6112,7 @@ Sivunipalli,Jangoan,Telangana,79.382,17.844,6242
 Tadikarakonam,Kanniyakumari,Tamil Nadu,77.415,8.33,6241
 Changlang,Changlang,Arunachal Pradesh,95.735,27.132,6236
 Chikjajur,Chitradurga,Karnataka,76.141,14.127,6236
-Kila Ambur,Tenkasi district,Tamil Nadu,77.401,8.761,6233
+Kila Ambur,Tenkasi,Tamil Nadu,77.401,8.761,6233
 Tumbe,Dakshina Kannada,Karnataka,74.988,12.868,6230
 Shankrampet,Medak,Telangana,77.914,18.049,6227
 Loisinga,Balangir,Odisha,83.517,20.867,6220
@@ -6282,7 +6282,7 @@ Salamba,Nuh,Haryana,77.046,28.115,5727
 Colovale,North Goa,Goa,73.824,15.635,5723
 Behjoga,Hoshiarpur,Punjab,75.815,31.938,5722
 Adatt,Thrissur District,Kerala,76.142,10.544,5721
-Arakandanallur,Kallakurichi district,Tamil Nadu,79.223,11.972,5713
+Arakandanallur,Kallakurichi,Tamil Nadu,79.223,11.972,5713
 Tolur,Thiruvallur,Tamil Nadu,79.958,13.131,5698
 Ovari Paravarnattam,Tirunelveli Kattabo,Tamil Nadu,77.891,8.277,5694
 Borla,Kabeerdham,Chhattisgarh,81.219,22.164,5689
@@ -6309,7 +6309,7 @@ Nowangabra,Kupwara,Jammu and Kashmir,73.845,34.362,5634
 Nanpur,Alirajpur,Madhya Pradesh,74.527,22.27,5632
 No.2 Goreswar,Baksa,Assam,91.725,26.531,5631
 Karaivalimadappur,Coimbatore,Tamil Nadu,77.159,11.068,5626
-Mahragaon,Narmadapuram district,Madhya Pradesh,77.756,22.606,5625
+Mahragaon,Narmadapuram,Madhya Pradesh,77.756,22.606,5625
 Thekashu Pt.-II,Goalpara,Assam,90.788,25.982,5625
 Ramgarh,Samba,Jammu and Kashmir,74.964,32.508,5612
 Chandigarh,Sepahijala,Tripura,91.337,23.502,5607
@@ -6377,7 +6377,7 @@ Bashohli,Kathua,Jammu and Kashmir,75.816,32.5,5433
 Bahrampur,Gurdaspur,Punjab,75.396,32.131,5432
 Saidapur,Yadgir,Karnataka,77.265,16.564,5432
 Badmal,Balangir,Odisha,83.286,20.38,5431
-Kadaiyam,Tenkasi district,Tamil Nadu,77.373,8.82,5430
+Kadaiyam,Tenkasi,Tamil Nadu,77.373,8.82,5430
 Adduru,Dakshina Kannada,Karnataka,74.957,12.92,5426
 Orvad,Valsad,Gujarat,72.92,20.453,5420
 Chuganwan,Amritsar,Punjab,74.663,31.706,5416
@@ -6418,7 +6418,7 @@ Kiyamgei,Imphal East,Manipur,93.938,24.745,5336
 Tinpahar,Sahibganj,Jharkhand,87.733,24.983,5336
 Jogindarnagar,Mandi,Himachal Pradesh,76.789,31.987,5335
 Nai-Ledri,Manendragarh Chirimiri Bharatpur,Chhattisgarh,82.199,23.177,5334
-Vanapadi,Ranipet district,Tamil Nadu,79.328,12.962,5334
+Vanapadi,Ranipet,Tamil Nadu,79.328,12.962,5334
 Bhagirathpur,Samastipur,Bihar,85.776,25.894,5323
 Toramangalam,Salem,Tamil Nadu,77.903,11.693,5322
 Kilvayattanankuppam,Vellore,Tamil Nadu,78.987,12.955,5321
@@ -6441,7 +6441,7 @@ Sinduria,Garhwa,Jharkhand,83.604,24.39,5262
 Bungal,Pathankot,Punjab,75.749,32.314,5257
 Saja,Bemetara,Chhattisgarh,81.317,21.667,5257
 Gopinathpur,Saraikela,Jharkhand,86.075,22.663,5255
-Damalerimuttur,Tirupattur district,Tamil Nadu,78.567,12.536,5250
+Damalerimuttur,Tirupattur,Tamil Nadu,78.567,12.536,5250
 Kharbav,Thane,Maharashtra,72.996,19.297,5250
 Madhogarh,Satna,Madhya Pradesh,80.911,24.564,5249
 Borgolai Grant No.11,Tinsukia,Assam,95.715,27.287,5241

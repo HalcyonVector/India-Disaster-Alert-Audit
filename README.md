@@ -10,7 +10,7 @@ Built with Python (httpx, lxml) on NDMA's public SACHET feed, airport weather re
 
 ![Overview with one row per disaster type, from fog to cyclone, and one lamp for each of 416 warnings by day issued, red where the relay was late or missing](docs/screenshots/overview.png)
 
-![Forest fire dashboard: a map of India and its neighbours with satellite hot spots glowing on 16 December and the four places under a fire alert circled, above a burning forest](docs/screenshots/fire.png)
+![Your place page: India seen from orbit at night with 6,564 towns as lamps, from dim blue for no warning to near white for 29, beside a search box and the 28 warnings that covered Amritsar](docs/screenshots/place.png)
 
 ---
 
@@ -32,6 +32,12 @@ Early results from 416 warnings issued between 26 November and 17 December 2026.
 - **A long delay does not always cost warning time.** Some alerts are issued hours before they take effect. Counting only time lost after that point, 12 of 282 relays (4%) used up at least a quarter of the valid window.
 - **No Tamil Nadu alert was relayed on this feed.** All 48 agency alerts for the state that were at least 24 hours old still had no state update. The state may use another channel, so this describes the public feed, not what people received. Uttarakhand (58) and Jammu and Kashmir (30) relayed every one.
 - **About half of the state alerts had no Indian-script text.** 162 of 315 (51%), leaving out five states where English or Latin-script languages are standard. All 33 from Jammu and Kashmir had none, against 8 of 69 from Uttarakhand.
+
+### Where the warnings fell
+
+- **Just under half of the towns were covered by a warning.** At least one outline covered 3,185 of 6,564 towns, in 306 of 765 districts. They cluster in the foggy north-west, the Himalayan foothills and the rainy far south.
+- **Delhi, Mumbai and most of central India had none.** That describes this feed over three weeks. It does not show that nothing happened there.
+- **No town had more than 29.** The most warned are in Dehradun district, where fog, frost, rain and thunder warnings overlap.
 
 ### By disaster type
 
@@ -123,13 +129,15 @@ Full output: [results/outcomes.json](results/outcomes.json).
 - **Fire check** against satellite fire detections inside the warned area, kept daily because the source drops them after a week.
 - **Cold and wind checks** against airport temperature and wind.
 - **Sorting by disaster type** from the words in each alert, so a new type is picked up when it first appears.
+- **Place lookup**, by testing each town against the full outline of every warning of the last 60 days, with the satellite's rain at the town itself.
 - **Small groups are held back.** States with fewer than 20 warnings are not listed, and no type gets a verdict on fire, cold or wind before 20 scored alerts.
 
 ### Dashboard
 
 - **One tab per disaster type**, each with its own address, and an overview that shows every warning as a lamp by type and day.
-- **Fog:** replay a night at Amritsar. The runway lights fade with the visibility the airport reported, and the timeline shows when an alert was in force.
-- **A moving scene behind every page:** a wide landscape on the overview, where night turns to morning and back as you scroll, and for the types a runway in fog, rain, a storm cloud, snowfall on moonlit peaks, a burning forest, frost, and a turning cyclone. Rain falls harder and the fire burns higher on the days the satellites saw more. Each scene stays behind its whole page and quietens as the charts take over. The scenes are drawn, not measured, and hold still for readers who prefer less motion.
+- **Your place:** search 6,564 towns by name, district or state, or tap the map. Each town shows every warning whose outline held it, when it was valid, the shape of the warned area, how it was passed on, and what instruments recorded. Each town has its own address to share.
+- **Fog:** replay a night at any of 25 airports that had fog. The runway lights fade with the visibility the airport reported, and the timeline shows when an alert was in force.
+- **A moving scene behind every page:** a wide landscape on the overview, where night turns to morning and back as you scroll, and for the types a runway in fog, rain, a storm cloud, snowfall on moonlit peaks, a burning forest, frost, a turning cyclone, and the Earth from orbit for the place search. Rain falls harder and the fire burns higher on the days the satellites saw more. Each scene stays behind its whole page and quietens as the charts take over. The scenes are drawn, not measured, and hold still for readers who prefer less motion.
 - **Rain:** step through the days on a satellite map with the alert areas outlined.
 - **Thunder:** every warning as a bolt, as long as it was valid and bright if the storm came.
 - **Avalanche and snow:** the heights named in each warning, drawn as a mountain range.
@@ -149,6 +157,7 @@ Full output: [results/outcomes.json](results/outcomes.json).
 | [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml) | Airport weather reports (METAR) with visibility, rain, thunder, temperature and wind |
 | [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/active_fire/) | Satellite fire detections (VIIRS on NOAA-20 and NOAA-21) for the last seven days |
 | [NASA IMERG](https://gpm.nasa.gov/data/imerg), from the Mesonet's [archive](https://mesonet.agron.iastate.edu/archive/data/) | Satellite rainfall every half hour, in cells of about 11 km |
+| [GeoNames](https://www.geonames.org/) (CC BY 4.0) | Names, districts and positions of Indian towns above 5,000 people, kept in [analysis/towns.csv](analysis/towns.csv) |
 
 How the feed shapes the cleaning:
 
@@ -240,6 +249,8 @@ analysis/
   rain.py            Rain and thunder alerts against satellite and airports
   outcomes.py        Fire, cold and wind alerts against satellite and airports
   pages.py           Data for each disaster type's dashboard
+  places.py          Warnings that covered each town
+  towns.py           Town list from GeoNames, saved as towns.csv
   build_site.py      Dashboard data from the results
 web/src/             Dashboard: one file per disaster type or section, theme in themes/
 docs/                Scoring rules, fixed in advance
@@ -267,10 +278,11 @@ pip install pytest
 pytest
 ```
 
-- 87 tests cover parsing, repeat runs, updates, failed polygons, visibility, weather codes, satellite cells, fire detections, disaster types and each measure.
+- 94 tests cover parsing, the place lookup, repeat runs, updates, failed polygons, visibility, weather codes, satellite cells, fire detections, disaster types and each measure.
 - All scoring rules, and the fog and rain scoring code, were committed before the first scoring run. The first rain run used only seven days because a download had stopped early. It was discarded, and nothing in the rules changed before the full run.
 - The raw airport reports behind the unwarned fog nights at Amritsar, Rourkela and Bengaluru were checked.
 - A second live run an hour after the first stored nothing twice.
+- As a check on the place lookup, 400 warned towns were compared with the English wording of their warnings. The warning named the town's own district in 86% of 2,951 pairs. The rest mostly speak of a whole state or spell the district another way.
 - Every relay in the data carries the same alert number as the agency alert it refers to.
 
 ---
@@ -293,6 +305,9 @@ pytest
 - **Fire areas are often smaller than one satellite cell,** so a fire just outside the warned area does not count.
 - **Cold is measured where the airports are,** mostly on plains and in valleys, while many alerts are for mountain districts. Days also get colder through December, which helps later alerts pass.
 - **Wind is measured on land,** but the cyclone and squall alerts are mostly about the sea.
+- **Inside the outline is not the same as hit.** Many warnings expect an event at "isolated places", so the place page shows readings and gives no verdict for a town.
+- **The nearest instrument can be far away.** Visibility and temperature come from airports somewhere in the warned area, and the page gives the distance when there is one airport. Many towns have no reading at all.
+- **A town is one point.** A warning that covers only its outskirts can be missed, and villages below 5,000 people are not listed.
 - **The type comes from keywords,** so an unusual event name could be sorted wrongly.
 - **Scheduled runs can be late or skipped,** and a very busy day could push alerts out of the feed between runs.
 

@@ -1,88 +1,88 @@
 {
   "from": "2026-11-26T00:00:00+05:30",
-  "to": "2026-12-16T06:30:00+00:00",
-  "fog_alerts": 111,
-  "ended": 109,
-  "area_has_airport": 74,
-  "scored": 46,
+  "to": "2026-12-17T06:00:00+00:00",
+  "fog_alerts": 126,
+  "ended": 121,
+  "area_has_airport": 85,
+  "scored": 51,
   "dense_alerts_under_200m": {
-    "alerts": 25,
-    "nights": 10,
-    "seen": 7,
-    "seen_percent": 28.0,
+    "alerts": 29,
+    "nights": 11,
+    "seen": 9,
+    "seen_percent": 31.0,
     "seen_interval": [
-      7.1,
-      46.9
+      11.1,
+      48.5
     ],
-    "chance_percent": 16.8,
-    "gap_points": 11.2,
+    "chance_percent": 19.5,
+    "gap_points": 11.6,
     "gap_interval": [
-      -16.0,
-      31.2
+      -11.4,
+      29.9
     ]
   },
   "very_dense_alerts_under_50m": {
-    "alerts": 21,
-    "nights": 10,
+    "alerts": 22,
+    "nights": 11,
     "seen": 13,
-    "seen_percent": 61.9,
+    "seen_percent": 59.1,
     "seen_interval": [
-      33.3,
-      83.3
+      31.2,
+      79.2
     ],
-    "chance_percent": 26.4,
-    "gap_points": 35.5,
+    "chance_percent": 24.2,
+    "gap_points": 34.9,
     "gap_interval": [
-      0.9,
-      57.3
+      2.7,
+      56.0
     ]
   },
   "very_dense_alerts_under_200m": {
-    "alerts": 21,
-    "nights": 10,
-    "seen": 16,
-    "seen_percent": 76.2,
+    "alerts": 22,
+    "nights": 11,
+    "seen": 17,
+    "seen_percent": 77.3,
     "seen_interval": [
-      55.6,
+      58.3,
       90.9
     ],
-    "chance_percent": 45.0,
-    "gap_points": 31.2,
+    "chance_percent": 44.8,
+    "gap_points": 32.5,
     "gap_interval": [
-      4.8,
-      45.7
+      8.8,
+      46.7
     ]
   },
   "all_under_200m": {
-    "alerts": 46,
-    "nights": 14,
-    "seen": 23,
-    "seen_percent": 50.0,
+    "alerts": 51,
+    "nights": 15,
+    "seen": 26,
+    "seen_percent": 51.0,
     "seen_interval": [
-      31.2,
-      62.5
+      33.3,
+      63.5
     ],
-    "chance_percent": 29.6,
-    "gap_points": 20.4,
+    "chance_percent": 30.4,
+    "gap_points": 20.6,
     "gap_interval": [
-      -4.9,
-      33.6
+      -1.6,
+      33.1
     ]
   },
   "all_under_500m": {
-    "alerts": 46,
-    "nights": 14,
-    "seen": 26,
-    "seen_percent": 56.5,
+    "alerts": 51,
+    "nights": 15,
+    "seen": 29,
+    "seen_percent": 56.9,
     "seen_interval": [
-      41.4,
-      68.1
+      41.0,
+      68.8
     ],
-    "chance_percent": 39.5,
-    "gap_points": 17.0,
+    "chance_percent": 39.7,
+    "gap_points": 17.1,
     "gap_interval": [
-      -5.5,
-      28.9
+      -2.1,
+      28.5
     ]
   },
   "by_airport_under_200m": {
@@ -106,20 +106,20 @@
     },
     "VIDN": {
       "count": 0,
-      "total": 1,
+      "total": 2,
       "percent": 0.0,
       "interval": [
         0.0,
-        79.3
+        65.8
       ]
     },
     "VIPT": {
-      "count": 0,
-      "total": 4,
-      "percent": 0.0,
+      "count": 1,
+      "total": 5,
+      "percent": 20.0,
       "interval": [
-        0.0,
-        49.0
+        3.6,
+        62.4
       ]
     }
   },
@@ -128,15 +128,39 @@
       "fog_nights": 1,
       "warned": 0,
       "warned_ahead": 0,
-      "reports": 189
+      "reports": 195
+    },
+    "VEBN": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 608
+    },
+    "VEGK": {
+      "fog_nights": 1,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 437
+    },
+    "VEKI": {
+      "fog_nights": 4,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 257
     },
     "VIAR": {
       "fog_nights": 11,
       "warned": 7,
       "warned_ahead": 5,
-      "reports": 1020
+      "reports": 1066
     },
     "VIBK": {
+      "fog_nights": 0,
+      "warned": 0,
+      "warned_ahead": 0,
+      "reports": 0
+    },
+    "VIBN": {
       "fog_nights": 0,
       "warned": 0,
       "warned_ahead": 0,
@@ -152,19 +176,19 @@
       "fog_nights": 2,
       "warned": 2,
       "warned_ahead": 2,
-      "reports": 440
+      "reports": 461
     },
     "VIDN": {
       "fog_nights": 1,
       "warned": 1,
       "warned_ahead": 0,
-      "reports": 609
+      "reports": 637
     },
     "VIJP": {
       "fog_nights": 0,
       "warned": 0,
       "warned_ahead": 0,
-      "reports": 1019
+      "reports": 1066
     },
     "VILD": {
       "fog_nights": 0,
@@ -182,7 +206,7 @@
       "fog_nights": 1,
       "warned": 0,
       "warned_ahead": 0,
-      "reports": 397
+      "reports": 415
     },
     "VISP": {
       "fog_nights": 0,
@@ -196,12 +220,10 @@
     "VEBD": 2,
     "VEBI": 3,
     "VECO": 2,
-    "VEGK": 1,
     "VEGT": 1,
     "VEIM": 7,
     "VEJH": 2,
     "VEJS": 1,
-    "VEKI": 3,
     "VEMN": 1,
     "VERK": 12,
     "VIGG": 1,
@@ -218,6 +240,7 @@
     "VEAT": "Agartala",
     "VEBD": "Baghdogra",
     "VEBI": "Shillong",
+    "VEBN": "Varanasi",
     "VECO": "Cooch-behar",
     "VEGK": "Gorakhpur",
     "VEGT": "Guwahati",
@@ -229,6 +252,7 @@
     "VERK": "Rourkela",
     "VIAR": "Amritsar",
     "VIBK": "Bikaner",
+    "VIBN": "Varanasi",
     "VIBY": "Bareilly",
     "VICG": "Chandigarh",
     "VIDN": "Dehra Dun",
@@ -248,6 +272,26 @@
   },
   "alerts": [
     {
+      "url_id": "1797323349656009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-15T13:42:00+05:30",
+      "closes": "2026-12-16T13:42:00+05:30",
+      "night": "2026-12-15",
+      "airports": [
+        "VIDN",
+        "VIPT"
+      ],
+      "lowest_visibility": 2500,
+      "limit": 200,
+      "seen_own": false,
+      "chance_own": 0.058823529411764705,
+      "seen_dense": false,
+      "chance_dense": 0.058823529411764705,
+      "seen_loose": false,
+      "chance_loose": 0.058823529411764705
+    },
+    {
       "url_id": "1797294783341009",
       "sender": "Uttarakhand-SDMA",
       "event": "Dense Fog",
@@ -260,11 +304,11 @@
       "lowest_visibility": 500,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.05,
+      "chance_own": 0.09523809523809523,
       "seen_dense": false,
-      "chance_dense": 0.05,
+      "chance_dense": 0.09523809523809523,
       "seen_loose": false,
-      "chance_loose": 0.1
+      "chance_loose": 0.14285714285714285
     },
     {
       "url_id": "1797292407724036",
@@ -280,11 +324,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.3,
+      "chance_own": 0.2857142857142857,
       "seen_dense": true,
-      "chance_dense": 0.5,
+      "chance_dense": 0.5238095238095238,
       "seen_loose": true,
-      "chance_loose": 0.7
+      "chance_loose": 0.7142857142857143
     },
     {
       "url_id": "1797278031857028",
@@ -319,11 +363,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.21052631578947367,
+      "chance_own": 0.2,
       "seen_dense": true,
-      "chance_dense": 0.47368421052631576,
+      "chance_dense": 0.5,
       "seen_loose": true,
-      "chance_loose": 0.5789473684210527
+      "chance_loose": 0.6
     },
     {
       "url_id": "1797236451486036",
@@ -339,11 +383,11 @@
       "lowest_visibility": 0,
       "limit": 200,
       "seen_own": true,
-      "chance_own": 0.5263157894736842,
+      "chance_own": 0.55,
       "seen_dense": true,
-      "chance_dense": 0.5263157894736842,
+      "chance_dense": 0.55,
       "seen_loose": true,
-      "chance_loose": 0.6842105263157895
+      "chance_loose": 0.7
     },
     {
       "url_id": "1797236450401039",
@@ -358,11 +402,11 @@
       "lowest_visibility": 2200,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.11764705882352941,
+      "chance_own": 0.1111111111111111,
       "seen_dense": false,
-      "chance_dense": 0.11764705882352941,
+      "chance_dense": 0.1111111111111111,
       "seen_loose": false,
-      "chance_loose": 0.11764705882352941
+      "chance_loose": 0.1111111111111111
     },
     {
       "url_id": "1797234281012009",
@@ -378,11 +422,11 @@
       "lowest_visibility": 1300,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.0625,
+      "chance_own": 0.058823529411764705,
       "seen_dense": false,
-      "chance_dense": 0.0625,
+      "chance_dense": 0.058823529411764705,
       "seen_loose": false,
-      "chance_loose": 0.0625
+      "chance_loose": 0.058823529411764705
     },
     {
       "url_id": "1797226492997036",
@@ -399,9 +443,9 @@
       "seen_own": false,
       "chance_own": 0.0,
       "seen_dense": false,
-      "chance_dense": 0.05263157894736842,
+      "chance_dense": 0.05,
       "seen_loose": true,
-      "chance_loose": 0.21052631578947367
+      "chance_loose": 0.2
     },
     {
       "url_id": "1797221941364009",
@@ -435,11 +479,11 @@
       "lowest_visibility": 1000,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.05,
+      "chance_own": 0.09523809523809523,
       "seen_dense": false,
-      "chance_dense": 0.05,
+      "chance_dense": 0.09523809523809523,
       "seen_loose": false,
-      "chance_loose": 0.1
+      "chance_loose": 0.14285714285714285
     },
     {
       "url_id": "1797204365562036",
@@ -455,11 +499,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.25,
+      "chance_own": 0.23809523809523808,
       "seen_dense": true,
-      "chance_dense": 0.5,
+      "chance_dense": 0.5238095238095238,
       "seen_loose": true,
-      "chance_loose": 0.7
+      "chance_loose": 0.7142857142857143
     },
     {
       "url_id": "1797148219072009",
@@ -474,11 +518,11 @@
       "lowest_visibility": 800,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.0625,
+      "chance_own": 0.058823529411764705,
       "seen_dense": false,
-      "chance_dense": 0.0625,
+      "chance_dense": 0.058823529411764705,
       "seen_loose": false,
-      "chance_loose": 0.0625
+      "chance_loose": 0.058823529411764705
     },
     {
       "url_id": "1797147432939036",
@@ -494,11 +538,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.3157894736842105,
+      "chance_own": 0.3,
       "seen_dense": true,
-      "chance_dense": 0.5263157894736842,
+      "chance_dense": 0.55,
       "seen_loose": true,
-      "chance_loose": 0.7368421052631579
+      "chance_loose": 0.75
     },
     {
       "url_id": "1797147431888039",
@@ -515,9 +559,9 @@
       "seen_own": false,
       "chance_own": 0.0,
       "seen_dense": true,
-      "chance_dense": 0.058823529411764705,
+      "chance_dense": 0.05555555555555555,
       "seen_loose": true,
-      "chance_loose": 0.058823529411764705
+      "chance_loose": 0.05555555555555555
     },
     {
       "url_id": "1797119264837039",
@@ -532,11 +576,11 @@
       "lowest_visibility": 800,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.11764705882352941,
+      "chance_own": 0.1111111111111111,
       "seen_dense": false,
-      "chance_dense": 0.11764705882352941,
+      "chance_dense": 0.1111111111111111,
       "seen_loose": false,
-      "chance_loose": 0.11764705882352941
+      "chance_loose": 0.1111111111111111
     },
     {
       "url_id": "1797095964996039",
@@ -551,11 +595,11 @@
       "lowest_visibility": 1000,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.0625,
+      "chance_own": 0.058823529411764705,
       "seen_dense": false,
-      "chance_dense": 0.0625,
+      "chance_dense": 0.058823529411764705,
       "seen_loose": false,
-      "chance_loose": 0.0625
+      "chance_loose": 0.058823529411764705
     },
     {
       "url_id": "1797095868742039",
@@ -591,9 +635,9 @@
       "seen_own": false,
       "chance_own": 0.0,
       "seen_dense": false,
-      "chance_dense": 0.11764705882352941,
+      "chance_dense": 0.1111111111111111,
       "seen_loose": false,
-      "chance_loose": 0.11764705882352941
+      "chance_loose": 0.1111111111111111
     },
     {
       "url_id": "1797034284012039",
@@ -608,11 +652,11 @@
       "lowest_visibility": 100,
       "limit": 200,
       "seen_own": true,
-      "chance_own": 0.058823529411764705,
+      "chance_own": 0.05555555555555555,
       "seen_dense": true,
-      "chance_dense": 0.058823529411764705,
+      "chance_dense": 0.05555555555555555,
       "seen_loose": true,
-      "chance_loose": 0.058823529411764705
+      "chance_loose": 0.05555555555555555
     },
     {
       "url_id": "1797019685137039",
@@ -627,11 +671,11 @@
       "lowest_visibility": 3000,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.058823529411764705,
+      "chance_own": 0.05555555555555555,
       "seen_dense": false,
-      "chance_dense": 0.058823529411764705,
+      "chance_dense": 0.05555555555555555,
       "seen_loose": false,
-      "chance_loose": 0.058823529411764705
+      "chance_loose": 0.05555555555555555
     },
     {
       "url_id": "1797013518696039",
@@ -665,11 +709,11 @@
       "lowest_visibility": 100,
       "limit": 200,
       "seen_own": true,
-      "chance_own": 0.058823529411764705,
+      "chance_own": 0.05555555555555555,
       "seen_dense": true,
-      "chance_dense": 0.058823529411764705,
+      "chance_dense": 0.05555555555555555,
       "seen_loose": true,
-      "chance_loose": 0.058823529411764705
+      "chance_loose": 0.05555555555555555
     },
     {
       "url_id": "1796107514979036",
@@ -684,11 +728,11 @@
       "lowest_visibility": 200,
       "limit": 50,
       "seen_own": false,
-      "chance_own": 0.35,
+      "chance_own": 0.3333333333333333,
       "seen_dense": false,
-      "chance_dense": 0.55,
+      "chance_dense": 0.5714285714285714,
       "seen_loose": true,
-      "chance_loose": 0.7
+      "chance_loose": 0.7142857142857143
     },
     {
       "url_id": "1796085432555036",
@@ -703,11 +747,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.42105263157894735,
+      "chance_own": 0.4,
       "seen_dense": true,
-      "chance_dense": 0.6842105263157895,
+      "chance_dense": 0.7,
       "seen_loose": true,
-      "chance_loose": 0.8947368421052632
+      "chance_loose": 0.9
     },
     {
       "url_id": "1796367963099036",
@@ -722,11 +766,11 @@
       "lowest_visibility": 50,
       "limit": 50,
       "seen_own": false,
-      "chance_own": 0.3684210526315789,
+      "chance_own": 0.35,
       "seen_dense": true,
-      "chance_dense": 0.5263157894736842,
+      "chance_dense": 0.55,
       "seen_loose": true,
-      "chance_loose": 0.6842105263157895
+      "chance_loose": 0.7
     },
     {
       "url_id": "1796347303187036",
@@ -741,11 +785,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.3,
+      "chance_own": 0.2857142857142857,
       "seen_dense": true,
-      "chance_dense": 0.45,
+      "chance_dense": 0.47619047619047616,
       "seen_loose": true,
-      "chance_loose": 0.7
+      "chance_loose": 0.7142857142857143
     },
     {
       "url_id": "1796410967755036",
@@ -760,11 +804,11 @@
       "lowest_visibility": 50,
       "limit": 200,
       "seen_own": true,
-      "chance_own": 0.5,
+      "chance_own": 0.5238095238095238,
       "seen_dense": true,
-      "chance_dense": 0.5,
+      "chance_dense": 0.5238095238095238,
       "seen_loose": true,
-      "chance_loose": 0.65
+      "chance_loose": 0.6666666666666666
     },
     {
       "url_id": "1796454964962036",
@@ -779,11 +823,11 @@
       "lowest_visibility": 600,
       "limit": 50,
       "seen_own": false,
-      "chance_own": 0.3684210526315789,
+      "chance_own": 0.35,
       "seen_dense": false,
-      "chance_dense": 0.5789473684210527,
+      "chance_dense": 0.6,
       "seen_loose": false,
-      "chance_loose": 0.7368421052631579
+      "chance_loose": 0.75
     },
     {
       "url_id": "1796454967789039",
@@ -798,11 +842,11 @@
       "lowest_visibility": 2500,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.11764705882352941,
+      "chance_own": 0.1111111111111111,
       "seen_dense": false,
-      "chance_dense": 0.11764705882352941,
+      "chance_dense": 0.1111111111111111,
       "seen_loose": false,
-      "chance_loose": 0.11764705882352941
+      "chance_loose": 0.1111111111111111
     },
     {
       "url_id": "1796452953205036",
@@ -817,11 +861,11 @@
       "lowest_visibility": 50,
       "limit": 50,
       "seen_own": false,
-      "chance_own": 0.5,
+      "chance_own": 0.47368421052631576,
       "seen_dense": true,
-      "chance_dense": 0.6111111111111112,
+      "chance_dense": 0.5789473684210527,
       "seen_loose": true,
-      "chance_loose": 0.8333333333333334
+      "chance_loose": 0.7894736842105263
     },
     {
       "url_id": "1796453299546039",
@@ -836,11 +880,11 @@
       "lowest_visibility": 1200,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.11764705882352941,
+      "chance_own": 0.1111111111111111,
       "seen_dense": false,
-      "chance_dense": 0.11764705882352941,
+      "chance_dense": 0.1111111111111111,
       "seen_loose": false,
-      "chance_loose": 0.11764705882352941
+      "chance_loose": 0.1111111111111111
     },
     {
       "url_id": "1796542072332036",
@@ -855,11 +899,11 @@
       "lowest_visibility": 300,
       "limit": 50,
       "seen_own": false,
-      "chance_own": 0.3684210526315789,
+      "chance_own": 0.35,
       "seen_dense": false,
-      "chance_dense": 0.5789473684210527,
+      "chance_dense": 0.6,
       "seen_loose": true,
-      "chance_loose": 0.6842105263157895
+      "chance_loose": 0.7
     },
     {
       "url_id": "1796629558612036",
@@ -874,11 +918,11 @@
       "lowest_visibility": 1200,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.55,
+      "chance_own": 0.5714285714285714,
       "seen_dense": false,
-      "chance_dense": 0.55,
+      "chance_dense": 0.5714285714285714,
       "seen_loose": false,
-      "chance_loose": 0.75
+      "chance_loose": 0.7619047619047619
     },
     {
       "url_id": "1796715521772036",
@@ -893,11 +937,11 @@
       "lowest_visibility": 1500,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.5789473684210527,
+      "chance_own": 0.6,
       "seen_dense": false,
-      "chance_dense": 0.5789473684210527,
+      "chance_dense": 0.6,
       "seen_loose": false,
-      "chance_loose": 0.7368421052631579
+      "chance_loose": 0.75
     },
     {
       "url_id": "1796926593776036",
@@ -912,11 +956,11 @@
       "lowest_visibility": 1200,
       "limit": 200,
       "seen_own": false,
-      "chance_own": 0.5263157894736842,
+      "chance_own": 0.55,
       "seen_dense": false,
-      "chance_dense": 0.5263157894736842,
+      "chance_dense": 0.55,
       "seen_loose": false,
-      "chance_loose": 0.6842105263157895
+      "chance_loose": 0.7
     },
     {
       "url_id": "1797001982063036",
@@ -931,11 +975,11 @@
       "lowest_visibility": 0,
       "limit": 200,
       "seen_own": true,
-      "chance_own": 0.15789473684210525,
+      "chance_own": 0.15,
       "seen_dense": true,
-      "chance_dense": 0.15789473684210525,
+      "chance_dense": 0.15,
       "seen_loose": true,
-      "chance_loose": 0.2631578947368421
+      "chance_loose": 0.25
     },
     {
       "url_id": "1796969834811036",
@@ -951,11 +995,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.3157894736842105,
+      "chance_own": 0.3,
       "seen_dense": true,
-      "chance_dense": 0.5263157894736842,
+      "chance_dense": 0.55,
       "seen_loose": true,
-      "chance_loose": 0.7368421052631579
+      "chance_loose": 0.75
     },
     {
       "url_id": "1797060972313036",
@@ -971,11 +1015,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.3157894736842105,
+      "chance_own": 0.3,
       "seen_dense": true,
-      "chance_dense": 0.5263157894736842,
+      "chance_dense": 0.55,
       "seen_loose": true,
-      "chance_loose": 0.7368421052631579
+      "chance_loose": 0.75
     },
     {
       "url_id": "1797034277721036",
@@ -991,11 +1035,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.3,
+      "chance_own": 0.2857142857142857,
       "seen_dense": true,
-      "chance_dense": 0.5,
+      "chance_dense": 0.5238095238095238,
       "seen_loose": true,
-      "chance_loose": 0.7
+      "chance_loose": 0.7142857142857143
     },
     {
       "url_id": "1797019679034036",
@@ -1011,11 +1055,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.2,
+      "chance_own": 0.19047619047619047,
       "seen_dense": true,
-      "chance_dense": 0.5,
+      "chance_dense": 0.5238095238095238,
       "seen_loose": true,
-      "chance_loose": 0.7
+      "chance_loose": 0.7142857142857143
     },
     {
       "url_id": "1797013513461036",
@@ -1031,11 +1075,11 @@
       "lowest_visibility": 0,
       "limit": 200,
       "seen_own": true,
-      "chance_own": 0.3157894736842105,
+      "chance_own": 0.35,
       "seen_dense": true,
-      "chance_dense": 0.3157894736842105,
+      "chance_dense": 0.35,
       "seen_loose": true,
-      "chance_loose": 0.3684210526315789
+      "chance_loose": 0.4
     },
     {
       "url_id": "1797122466883009",
@@ -1051,11 +1095,11 @@
       "lowest_visibility": 100,
       "limit": 200,
       "seen_own": true,
-      "chance_own": 0.05,
+      "chance_own": 0.09523809523809523,
       "seen_dense": true,
-      "chance_dense": 0.05,
+      "chance_dense": 0.09523809523809523,
       "seen_loose": true,
-      "chance_loose": 0.1
+      "chance_loose": 0.14285714285714285
     },
     {
       "url_id": "1797119258518036",
@@ -1071,11 +1115,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.3,
+      "chance_own": 0.2857142857142857,
       "seen_dense": true,
-      "chance_dense": 0.5,
+      "chance_dense": 0.5238095238095238,
       "seen_loose": true,
-      "chance_loose": 0.7
+      "chance_loose": 0.7142857142857143
     },
     {
       "url_id": "1797095961808036",
@@ -1091,11 +1135,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.21052631578947367,
+      "chance_own": 0.2,
       "seen_dense": true,
-      "chance_dense": 0.47368421052631576,
+      "chance_dense": 0.5,
       "seen_loose": true,
-      "chance_loose": 0.631578947368421
+      "chance_loose": 0.65
     },
     {
       "url_id": "1797095865554036",
@@ -1111,11 +1155,11 @@
       "lowest_visibility": 0,
       "limit": 50,
       "seen_own": true,
-      "chance_own": 0.15789473684210525,
+      "chance_own": 0.15,
       "seen_dense": true,
-      "chance_dense": 0.21052631578947367,
+      "chance_dense": 0.25,
       "seen_loose": true,
-      "chance_loose": 0.2631578947368421
+      "chance_loose": 0.3
     },
     {
       "url_id": "1797381252688009",
@@ -1130,11 +1174,89 @@
       "lowest_visibility": 600,
       "limit": 200,
       "seen_own": false,
+      "chance_own": 0.09523809523809523,
+      "seen_dense": false,
+      "chance_dense": 0.09523809523809523,
+      "seen_loose": false,
+      "chance_loose": 0.14285714285714285
+    },
+    {
+      "url_id": "1797404713877036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-16T21:00:00+05:30",
+      "closes": "2026-12-17T10:00:00+05:30",
+      "night": "2026-12-16",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 50,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.55,
+      "seen_dense": true,
+      "chance_dense": 0.55,
+      "seen_loose": true,
+      "chance_loose": 0.75
+    },
+    {
+      "url_id": "1797460179894036",
+      "sender": "Punjab-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-17T03:00:00+05:30",
+      "closes": "2026-12-17T09:00:00+05:30",
+      "night": "2026-12-16",
+      "airports": [
+        "VIAR",
+        "VILD"
+      ],
+      "lowest_visibility": 50,
+      "limit": 200,
+      "seen_own": true,
+      "chance_own": 0.5238095238095238,
+      "seen_dense": true,
+      "chance_dense": 0.5238095238095238,
+      "seen_loose": true,
+      "chance_loose": 0.7142857142857143
+    },
+    {
+      "url_id": "1797468543108009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Dense Fog",
+      "opens": "2026-12-17T06:15:00+05:30",
+      "closes": "2026-12-17T09:15:00+05:30",
+      "night": "2026-12-16",
+      "airports": [
+        "VIDN"
+      ],
+      "lowest_visibility": 2000,
+      "limit": 200,
+      "seen_own": false,
       "chance_own": 0.05,
       "seen_dense": false,
       "chance_dense": 0.05,
       "seen_loose": false,
-      "chance_loose": 0.1
+      "chance_loose": 0.05
+    },
+    {
+      "url_id": "1797468542275009",
+      "sender": "Uttarakhand-SDMA",
+      "event": "Very Dense Fog",
+      "opens": "2026-12-17T06:12:00+05:30",
+      "closes": "2026-12-17T09:12:00+05:30",
+      "night": "2026-12-16",
+      "airports": [
+        "VIPT"
+      ],
+      "lowest_visibility": 100,
+      "limit": 50,
+      "seen_own": false,
+      "chance_own": 0.047619047619047616,
+      "seen_dense": true,
+      "chance_dense": 0.047619047619047616,
+      "seen_loose": true,
+      "chance_loose": 0.09523809523809523
     }
   ]
 }

@@ -50,3 +50,7 @@ Alerts with "cyclone" or "squall" in the event name. Wind inside a thunderstorm 
 - **Snow:** the satellite estimate is weak for snow, and airports near the warned mountains are few.
 
 Their alerts are still audited for delay, language and advice, like all the others.
+
+## Notes added later
+
+- 17 December 2026, after the first run: the text above says many fire areas are whole states. That was wrong. Most are smaller than one satellite cell. The rule did not change. Where the usual count is zero, it simply asks whether any fire was seen.

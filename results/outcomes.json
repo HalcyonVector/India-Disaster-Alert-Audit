@@ -1,0 +1,475 @@
+{
+  "from": "2026-11-26T00:00:00+05:30",
+  "reports_to": "2026-12-17T06:00:00+00:00",
+  "fires_from": "2026-12-10T00:00:00+00:00",
+  "fires_to": "2026-12-17T00:00:00+00:00",
+  "fire": {
+    "alerts": 25,
+    "compared": 13,
+    "scored": 0,
+    "needed": 20,
+    "result": null
+  },
+  "cold": {
+    "alerts": 23,
+    "compared": 11,
+    "scored": 11,
+    "needed": 20,
+    "result": null
+  },
+  "wind": {
+    "alerts": 6,
+    "compared": 5,
+    "scored": 5,
+    "needed": 20,
+    "result": null
+  },
+  "records": {
+    "fire": [
+      {
+        "url_id": "1797141796333013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:31:00+05:30",
+        "closes": "2026-12-14T11:31:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141633355013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:30:00+05:30",
+        "closes": "2026-12-14T11:30:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141572781013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:29:00+05:30",
+        "closes": "2026-12-14T11:29:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141508815013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:28:00+05:30",
+        "closes": "2026-12-14T11:28:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141445795013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:27:00+05:30",
+        "closes": "2026-12-14T11:27:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141387021013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:26:00+05:30",
+        "closes": "2026-12-14T11:26:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141316037013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:24:00+05:30",
+        "closes": "2026-12-14T11:24:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141251185013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:23:00+05:30",
+        "closes": "2026-12-14T11:23:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141189054013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:22:00+05:30",
+        "closes": "2026-12-14T11:22:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797046703831013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-12T09:07:00+05:30",
+        "closes": "2026-12-13T09:07:00+05:30",
+        "day": "2026-12-12",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797141115243013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T11:21:00+05:30",
+        "closes": "2026-12-14T11:21:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797132903527013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T09:04:00+05:30",
+        "closes": "2026-12-14T09:04:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      },
+      {
+        "url_id": "1797132807962013",
+        "sender": "Uttar-Pradesh-SDMA",
+        "event": "Pre Fire Alert",
+        "opens": "2026-12-13T09:03:00+05:30",
+        "closes": "2026-12-14T09:03:00+05:30",
+        "day": "2026-12-13",
+        "fires": 0,
+        "other_days": 5,
+        "usual_fires": 0
+      }
+    ],
+    "cold": [
+      {
+        "url_id": "1797323350749009",
+        "sender": "Uttarakhand-SDMA",
+        "event": "Ground Frost Conditions",
+        "opens": "2026-12-15T13:42:00+05:30",
+        "closes": "2026-12-16T13:42:00+05:30",
+        "day": "2026-12-15",
+        "airports": [
+          {
+            "name": "VIDN",
+            "degrees": 7,
+            "usual": 10,
+            "lowest": 7,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.4117647058823529
+      },
+      {
+        "url_id": "1797323347745009",
+        "sender": "Uttarakhand-SDMA",
+        "event": "Cold Wave",
+        "opens": "2026-12-15T13:42:00+05:30",
+        "closes": "2026-12-16T13:42:00+05:30",
+        "day": "2026-12-15",
+        "airports": [
+          {
+            "name": "VIDN",
+            "degrees": 7,
+            "usual": 10,
+            "lowest": 7,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.4117647058823529
+      },
+      {
+        "url_id": "1797236451486036",
+        "sender": "Punjab-SDMA",
+        "event": "Cold Day condition with Dense Fog",
+        "opens": "2026-12-14T22:00:00+05:30",
+        "closes": "2026-12-15T10:00:00+05:30",
+        "day": "2026-12-14",
+        "airports": [
+          {
+            "name": "VIAR",
+            "degrees": 8,
+            "usual": 14.5,
+            "lowest": 2,
+            "reached_mark": true
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.5
+      },
+      {
+        "url_id": "1797236450401039",
+        "sender": "IMD-Chandigarh",
+        "event": "Cold Day condition with Dense Fog",
+        "opens": "2026-12-14T22:00:00+05:30",
+        "closes": "2026-12-15T10:00:00+05:30",
+        "day": "2026-12-14",
+        "airports": [
+          {
+            "name": "VICG",
+            "degrees": 13,
+            "usual": 17.0,
+            "lowest": 7,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.3888888888888889
+      },
+      {
+        "url_id": "1797234278393009",
+        "sender": "Uttarakhand-SDMA",
+        "event": "Cold Wave",
+        "opens": "2026-12-14T13:06:00+05:30",
+        "closes": "2026-12-15T13:06:00+05:30",
+        "day": "2026-12-14",
+        "airports": [
+          {
+            "name": "VIDN",
+            "degrees": 5,
+            "usual": 10,
+            "lowest": 5,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.4117647058823529
+      },
+      {
+        "url_id": "1797234279708009",
+        "sender": "Uttarakhand-SDMA",
+        "event": "Ground Frost Conditions",
+        "opens": "2026-12-14T13:06:00+05:30",
+        "closes": "2026-12-15T13:06:00+05:30",
+        "day": "2026-12-14",
+        "airports": [
+          {
+            "name": "VIDN",
+            "degrees": 5,
+            "usual": 10,
+            "lowest": 5,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.4117647058823529
+      },
+      {
+        "url_id": "1797034284012039",
+        "sender": "IMD-Chandigarh",
+        "event": "Cold Day condition with Dense Fog",
+        "opens": "2026-12-12T05:39:00+05:30",
+        "closes": "2026-12-12T08:39:00+05:30",
+        "day": "2026-12-12",
+        "airports": [
+          {
+            "name": "VICG",
+            "degrees": 14,
+            "usual": 13.0,
+            "lowest": 12,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": false,
+        "chance_event": 0.3888888888888889
+      },
+      {
+        "url_id": "1796280684385040",
+        "sender": "Ladakh-SDMA",
+        "event": "Cold Wave",
+        "opens": "2026-12-03T12:10:00+05:30",
+        "closes": "2026-12-04T12:10:00+05:30",
+        "day": "2026-12-03",
+        "airports": [
+          {
+            "name": "VILH",
+            "degrees": -4,
+            "usual": -8,
+            "lowest": -4,
+            "reached_mark": true
+          }
+        ],
+        "seen_event": false,
+        "chance_event": 0.47058823529411764
+      },
+      {
+        "url_id": "1796880759774009",
+        "sender": "Uttarakhand-SDMA",
+        "event": "Cold day conditions",
+        "opens": "2026-12-10T10:56:00+05:30",
+        "closes": "2026-12-11T10:56:00+05:30",
+        "day": "2026-12-10",
+        "airports": [
+          {
+            "name": "VIDN",
+            "degrees": 17,
+            "usual": 21,
+            "lowest": 13,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.42105263157894735
+      },
+      {
+        "url_id": "1796968418526009",
+        "sender": "Uttarakhand-SDMA",
+        "event": "Cold day conditions",
+        "opens": "2026-12-11T11:14:00+05:30",
+        "closes": "2026-12-12T11:14:00+05:30",
+        "day": "2026-12-11",
+        "airports": [
+          {
+            "name": "VIDN",
+            "degrees": 17,
+            "usual": 21.0,
+            "lowest": 13,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.4444444444444444
+      },
+      {
+        "url_id": "1797414120036009",
+        "sender": "Uttarakhand-SDMA",
+        "event": "Cold day conditions",
+        "opens": "2026-12-16T15:08:00+05:30",
+        "closes": "2026-12-16T18:08:00+05:30",
+        "day": "2026-12-16",
+        "airports": [
+          {
+            "name": "VIDN",
+            "degrees": 14,
+            "usual": 20.0,
+            "lowest": 11,
+            "reached_mark": false
+          },
+          {
+            "name": "VIPT",
+            "degrees": 16,
+            "usual": 23.0,
+            "lowest": 13,
+            "reached_mark": false
+          }
+        ],
+        "seen_event": true,
+        "chance_event": 0.5
+      }
+    ],
+    "wind": [
+      {
+        "url_id": "1796023700233038",
+        "sender": "Andaman-and-Nicobar-SDMA",
+        "event": "Squally",
+        "opens": "2026-11-30T12:56:00+05:30",
+        "closes": "2026-11-30T17:51:00+05:30",
+        "day": "2026-11-30",
+        "airports": [
+          "VECX",
+          "VOBX",
+          "VODX",
+          "VOPB"
+        ],
+        "strongest_kmh": 19,
+        "usual_kmh": 19.0,
+        "seen_event": false,
+        "chance_event": 0.0
+      },
+      {
+        "url_id": "1796107228123038",
+        "sender": "Andaman-and-Nicobar-SDMA",
+        "event": "Squally",
+        "opens": "2026-12-01T12:08:00+05:30",
+        "closes": "2026-12-01T17:03:00+05:30",
+        "day": "2026-12-01",
+        "airports": [
+          "VECX",
+          "VOBX",
+          "VODX",
+          "VOPB"
+        ],
+        "strongest_kmh": 19,
+        "usual_kmh": 19,
+        "seen_event": false,
+        "chance_event": 0.0
+      },
+      {
+        "url_id": "1796831248271031",
+        "sender": "Lakshadweep-SDMA",
+        "event": "Cyclone",
+        "opens": "2026-12-09T21:15:00+05:30",
+        "closes": "2026-12-10T21:15:00+05:30",
+        "day": "2026-12-09",
+        "airports": [
+          "VOAT"
+        ],
+        "strongest_kmh": 15,
+        "usual_kmh": 13,
+        "seen_event": false,
+        "chance_event": 0.0
+      },
+      {
+        "url_id": "1796830910798031",
+        "sender": "Lakshadweep-SDMA",
+        "event": "Cyclone",
+        "opens": "2026-12-09T21:05:00+05:30",
+        "closes": "2026-12-10T21:05:00+05:30",
+        "day": "2026-12-09",
+        "airports": [
+          "VOAT"
+        ],
+        "strongest_kmh": 15,
+        "usual_kmh": 13,
+        "seen_event": false,
+        "chance_event": 0.0
+      },
+      {
+        "url_id": "1796829576705031",
+        "sender": "Lakshadweep-SDMA",
+        "event": "Cyclone",
+        "opens": "2026-12-09T20:35:00+05:30",
+        "closes": "2026-12-10T20:35:00+05:30",
+        "day": "2026-12-09",
+        "airports": [
+          "VOAT"
+        ],
+        "strongest_kmh": 15,
+        "usual_kmh": 13.0,
+        "seen_event": false,
+        "chance_event": 0.0
+      }
+    ]
+  }
+}

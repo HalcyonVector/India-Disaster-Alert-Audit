@@ -39,6 +39,10 @@ jobs:
         continue-on-error: true
         run: python collector/collect.py
 
+      - name: Keep satellite fire detections
+        continue-on-error: true
+        run: python collector/fires.py
+
       # Raw files go first. If this fails, the data commit is skipped and the
       # next run fetches the same alerts again.
       - name: Publish raw downloads

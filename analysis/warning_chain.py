@@ -16,6 +16,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
 
+from hazards import WORDS, types_of
+
 # Continuous coverage starts here. Older alerts are only the last few per state.
 START = datetime.fromisoformat("2026-11-26T00:00:00+05:30")
 # An alert with no state update after this long counts as not relayed.
@@ -148,6 +150,24 @@ def describe_delays(rows):
     }
 
 
+def by_type(rows, as_of):
+    """The same audit for each disaster type that has an alert."""
+    result = {}
+    for name in WORDS:
+        group = [row for row in rows if name in types_of(row)]
+        if not group:
+            continue
+        audit = analyse(group, as_of)
+        result[name] = {
+            "warnings": audit["warnings"],
+            "relay_delay": audit["relay_delay"]["all"],
+            "not_relayed": audit["not_relayed"]["all"],
+            "no_indian_script": audit["no_indian_script"]["all"],
+            "instruction_field": audit["instruction_field"],
+        }
+    return dict(sorted(result.items(), key=lambda item: -item[1]["warnings"]))
+
+
 def large(groups):
     return {name: rows for name, rows in groups.items() if len(rows) >= MIN_GROUP}
 
@@ -181,7 +201,7 @@ def analyse(rows, as_of):
         "from": START.isoformat(),
         "warnings": len(rows),
         "relay_delay": {
-            "all": describe_delays(relays),
+            "all": describe_delays(relays) if relays else None,
             "by_state": {
                 name: describe_delays(group)
                 for name, group in large(grouped(relays, lambda row: row["sender"])).items()
@@ -228,7 +248,10 @@ def main():
     parser.add_argument("--data", default="data")
     parser.add_argument("--out", default="results/warning_chain.json")
     args = parser.parse_args()
-    result = analyse(load(args.data), datetime.now(timezone.utc))
+    as_of = datetime.now(timezone.utc)
+    rows = [row for row in load(args.data) if when(row["ref_sent"] or row["sent"]) >= START]
+    result = analyse(rows, as_of)
+    result["by_type"] = by_type(rows, as_of)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(

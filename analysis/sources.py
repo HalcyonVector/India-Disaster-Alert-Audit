@@ -70,6 +70,7 @@ def fetch_stations(client, cache=CACHE):
             "name": item["properties"]["sname"],
             "lon": item["geometry"]["coordinates"][0],
             "lat": item["geometry"]["coordinates"][1],
+            "elevation": item["properties"]["elevation"],
         }
         for item in features
     }

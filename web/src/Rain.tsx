@@ -11,8 +11,8 @@ import {day, percent, plural, unpack} from './data';
 import type {RainDay, RainMap as Grid, Results} from './data';
 
 /** Narrows longitudes to their true width at the middle of India. */
-const SQUEEZE = Math.cos((22 * Math.PI) / 180);
-const CITIES: [name: string, lon: number, lat: number][] = [
+export const SQUEEZE = Math.cos((22 * Math.PI) / 180);
+export const CITIES: [name: string, lon: number, lat: number][] = [
   ['Delhi', 77.2, 28.6],
   ['Mumbai', 72.9, 19.1],
   ['Kolkata', 88.4, 22.6],
@@ -83,9 +83,9 @@ export function RainDays({data}: {data: Results}) {
   }, [today, map]);
 
   return (
-    <VStack as="section" id="rain" className="page part storm">
+    <VStack as="header" className="page rains storm">
       <VStack className="storm-words">
-        <Heading level={2} className="headline">
+        <Heading level={1} className="title">
           {heavy.warned.total < FEW ? `Heavy rain hit just ${plural(heavy.warned.total, 'spot')} in ${heavy.days} days` : `${unwarned} of ${heavy.warned.total} heavy-rain spots had no alert`}
         </Heading>
         <Text as="p" display="block" color="secondary">
@@ -152,8 +152,8 @@ export function RainDays({data}: {data: Results}) {
 }
 
 export function RainScores({data}: {data: Results}) {
-  const {rain, thunder, check} = data.rain;
-  const [wet, heard] = [rain['rain_over_2.5mm'], thunder.thunder_at_airport];
+  const {rain, check} = data.rain;
+  const wet = rain['rain_over_2.5mm'];
   const beats = wet && wet.gap_interval[0] > 0;
   const wasRaining = wet && rain.already_raining.percent > 0.8 * wet.seen_percent;
   const agree = check.airport_reported_when_satellite_wet;
@@ -162,11 +162,10 @@ export function RainScores({data}: {data: Results}) {
       <VStack className="two-up">
         <Heading level={2} className="headline">{beats ? (wasRaining ? 'Rain alerts beat luck, but it was often already raining' : 'Rain alerts beat luck') : 'Rain alerts cannot yet be told apart from luck'}</Heading>
         <Text as="p" display="block" color="secondary">
-          Rain counts as seen if any cell in the warned area took 2.5 mm while the alert was valid. Thunder has no free satellite record for India, so it counts only if an airport inside the area heard it.
+          Rain counts as seen if any cell in the warned area took 2.5 mm while the alert was valid. NASA’s satellites cover the whole country, so this check is not limited to airports.
         </Text>
       </VStack>
       {wet && <Score name="Rain" what="rain was seen" score={wet} />}
-      {heard && <Score name="Thunder and lightning" what="an airport heard thunder" score={heard} />}
       <VStack className="asides">
         <Text as="p" display="block" color="secondary">
           In {percent(rain.already_raining.percent)} of rain alerts, the area had already seen that much rain just before the alert was issued. Many of these alerts describe rain under way more than they predict it.

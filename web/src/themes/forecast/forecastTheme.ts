@@ -35,6 +35,7 @@ export const forecastTheme = defineTheme({
     '--late': ['#b8301c', '#ff6547'],
     '--unlit': ['#8b9ca5', '#54707f'],
     '--fog': ['#f3f6f7', '#7e99a7'],
+    '--chill': ['#1f6f9c', '#8ecbe8'],
     '--band': ['#bccad0', '#2c4452'],
     /* Steps from night to day, the same in both modes, for the bands where the light changes. */
     '--night': '#0d161d',

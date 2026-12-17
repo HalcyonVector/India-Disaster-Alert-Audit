@@ -96,7 +96,7 @@ export function FogNight({data}: {data: Results}) {
     <VStack as="header" className="hero">
       <Runway visibility={visibilityAt(night, hour)} />
       <VStack className="page hero-words">
-        <Heading level={1} className="title">Do India’s disaster warnings arrive in time?</Heading>
+        <Heading level={1} className="title">Did the fog warnings come in time?</Heading>
         <Text as="p" display="block" className="lede">{story(night)}</Text>
       </VStack>
       <VStack className="page console">

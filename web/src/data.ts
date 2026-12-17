@@ -1,8 +1,8 @@
 /** The shape of public/data.json, written by analysis/build_site.py, and the helpers that word it. */
 
 export type Share = {count: number; total: number; percent: number; interval: [number, number]};
-/** Issued at (Indian time), delay in minutes, share of valid time lost, state index, event index. */
-export type Relay = [string, number, number | null, number, number];
+/** Issued at (Indian time), delay in minutes, share of valid time lost, state index, event index, type indexes. */
+export type Relay = [string, number, number | null, number, number, number[]];
 export type Night = {night: string; readings: [number, number][]; alerts: [number, number][]};
 /** Name, longitude, latitude, nights under 200 m, and how many of those had no fog alert. */
 export type Airport = [string, number, number, number, number];
@@ -39,11 +39,45 @@ export type HeavySpot = [number, number, number, 0 | 1];
 export type RainDay = {ends: string; rain: string; warned: string; alerts: number; heavy: HeavySpot[]};
 export type RainMap = {west: number; north: number; cell: number; rows: number; columns: number; days: RainDay[]};
 export type Slow = {state: string; event: string; issued: string; relayed: string; minutes: number; url_id: string};
+export type TypeAudit = {
+  warnings: number;
+  relay_delay: {relays: number; median_minutes: number; longest_minutes: number; over_60_minutes: Share} | null;
+  not_relayed: Share;
+  no_indian_script: Share;
+  instruction_field: {specific: Share; generic: Share; blank: Share};
+};
+/** Alerts of a type checked against what happened. The result stays null until enough are scored. */
+type Outcome = {alerts: number; compared: number; scored: number; needed: number; result: FogScore | null};
+/** Issued at, then 0 for sent or passed on, 1 for passed on after an hour, 2 for no relay on record. */
+export type Lamp = [string, 0 | 1 | 2];
+/** Issued at, minutes valid, minutes until passed on, rain seen, thunder heard, state. */
+export type Bolt = [string, number, number | null, boolean | null, boolean | null, string];
+/** Issued at, height in metres above which it applies, danger from 0 (low), state, places. */
+export type Avalanche = [string, number, number, string, string];
+/** Longitude, latitude, first and last day, state, and fires seen if they could be counted. */
+export type FireSpot = [number, number, string, string, string, number | null];
+export type ColdAirport = {name: string; mark: number; days: [string, number, number][]; alerts: [string, string][]};
+export type WindAirport = {name: string; reports: [number, number][]; alerts: [number, number][]};
 export type Results = {
   from: string;
   newest: string;
   warnings: number;
-  relays: {states: string[]; events: string[]; points: Relay[]};
+  relays: {states: string[]; events: string[]; types: string[]; points: Relay[]};
+  types: Record<string, TypeAudit>;
+  waiting: string[];
+  board: Record<string, Lamp[]>;
+  bolts: Bolt[];
+  avalanches: Avalanche[];
+  fire: Outcome & {
+    week_text: number;
+    one_day: number;
+    spots: number;
+    most_repeated: [count: number, state: string, day: string] | null;
+    places: FireSpot[];
+    days: {day: string; total: number; fires: string}[];
+  };
+  cold: Outcome & {colder: number; reached_mark: number; airports: ColdAirport[]};
+  wind: Outcome & {warned_kmh: number | null; strongest_kmh: number | null; from: string; airports: WindAirport[]};
   slowest: Slow[];
   states: State[];
   not_relayed: Share;

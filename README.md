@@ -10,7 +10,7 @@ Built with Python (httpx, lxml) on NDMA's public SACHET feed, airport weather re
 
 ![Overview with one row per disaster type, from fog to cyclone, and one lamp for each of 416 warnings by day issued, red where the relay was late or missing](docs/screenshots/overview.png)
 
-![Forest fire dashboard: a map of India and its neighbours with satellite hot spots glowing on 16 December and the four places under a fire alert circled](docs/screenshots/fire.png)
+![Forest fire dashboard: a map of India and its neighbours with satellite hot spots glowing on 16 December and the four places under a fire alert circled, above a burning forest](docs/screenshots/fire.png)
 
 ---
 
@@ -129,6 +129,7 @@ Full output: [results/outcomes.json](results/outcomes.json).
 
 - **One tab per disaster type**, each with its own address, and an overview that shows every warning as a lamp by type and day.
 - **Fog:** replay a night at Amritsar. The runway lights fade with the visibility the airport reported, and the timeline shows when an alert was in force.
+- **A moving scene behind every type:** rain, a storm cloud, snowfall on moonlit peaks, a burning forest, frost, and a turning cyclone. Rain falls harder and the fire burns higher on the days the satellites saw more. The scenes are drawn, not measured, and hold still for readers who prefer less motion.
 - **Rain:** step through the days on a satellite map with the alert areas outlined.
 - **Thunder:** every warning as a bolt, as long as it was valid and bright if the storm came.
 - **Avalanche and snow:** the heights named in each warning, drawn as a mountain range.

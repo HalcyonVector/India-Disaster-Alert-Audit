@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Sky} from './Backdrop';
 import {Chart, useFrame} from './Chart';
 import type {Tip} from './Chart';
 import {More} from './More';
@@ -41,7 +42,8 @@ export function Snowline({data}: {data: Results}) {
     setTip({x: x + step / 2, y: y(metres), title: `Above ${metres} m`, lines: [`${DANGER[level]} danger, ${state}`, places, `Issued ${day(issued)}, ${clock(issued)}`]});
 
   return (
-    <VStack as="header" className="snow">
+    <VStack as="header" className="snow scene">
+      <Sky of="snow" />
       <VStack className="page two-up">
         <Heading level={1} className="title">{isOnly ? 'The only warnings that say what to do' : 'Where the mountains were unsafe'}</Heading>
         <Text as="p" display="block" className="lede">

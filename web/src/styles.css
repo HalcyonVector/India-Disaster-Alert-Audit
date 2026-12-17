@@ -10,6 +10,27 @@ a:active { color: var(--color-text-accent); }
 
 .page { box-sizing: border-box; width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
 .light { background: var(--color-background-body); color: var(--color-text-primary); }
+/* Each disaster tints its whole page with the colour of its own sky. */
+.of-rain { --color-text-secondary: #b8cad2; --color-background-body: #0a1a21; --color-background-surface: #122831; }
+.of-thunder { --color-text-secondary: #bcc7d2; --color-background-body: #0f141d; --color-background-surface: #1a212d; }
+.of-snow { --color-text-secondary: #bccddd; --color-background-body: #0b1728; --color-background-surface: #14243a; --color-border: #2b4260; }
+.of-fire { --color-background-body: #150c09; --color-background-surface: #261611; --color-border: #47291f; --color-text-secondary: #dccbc1; --unlit: #7d6053; }
+.of-cold { --color-background-body: light-dark(#d5e1e7, #0d161d); }
+.of-wind { --color-text-secondary: #b4cbcd; --color-background-body: #07191d; --color-background-surface: #10292e; --color-border: #1f4146; }
+
+/* The scene fills the screen behind a page opening, and the opening scrolls over it. */
+.scene { position: relative; isolation: isolate; min-height: calc(100svh - 64px); overflow: clip; }
+.sky { position: absolute; inset: 0; z-index: -1; }
+.sky-view { position: sticky; top: 0; width: 100%; height: 100svh; display: block; }
+.sky::after { content: ""; position: absolute; inset: auto 0 0; height: 180px; background: linear-gradient(transparent, var(--color-background-body)); }
+
+/* Text and maps keep a patch of plain colour behind them, so scenery is never read as data. */
+.scene p, .scene .storm-date, .scene .place { text-shadow: 0 0 10px var(--color-background-body), 0 0 4px var(--color-background-body); }
+.scene .plot text, .scene .chart text { fill: var(--color-text-primary); stroke: var(--color-background-body); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+.scene .storm-map { isolation: isolate; }
+.scene .storm-map::before { content: ""; position: absolute; inset: -4%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-background-body) 86%, transparent) 62%, transparent); }
+.scene .storm .title { font-size: clamp(2.5rem, 5vw, 5rem); }
+
 .part { padding-block: clamp(4.5rem, 10vw, 9rem); gap: clamp(2rem, 4vw, 4rem); }
 .waiting { min-height: 100svh; align-items: center; justify-content: center; }
 .glows { position: absolute; }
@@ -36,6 +57,11 @@ a:active { color: var(--color-text-accent); }
 .console { padding-bottom: var(--spacing-8); gap: var(--spacing-4); }
 .console-top { flex-direction: row; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--spacing-4) var(--spacing-8); }
 .console-controls { flex-direction: row; align-items: center; gap: var(--spacing-3); }
+.console-top { position: relative; isolation: isolate; }
+/* The lamps can be white behind these words, so a soft patch of night sits between them. */
+@media (max-width: 767px) {
+  .console-top::before { content: ""; position: absolute; inset: -1.5rem -3rem -1rem; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-background-body) 88%, transparent) 55%, transparent); }
+}
 .reading { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--spacing-5); }
 .reading-time { font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-stretch: 85%; font-variant-numeric: tabular-nums; min-width: 3.1ch; line-height: 1; }
 .reading-figure { font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 600; font-stretch: 112%; letter-spacing: -0.04em; line-height: 0.9; font-variant-numeric: tabular-nums; }
@@ -136,7 +162,6 @@ a:active { color: var(--color-text-accent); }
 /* Thunder. */
 .storms { gap: var(--spacing-6); padding-top: clamp(2.5rem, 5vw, 4rem); }
 .storms-words { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--spacing-5) clamp(2rem, 6vw, 6rem); align-items: end; }
-.cloud-stop { stop-color: var(--sky); }
 .bolt { fill: none; stroke: var(--unlit); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .bolt.is-heard { stroke: var(--color-text-primary); stroke-width: 2.6; }
 .bolt.is-rained { stroke: var(--lamp); }
@@ -144,15 +169,14 @@ a:active { color: var(--color-text-accent); }
 .bolt-glow { fill: none; stroke: var(--lamp); stroke-width: 5; opacity: 0.45; }
 .bolt-glow.is-heard { stroke-width: 10; opacity: 0.8; }
 
-/* Avalanche and snow, in morning light. */
+/* Avalanche and snow, by moonlight. */
 .snow, .cold { gap: clamp(1.75rem, 3.5vw, 3rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
-.snow { background: linear-gradient(var(--pale), var(--day) 45%); }
-.rock { fill: var(--gloom); }
-.cap { fill: white; }
+.rock { fill: #1c3048; }
+.cap { fill: #f2f7fb; }
 .cap.is-medium { fill: var(--late); }
 
 /* Fire. */
-.fires { padding-block: clamp(2rem, 4vw, 3.5rem); background: radial-gradient(ellipse 60% 70% at 72% 45%, color-mix(in srgb, var(--late) 13%, transparent), transparent); }
+.fires { padding-block: clamp(2rem, 4vw, 3.5rem); }
 .ember { fill: var(--late); }
 .watch { fill: none; stroke: var(--color-text-primary); stroke-width: 2; }
 
@@ -164,7 +188,7 @@ a:active { color: var(--color-text-accent); }
 .chill { fill: var(--color-background-popover); }
 
 /* Cyclone and squall. */
-.wind { gap: clamp(1.75rem, 3.5vw, 3rem); padding-top: clamp(2.5rem, 5vw, 4rem); background: linear-gradient(var(--color-background-body), var(--gloom) 55%, var(--color-background-body)); }
+.wind { gap: clamp(1.75rem, 3.5vw, 3rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
 .wind-rows { gap: clamp(1.5rem, 3vw, 2.5rem); }
 .gale { fill: var(--late); opacity: 0.2; }
 .swell { fill: var(--sky); }

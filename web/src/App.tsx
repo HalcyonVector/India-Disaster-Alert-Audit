@@ -30,9 +30,9 @@ type Open = (type: string) => void;
 const SITE = 'India Disaster Alert Audit';
 
 /** Pages run between night and morning, and the theme's two modes are those two kinds of light. */
-const Light = ({of, children}: {of: Mood; children: ReactNode}) => (
+const Light = ({of, tint = OVERVIEW, children}: {of: Mood; tint?: string; children: ReactNode}) => (
   <Theme theme={forecastTheme} mode={of === 'night' ? 'dark' : 'light'}>
-    <VStack className="light">{children}</VStack>
+    <VStack className={`light of-${tint}`}>{children}</VStack>
   </Theme>
 );
 
@@ -74,7 +74,7 @@ function Overview({data, onOpen}: {data: Results; onOpen: Open}) {
 
 type Page = {mood: Mood; show: (data: Results) => ReactNode; after?: (data: Results) => ReactNode};
 
-/** What each type shows before the part that every type shares. Snow and cold open in morning light. */
+/** What each type shows before the part that every type shares. Cold opens in morning light. */
 const PAGES: Record<string, Page> = {
   fog: {
     mood: 'night',
@@ -89,7 +89,7 @@ const PAGES: Record<string, Page> = {
   },
   rain: {mood: 'night', show: data => <><RainDays data={data} /><RainScores data={data} /></>},
   thunder: {mood: 'night', show: data => <><Storms data={data} /><ThunderScores data={data} /></>},
-  snow: {mood: 'morning', show: data => <Snowline data={data} />},
+  snow: {mood: 'night', show: data => <Snowline data={data} />},
   fire: {mood: 'night', show: data => <><Fires data={data} /><FireFacts data={data} /></>},
   cold: {mood: 'morning', show: data => <Cold data={data} />, after: data => <ColdNotes data={data} />},
   wind: {mood: 'night', show: data => <><Wind data={data} /><WindNotes data={data} /></>},
@@ -110,9 +110,9 @@ function TypePage({data, type}: {data: Results; type: string}) {
   const mood = page?.mood ?? 'night';
   return (
     <>
-      <Light of={mood}>{page ? page.show(data) : <Plain data={data} type={type} />}</Light>
+      <Light of={mood} tint={type}>{page ? page.show(data) : <Plain data={data} type={type} />}</Light>
       {mood === 'morning' && <Dusk />}
-      <Light of="night">
+      <Light of="night" tint={type}>
         {page?.after?.(data)}
         <Passage data={data} type={type} />
       </Light>
@@ -156,7 +156,7 @@ export default function App() {
   return (
     <>
       <Glows />
-      <Light of="night">
+      <Light of="night" tint={type}>
         <VStack className="page top">
           <Text weight="semibold">{SITE}</Text>
           {data && (

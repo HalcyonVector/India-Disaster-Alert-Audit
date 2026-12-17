@@ -4,6 +4,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Sky} from './Backdrop';
 import {Chart, useFrame} from './Chart';
 import {Score} from './Fog';
 import {More} from './More';
@@ -38,6 +39,12 @@ const FEW = 20;
 
 const busiest = (days: RainDay[]) => days.reduce((best, item, index) => (item.alerts > days[best].alerts ? index : best), 0);
 
+/** The share of the map that took any real rain. */
+const wetShare = (packed: string) => {
+  const levels = unpack(packed);
+  return levels.filter(level => level > 1).length / levels.length;
+};
+
 /** The edge of the warned cells, as one path in cell units. */
 function outline(warned: Uint8Array, {rows, columns}: Grid) {
   const isIn = (row: number, column: number) => row >= 0 && column >= 0 && row < rows && column < columns && warned[row * columns + column] > 0;
@@ -60,6 +67,7 @@ export function RainDays({data}: {data: Results}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const today = days[index];
   const unwarned = heavy.warned.total - heavy.warned.count;
+  const wettest = useMemo(() => Math.max(...days.map(item => wetShare(item.rain))), [days]);
   const missed = today.heavy.filter(spot => !spot[3]).length;
 
   useEffect(() => {
@@ -83,7 +91,9 @@ export function RainDays({data}: {data: Results}) {
   }, [today, map]);
 
   return (
-    <VStack as="header" className="page rains storm">
+    <VStack as="header" className="rains scene">
+      <Sky of="rain" force={wetShare(today.rain) / wettest} />
+      <VStack className="page storm">
       <VStack className="storm-words">
         <Heading level={1} className="title">
           {heavy.warned.total < FEW ? `Heavy rain hit just ${plural(heavy.warned.total, 'spot')} in ${heavy.days} days` : `${unwarned} of ${heavy.warned.total} heavy-rain spots had no alert`}
@@ -146,6 +156,7 @@ export function RainDays({data}: {data: Results}) {
             </g>
           ))}
         </Chart>
+      </VStack>
       </VStack>
     </VStack>
   );

@@ -4,6 +4,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Sky} from './Backdrop';
 import {Chart, useFrame} from './Chart';
 import {Score} from './Fog';
 import {More} from './More';
@@ -82,7 +83,8 @@ export function Fires({data}: {data: Results}) {
   }, [fire.places, today]);
 
   return (
-    <VStack as="header" className="fires">
+    <VStack as="header" className="fires scene">
+      <Sky of="fire" force={today.total / Math.max(...days.map(item => item.total))} />
       <VStack className="page storm">
         <VStack className="storm-words">
           <Heading level={1} className="title">{blank === audit.warnings ? `${audit.warnings} fire warnings, no advice` : `${blank} of ${audit.warnings} fire warnings give no advice`}</Heading>

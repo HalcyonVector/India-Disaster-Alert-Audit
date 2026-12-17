@@ -1,13 +1,14 @@
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Sky} from './Backdrop';
 import {useFrame} from './Chart';
 import {Score} from './Fog';
 import {More} from './More';
 import {clock, day, duration, percent} from './data';
 import type {Bolt, Results} from './data';
 
-const CLOUD = 54;
+const CLOUD = 12;
 const MARKS: [number, string][] = [[60, '1 hour'], [180, '3 hours'], [720, '12 hours'], [1440, '24 hours']];
 const LONGEST = 1620;
 const fixed = (seed: number) => (Math.abs(Math.sin(seed * 127.1) * 43758.5453) % 1) - 0.5;
@@ -31,12 +32,13 @@ export function Storms({data}: {data: Results}) {
   const frame = useFrame();
   const isNarrow = frame.width < 600;
   const bolts = isNarrow ? data.bolts.slice(-40) : data.bolts;
-  const height = isNarrow ? 360 : 460;
+  const height = isNarrow ? 320 : 420;
   const pitch = (frame.width - 20) / bolts.length;
   const depth = (minutes: number) => Math.sqrt(Math.min(minutes, LONGEST) / LONGEST) * (height - CLOUD - 34);
   const short = data.bolts.filter(item => item[1] <= 180).length;
   return (
-    <VStack as="header" className="storms">
+    <VStack as="header" className="storms scene">
+      <Sky of="thunder" />
       <VStack className="page storms-words">
         <Heading level={1} className="title">Did the storm come?</Heading>
         <Text as="p" display="block" className="lede">
@@ -49,9 +51,8 @@ export function Storms({data}: {data: Results}) {
             <svg width={frame.width} height={height} className="plot" role="img" aria-label={`${bolts.length} thunder alerts in order of issue, drawn by length and by what followed`}>
               <defs>
                 <filter id="charge" x="-200%" width="500%" y="-5%" height="110%"><feGaussianBlur stdDeviation="5" /></filter>
-                <linearGradient id="cloud" x2="0" y2="1"><stop offset="0" className="cloud-stop" stopOpacity="0" /><stop offset="1" className="cloud-stop" stopOpacity="0.85" /></linearGradient>
               </defs>
-              <rect y={0} width={frame.width} height={CLOUD + 2} fill="url(#cloud)" />
+              <line x1={0} x2={frame.width} y1={CLOUD} y2={CLOUD} className="grid" />
               {MARKS.map(([minutes, label]) => (
                 <line key={label} x1={0} x2={frame.width} y1={CLOUD + depth(minutes)} y2={CLOUD + depth(minutes)} className="grid" />
               ))}

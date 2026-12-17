@@ -1,6 +1,7 @@
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Sky} from './Backdrop';
 import {useFrame} from './Chart';
 import {Score} from './Fog';
 import {More} from './More';
@@ -16,7 +17,8 @@ export function Cold({data}: {data: Results}) {
   const all = cold.airports.flatMap(airport => airport.days.flatMap(([, low, high]) => [low, high]));
   const [least, most] = [Math.floor(Math.min(...all) / 5) * 5, Math.ceil(Math.max(...all) / 5) * 5];
   return (
-    <VStack as="header" className="cold">
+    <VStack as="header" className="cold scene">
+      <Sky of="cold" />
       <VStack className="page two-up">
         <Heading level={1} className="title">Was it colder than usual?</Heading>
         <Text as="p" display="block" className="lede">

@@ -1,6 +1,7 @@
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Sky} from './Backdrop';
 import {useFrame} from './Chart';
 import {Score} from './Fog';
 import {More} from './More';
@@ -20,7 +21,8 @@ export function Wind({data}: {data: Results}) {
   const {wind} = data;
   const fastest = Math.max(FASTEST, ...wind.airports.flatMap(({reports}) => reports.map(report => report[1] + 8)));
   return (
-    <VStack as="header" className="wind">
+    <VStack as="header" className="wind scene">
+      <Sky of="wind" />
       <VStack className="page two-up">
         <Heading level={1} className="title">
           {wind.warned_kmh && wind.strongest_kmh !== null ? `Warned of ${wind.warned_kmh} km/h, measured ${wind.strongest_kmh}` : 'How strong was the wind?'}

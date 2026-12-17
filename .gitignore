@@ -21,6 +21,8 @@ __pycache__/
 
 # Built by analysis/build_site.py
 /web/public/data.json
+/web/public/airfields.json
+/web/public/places.json
 
 # Web build, and notes the component library writes for coding tools
 node_modules/

@@ -1,4 +1,7 @@
-"""Gather everything the dashboard shows into web/public/data.json.
+"""Gather everything the dashboard shows into the files in web/public/.
+
+data.json opens with the page. airfields.json (fog nights at other airports) and
+places.json (warnings by town) are larger and load only when someone asks for them.
 
 Run after warning_chain.py, fog.py, rain.py and outcomes.py: python analysis/build_site.py
 """
@@ -14,6 +17,7 @@ import numpy as np
 import fog
 import outcomes
 import pages
+import places
 import rain
 from hazards import WORDS, types_of
 from rainfall import DEGREES, NORTH, SHAPE, WEST, Rainfall, cells_inside
@@ -144,19 +148,22 @@ def airport_places(stations, fog_result):
     return list(places.values())
 
 
-def night_rows(rows, station, last_time):
+def fog_alerts_at(rows, stations):
+    """{airport code: the fog alerts whose outline holds the airport}."""
+    lons, lats = (np.array([place[key] for place in stations.values()]) for key in ("lon", "lat"))
+    result = {code: [] for code in stations}
+    for row in rows:
+        if "fog" in row["info"][0]["event"].lower() and row["polygon_hash"]:
+            covered = places.inside(lons, lats, fog.load_rings(row["polygon_hash"]))
+            for code, is_covered in zip(stations, covered):
+                if is_covered:
+                    result[code].append(row)
+    return result
+
+
+def night_rows(alerts, reports, last_time):
     """Visibility and alerts in force at one airport, for each noon-to-noon night."""
-    airport = fog.Airport(load_reports(NIGHTS_AIRPORT))
-    alerts = [
-        row
-        for row in rows
-        if "fog" in row["info"][0]["event"].lower()
-        and row["polygon_hash"]
-        and any(
-            fog.inside(station["lon"], station["lat"], ring)
-            for ring in fog.load_rings(row["polygon_hash"])
-        )
-    ]
+    airport = fog.Airport(reports)
     result = []
     night = START.date()
     while True:
@@ -181,6 +188,36 @@ def night_rows(rows, station, last_time):
                 in_force.append([max(hours(opens), 0), min(hours(closes), 24)])
         result.append({"night": night.isoformat(), "readings": readings, "alerts": sorted(in_force)})
         night += fog.DAY
+
+
+def airfields(fog_result, stations, alerts, reports, last_time):
+    """Nights at every airport that had fog on at least one, most foggy nights first."""
+    counts = {
+        code: (item["fog_nights"], item["warned"])
+        for code, item in fog_result["missed_fog"].items()
+        if item["fog_nights"]
+    }
+    counts |= {
+        code: (count, 0)
+        for code, count in fog_result["fog_nights_at_airports_never_in_an_alert"].items()
+    }
+    return [
+        {
+            "name": AIRPORT_NAMES.get(code, stations[code]["name"]),
+            "fog_nights": nights,
+            "warned": warned,
+            "nights": night_rows(alerts[code], reports[code], last_time),
+        }
+        for code, (nights, warned) in sorted(counts.items(), key=lambda item: -item[1][0])
+        if code != NIGHTS_AIRPORT
+    ]
+
+
+def save(name, data):
+    out = Path("web/public", name)
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print(f"{out}: {out.stat().st_size / 1024:.0f} KB")
 
 
 def pack(values):
@@ -257,6 +294,7 @@ def main():
     )
     last = max(items[-1][0] for items in reports.values() if items)
     rows = [row for row in load("data") if when(row["ref_sent"] or row["sent"]) >= START]
+    fog_alerts, fog_to = fog_alerts_at(rows, stations), when(fog_result["to"])
     delays = chain["relay_delay"]["by_state"]
     script = chain["no_indian_script"]["by_state"]
     not_relayed = chain["not_relayed"]["by_state"]
@@ -298,8 +336,9 @@ def main():
             )
         },
         "amritsar": {
+            "name": stations[NIGHTS_AIRPORT]["name"],
             **fog_result["missed_fog"].get(NIGHTS_AIRPORT, {}),
-            "nights": night_rows(rows, stations[NIGHTS_AIRPORT], when(fog_result["to"])),
+            "nights": night_rows(fog_alerts[NIGHTS_AIRPORT], reports[NIGHTS_AIRPORT], fog_to),
         },
         "rain": {
             "to": rain_result["rain_to"],
@@ -323,10 +362,15 @@ def main():
         "cells": warned_cells(rows),
         "airports": airport_places(stations, fog_result),
     }
-    out = Path("web/public/data.json")
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    print(f"{out}: {out.stat().st_size / 1024:.0f} KB")
+    save("data.json", data)
+    save("airfields.json", airfields(fog_result, stations, fog_alerts, reports, fog_to))
+    heard = {
+        code: AIRPORT_NAMES.get(code, place["name"])
+        for code, place in stations.items()
+        if reports[code]
+    }
+    scores = {"fog": fog_result, "rain": rain_result, "outcomes": other}
+    save("places.json", places.look_up(rows, when(chain["as_of"]), Rainfall.load(), scores, heard))
 
 
 if __name__ == "__main__":

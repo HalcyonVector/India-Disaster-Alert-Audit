@@ -1,12 +1,12 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Selector} from '@astryxdesign/core/Selector';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {Backdrop, prefersStill} from './Backdrop';
 import {useFrame} from './Chart';
 import {createScene} from './runway';
-import type {Scene} from './runway';
 import {day, duration, fogIn, hourLabel} from './data';
 import type {Night, Results} from './data';
 
@@ -14,7 +14,6 @@ const HOURS = 24;
 const NOON = 12;
 /** How long the whole night takes to play, in seconds. */
 const PLAY_SECONDS = 26;
-const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const timeOf = (hour: number) => {
   const minutes = Math.round((hour * 60) / 10) * 10;
@@ -94,7 +93,7 @@ export function FogNight({data}: {data: Results}) {
   const metres = reportAt(night, hour);
   return (
     <VStack as="header" className="hero">
-      <Runway visibility={visibilityAt(night, hour)} />
+      <Backdrop create={createScene} value={visibilityAt(night, hour)} className="runway" />
       <VStack className="page hero-words">
         <Heading level={1} className="title">Did the fog warnings come in time?</Heading>
         <Text as="p" display="block" className="lede">{story(night)}</Text>
@@ -115,49 +114,6 @@ export function FogNight({data}: {data: Results}) {
       </VStack>
     </VStack>
   );
-}
-
-/** Draws only while on screen, and holds still for people who ask for less motion. */
-function Runway({visibility}: {visibility: number}) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const wanted = useRef(visibility);
-  const redraw = useRef<() => void>(() => {});
-  useEffect(() => {
-    wanted.current = visibility;
-    redraw.current();
-  }, [visibility]);
-
-  useEffect(() => {
-    const element = canvas.current!;
-    const scene: Scene | null = createScene(element);
-    if (!scene) return;
-    let frame = 0;
-    const still = prefersStill();
-    const paint = (now: number) => scene.draw(wanted.current, still ? 40 : now / 1000);
-    const loop = (now: number) => {
-      paint(now);
-      frame = requestAnimationFrame(loop);
-    };
-    if (still) redraw.current = () => paint(0);
-    const sizes = new ResizeObserver(() => {
-      scene.resize();
-      paint(performance.now());
-    });
-    sizes.observe(element);
-    const sight = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      if (entry.isIntersecting && !still) frame = requestAnimationFrame(loop);
-    });
-    sight.observe(element);
-    return () => {
-      cancelAnimationFrame(frame);
-      redraw.current = () => {};
-      sizes.disconnect();
-      sight.disconnect();
-      scene.stop();
-    };
-  }, []);
-  return <canvas ref={canvas} className="runway" aria-hidden="true" />;
 }
 
 const HIGH = 104;

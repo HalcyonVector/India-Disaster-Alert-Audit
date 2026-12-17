@@ -129,7 +129,7 @@ Full output: [results/outcomes.json](results/outcomes.json).
 
 - **One tab per disaster type**, each with its own address, and an overview that shows every warning as a lamp by type and day.
 - **Fog:** replay a night at Amritsar. The runway lights fade with the visibility the airport reported, and the timeline shows when an alert was in force.
-- **A moving scene behind every type:** rain, a storm cloud, snowfall on moonlit peaks, a burning forest, frost, and a turning cyclone. Rain falls harder and the fire burns higher on the days the satellites saw more. The scenes are drawn, not measured, and hold still for readers who prefer less motion.
+- **A moving scene behind every page:** a wide landscape on the overview, where night turns to morning and back as you scroll, and for the types a runway in fog, rain, a storm cloud, snowfall on moonlit peaks, a burning forest, frost, and a turning cyclone. Rain falls harder and the fire burns higher on the days the satellites saw more. Each scene stays behind its whole page and quietens as the charts take over. The scenes are drawn, not measured, and hold still for readers who prefer less motion.
 - **Rain:** step through the days on a satellite map with the alert areas outlined.
 - **Thunder:** every warning as a bolt, as long as it was valid and bright if the storm came.
 - **Avalanche and snow:** the heights named in each warning, drawn as a mountain range.

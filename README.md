@@ -335,4 +335,6 @@ GitHub: [@HalcyonVector](https://github.com/HalcyonVector)
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+The code is under the MIT License. See [LICENSE](LICENSE).
+
+The data is not. The alerts are published by NDMA on [SACHET](https://sachet.ndma.gov.in/) and written by the agencies named in each one, and they remain theirs; the [data branch](https://github.com/HalcyonVector/India-Disaster-Alert-Audit/tree/data) keeps copies for research and audit. Town names and positions are from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Airport reports come from the Iowa Environmental Mesonet, and satellite rainfall and fire detections from NASA.

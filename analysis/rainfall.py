@@ -44,17 +44,19 @@ def read_image(content):
 
 
 def get(client, url):
-    """One file, or None if the archive does not have it. Dropped connections are tried again."""
+    """One file, or None if the archive does not have it. Dropped connections are tried again,
+    and a request to slow down waits as long as the archive asks, up to five minutes."""
     for wait in (*RETRY_WAITS, None):
         try:
             reply = client.get(url)
             if reply.status_code == 404:
                 return None
             return reply.raise_for_status()
-        except httpx.HTTPError:
+        except httpx.HTTPError as error:
             if wait is None:
                 raise
-            time.sleep(wait)
+            asked = getattr(getattr(error, "response", None), "headers", {}).get("retry-after", "")
+            time.sleep(min(int(asked), 300) if asked.isdigit() else wait)
 
 
 def is_late_run(client, day):
@@ -82,12 +84,19 @@ def fetch_rainfall(client, cache=CACHE):
     while day < datetime.now(timezone.utc) - DAY:
         path = folder / f"{day:%Y%m%d}.npz"
         if not path.exists():
-            if not is_late_run(client, day):
+            # If the archive keeps refusing, stop here: the days already saved are still used,
+            # and the next run carries on from this day.
+            try:
+                if not is_late_run(client, day):
+                    break
+                grid = fetch_day(client, day)
+            except httpx.HTTPError as error:
+                print(f"rain archive unavailable from {day:%d %b}, trying again next run: {error}")
                 break
             # Written under another name first, so a stopped run never leaves half a file.
             part = path.with_suffix(".part")
             with part.open("wb") as out:
-                np.savez_compressed(out, rain=fetch_day(client, day))
+                np.savez_compressed(out, rain=grid)
             part.replace(path)
             print(f"rain {day:%d %b}")
         day += DAY

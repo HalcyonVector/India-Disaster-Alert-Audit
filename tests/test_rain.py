@@ -186,3 +186,21 @@ def test_dropped_connection_is_tried_again(monkeypatch):
         assert rainfall.get(client, "https://example.org").text == "ok"
     with httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(404))) as client:
         assert rainfall.get(client, "https://example.org") is None
+
+
+def test_refused_archive_keeps_saved_days(tmp_path, monkeypatch):
+    import httpx
+
+    monkeypatch.setattr(rainfall.time, "sleep", lambda seconds: None)
+    (tmp_path / "rain").mkdir()
+    np.savez_compressed(tmp_path / "rain" / f"{rainfall.FIRST_DAY:%Y%m%d}.npz", rain=np.zeros((1, 1)))
+    asked = []
+
+    def refuse(request):
+        asked.append(request.url)
+        return httpx.Response(429, headers={"retry-after": "7"})
+
+    with httpx.Client(transport=httpx.MockTransport(refuse)) as client:
+        assert rainfall.fetch_rainfall(client, cache=tmp_path) == 1
+    assert len(asked) == len(rainfall.RETRY_WAITS) + 1
+    assert not list((tmp_path / "rain").glob("*.part"))

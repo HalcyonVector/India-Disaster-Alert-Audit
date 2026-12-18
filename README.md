@@ -278,7 +278,7 @@ pip install pytest
 pytest
 ```
 
-- 94 tests cover parsing, the place lookup, repeat runs, updates, failed polygons, visibility, weather codes, satellite cells, fire detections, disaster types and each measure.
+- 95 tests cover parsing, the place lookup, repeat runs, updates, failed polygons, visibility, weather codes, satellite cells, fire detections, disaster types and each measure.
 - All scoring rules, and the fog and rain scoring code, were committed before the first scoring run. The first rain run used only seven days because a download had stopped early. It was discarded, and nothing in the rules changed before the full run.
 - The raw airport reports behind the unwarned fog nights at Amritsar, Rourkela and Bengaluru were checked.
 - A second live run an hour after the first stored nothing twice.

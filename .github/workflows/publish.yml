@@ -16,6 +16,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Fails on its own when collection has stalled, without holding back the dashboard.
+  collection-current:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: data
+          path: data
+          sparse-checkout: health.csv
+          sparse-checkout-cone-mode: false
+      - run: python3 collector/health.py data/health.csv --hours 3
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40

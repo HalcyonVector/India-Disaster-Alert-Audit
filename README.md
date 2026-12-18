@@ -112,39 +112,15 @@ Full output: [results/outcomes.json](results/outcomes.json).
 
 ### Collection
 
-- **Every version is kept.** A state update replaces the agency's alert at the same address, so each version is stored separately and never overwritten.
-- **Recent alerts are read again** until 24 hours after their latest version, to catch late updates.
-- **Raw files are saved first.** Feed pages, alerts and polygons are published untouched, so any parsing mistake can be corrected later.
-- **Runs are logged**, and a run fails visibly if the national feed lists nothing.
-
-### Analysis
-
-- **Relay delay** from the two sent times, with the share of the valid window lost.
-- **Missing relays**, counted only after 24 hours.
-- **Language**, by checking for Indian scripts in the headline and description.
-- **Advice**, by sorting the instruction field into specific, generic or blank.
-- **Fog check** against airport visibility, compared with the same airports and hours on other days.
-- **Rain check** against satellite rainfall across the whole warned area, with the same area on other days and the hours just before the alert for comparison.
-- **Thunder check** against airport reports.
-- **Fire check** against satellite fire detections inside the warned area, kept daily because the source drops them after a week.
-- **Cold and wind checks** against airport temperature and wind.
-- **Sorting by disaster type** from the words in each alert, so a new type is picked up when it first appears.
-- **Place lookup**, by testing each town against the full outline of every warning of the last 60 days, with the satellite's rain at the town itself.
-- **Small groups are held back.** States with fewer than 20 warnings are not listed, and no type gets a verdict on fire, cold or wind before 20 scored alerts.
+- Every version of every alert is kept, because a state update replaces the agency's alert at the same address. Recent alerts are read again for 24 hours to catch late updates.
+- Raw feed pages, alerts and polygons are published untouched, so any parsing mistake can be corrected later.
 
 ### Dashboard
 
-- **One tab per disaster type**, each with its own address, and an overview that shows every warning as a lamp by type and day.
-- **Your place:** search 6,564 towns by name, district or state, or tap the map. Each town shows every warning whose outline held it, when it was valid, the shape of the warned area, how it was passed on, and what instruments recorded. Each town has its own address to share.
-- **Fog:** replay a night at any of 25 airports that had fog. The runway lights fade with the visibility the airport reported, and the timeline shows when an alert was in force.
-- **A moving scene behind every page:** a wide landscape on the overview, where night turns to morning and back as you scroll, and for the types a runway in fog, rain, a storm cloud, snowfall on moonlit peaks, a burning forest, frost, a turning cyclone, and the Earth from orbit for the place search. Rain falls harder and the fire burns higher on the days the satellites saw more. Each scene stays behind its whole page and quietens as the charts take over. The scenes are drawn, not measured, and hold still for readers who prefer less motion.
-- **Rain:** step through the days on a satellite map with the alert areas outlined.
-- **Thunder:** every warning as a bolt, as long as it was valid and bright if the storm came.
-- **Avalanche and snow:** the heights named in each warning, drawn as a mountain range.
-- **Fire:** satellite hot spots day by day, with the places under a fire alert circled.
-- **Cold and cyclone:** daily temperatures and wind at the airports inside a warned area, beside the level that was warned.
-- **Every tab** shows how long the state took to pass those warnings on, and what they leave out.
-- **The main charts can also be read as tables.**
+- **Overview:** every warning as a lamp by type and day, red where the relay was late or missing.
+- **One tab per disaster type**, each with its own address. Fog replays a night at any of 25 airports. Rain steps through satellite rainfall day by day. Thunder draws each warning as a bolt, snow draws the heights it names as a mountain range, fire shows satellite hot spots, and cold and cyclone set airport readings beside the warned level.
+- **Your place:** search 6,564 towns or tap the map, and see every warning that covered a town, how it was passed on and what was measured there.
+- **Every tab** shows how long the state took to pass its warnings on and what they leave out. The main charts can also be read as tables, and the moving scenes behind them hold still for readers who prefer less motion.
 
 ---
 
@@ -166,6 +142,31 @@ How the feed shapes the cleaning:
 - The start time is often rewritten at relay, so delays use the sent times only.
 - The type of each alert is read from its event name, which is free text in English or Hindi.
 - Missing alerts return an error page marked as a success, so every response is checked before it is stored.
+
+### Method
+
+**Pairing and relay delay.** A state update names the agency alert it replaces, so the two are joined on that reference, never on wording or area. The delay is the gap between the two sent times. The share of warning time lost counts only the part of the delay after the alert takes effect, divided by the time it was valid.
+
+**Missing relays.** An agency alert counts as not relayed only once it is 24 hours old with no state update on the feed, so recent alerts are not counted against a state.
+
+**Language and advice.** An alert counts as having an Indian script when its headline or description holds characters from one, leaving out five states where English or a Latin-script language is standard. The instruction field is sorted into specific advice, a stock line such as "follow SDMA guidelines", or blank.
+
+**Disaster type.** Read from keywords in the free-text event name, in English or Hindi. A warning that names two dangers counts under both.
+
+**Did it come true?** Each warning is compared with a record that does not come from the warning agency:
+
+| Type | Record | Counts as seen when |
+| --- | --- | --- |
+| Fog | Airport visibility | Under 200 m at any airport inside the area, or under 50 m for "very dense" |
+| Rain | Satellite rainfall | 2.5 mm or more in at least one 11 km cell inside the area |
+| Thunder | Airport reports | Thunder reported at or near an airport inside the area |
+| Forest fire | Satellite hot spots | More detections inside the area than on a typical day |
+| Cold | Airport temperature | Colder than a typical day at the same hours |
+| Cyclone and squall | Airport wind | Wind or a gust of 40 km/h or more at an airport inside the area |
+
+An airport counts only if it reported in at least half of the warning's hours, because silence is not clear air. Fog and rain are common in winter, so a hit alone proves little. Each warning is also checked against the same area and clock hours on every other day, and the result is reported as seen against expected by chance. Warnings on the same night are not independent, so the 95% intervals come from resampling whole nights. The [fog](docs/fog_method.md), [rain](docs/rain_method.md) and [fire, cold and wind](docs/fire_cold_wind_method.md) rules were committed before any warning was scored, and no group of fewer than 20 scored warnings is judged.
+
+**Place lookup.** Each of 6,564 towns from GeoNames is tested against the full outline of every warning of the last 60 days, and given the satellite rain of its own cell. The page shows readings but gives no verdict for a single town, because many warnings expect an event only at "isolated places".
 
 Collected data is on the [data branch](https://github.com/HalcyonVector/India-Disaster-Alert-Audit/tree/data), and raw files are in the [releases](https://github.com/HalcyonVector/India-Disaster-Alert-Audit/releases).
 

@@ -21,5 +21,8 @@ export const OVERVIEW = 'all';
 /** The page where people look up their own town. */
 export const PLACE = 'place';
 
+/** A choice held in the page's address. The build has no address, so it draws the page with none made. */
+export const inAddress = (name: string) => (typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get(name));
+
 /** The address of a type's dashboard. Each is a page of its own, so it can be linked to. */
 export const addressOf = (type: string) => (type === OVERVIEW ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}?type=${type}`);

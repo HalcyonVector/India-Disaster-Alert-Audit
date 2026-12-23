@@ -32,7 +32,7 @@ type Props = {
 
 export function Chart({frame, height, label, tip, onLeave, svgProps, children}: Props) {
   return (
-    <VStack ref={frame.ref} className="chart">
+    <VStack ref={frame.ref} className="chart" style={{minHeight: height}}>
       {frame.width > 0 && (
         <svg width={frame.width} height={height} role="img" aria-label={label} onPointerLeave={onLeave} onBlur={onLeave} {...svgProps}>
           {children}

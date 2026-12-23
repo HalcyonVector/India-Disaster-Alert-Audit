@@ -76,7 +76,7 @@ function Row({lamps, from, to}: {lamps: Lamp[]; from: number; to: number}) {
   const x = (iso: string) => MARGIN + ((at(iso) - from) / (to - from)) * (frame.width - 2 * MARGIN);
   const isSmall = frame.width < 500;
   return (
-    <VStack ref={frame.ref} className="board-lamps">
+    <VStack ref={frame.ref} className="board-lamps" style={{minHeight: HIGH}}>
       {frame.width > 0 && (
         <svg width={frame.width} height={HIGH} aria-hidden="true">
           <line x1={0} x2={frame.width} y1={HIGH / 2} y2={HIGH / 2} className="grid" />
@@ -102,7 +102,7 @@ function Days({from, to}: {from: number; to: number}) {
   return (
     <VStack className="board-days">
       <span />
-      <VStack ref={frame.ref} className="chart">
+      <VStack ref={frame.ref} className="chart" style={{minHeight: 22}}>
         {frame.width > 0 && (
           <svg width={frame.width} height={22} aria-hidden="true">
             {Array.from({length: count}, (_, index) => index).filter(index => index % step === 0 && from + index * DAY_MS < to - (50 / frame.width) * (to - from)).map(index => (

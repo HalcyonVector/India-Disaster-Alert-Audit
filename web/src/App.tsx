@@ -1,6 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
-import {Banner} from '@astryxdesign/core/Banner';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Tab, TabList} from '@astryxdesign/core/TabList';
 import {Text} from '@astryxdesign/core/Text';
@@ -24,7 +23,7 @@ import {Wind, WindNotes} from './Wind';
 import {plural, useFile} from './data';
 import type {Airfield, Results} from './data';
 import {forecastTheme} from './themes/forecast/forecast.js';
-import {OVERVIEW, PLACE, TYPES, addressOf} from './types';
+import {OVERVIEW, PLACE, TYPES, addressOf, inAddress} from './types';
 
 type Mood = 'night' | 'morning';
 type Open = (type: string) => void;
@@ -116,10 +115,9 @@ const TypePage = ({data, type}: {data: Results; type: string}) => (
   </>
 );
 
-const typeInAddress = () => new URLSearchParams(window.location.search).get('type') ?? OVERVIEW;
+const typeInAddress = () => inAddress('type') ?? OVERVIEW;
 
-export default function App() {
-  const {file: data, hasFailed} = useFile<Results>('data.json');
+export default function App({data}: {data: Results}) {
   const [wanted, setWanted] = useState(typeInAddress);
   const main = useRef<HTMLElement>(null);
   const hasMoved = useRef(false);
@@ -129,7 +127,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', follow);
   }, []);
 
-  const types = data ? Object.keys(data.types).sort((a, b) => data.types[b].warnings - data.types[a].warnings) : [];
+  const types = Object.keys(data.types).sort((a, b) => data.types[b].warnings - data.types[a].warnings);
   const type = wanted === PLACE || types.includes(wanted) ? wanted : OVERVIEW;
   useEffect(() => {
     document.title = type === OVERVIEW ? SITE : type === PLACE ? `Find your place, ${SITE}` : `${TYPES[type].name} warnings, ${SITE}`;
@@ -152,25 +150,15 @@ export default function App() {
       <Light of={type === 'cold' ? 'morning' : 'night'} className={`stage of-${type}`}>
         <VStack className="page top">
           <Text weight="semibold">{SITE}</Text>
-          {data && (
-            <TabList value={type} onChange={open} role="tablist" aria-label="Disaster types">
-              <Tab value={OVERVIEW} label="All" panelId="dashboard" />
-              <Tab value={PLACE} label="Your place" panelId="dashboard" />
-              {types.map(name => <Tab key={name} value={name} label={TYPES[name].name} panelId="dashboard" />)}
-            </TabList>
-          )}
+          <TabList value={type} onChange={open} role="tablist" aria-label="Disaster types">
+            <Tab value={OVERVIEW} label="All" panelId="dashboard" />
+            <Tab value={PLACE} label="Your place" panelId="dashboard" />
+            {types.map(name => <Tab key={name} value={name} label={TYPES[name].name} panelId="dashboard" />)}
+          </TabList>
         </VStack>
-        {data ? (
-          <VStack as="main" id="dashboard" key={type} ref={main} tabIndex={-1}>
-            {type === OVERVIEW ? <Overview data={data} onOpen={open} /> : type === PLACE ? <Place data={data} /> : <TypePage data={data} type={type} />}
-          </VStack>
-        ) : (
-          <VStack as="main" className="waiting">
-            {hasFailed
-              ? <Banner status="error" title="The results did not load" description="Check your connection and reload the page." />
-              : <Text color="secondary">Loading the latest warnings</Text>}
-          </VStack>
-        )}
+        <VStack as="main" id="dashboard" key={type} ref={main} tabIndex={-1}>
+          {type === OVERVIEW ? <Overview data={data} onOpen={open} /> : type === PLACE ? <Place data={data} /> : <TypePage data={data} type={type} />}
+        </VStack>
         <VStack className="nightfall" aria-hidden="true" />
       </Light>
       <Footer data={data} />

@@ -43,7 +43,8 @@ a:active { color: var(--color-text-accent); }
 .scene .storm .title { font-size: clamp(2.5rem, 5vw, 5rem); }
 
 .part { padding-block: clamp(4.5rem, 10vw, 9rem); gap: clamp(2rem, 4vw, 4rem); }
-.waiting { min-height: 100svh; align-items: center; justify-content: center; }
+/* The page arrives holding the overview. A link to another view hides it until that view is drawn. */
+.elsewhere #dashboard { visibility: hidden; }
 .glows { position: absolute; }
 
 #dashboard:focus { outline: none; }

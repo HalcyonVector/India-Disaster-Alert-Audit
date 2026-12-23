@@ -25,7 +25,7 @@ export function LateWarning({example}: {example: Example}) {
         </Text>
       </VStack>
       <VStack>
-        <VStack ref={frame.ref}>
+        <VStack ref={frame.ref} style={{minHeight: 140}}>
           {frame.width > 0 && (
             <svg width={frame.width} height={140} role="img" aria-label={`${waited} minutes waiting, then ${left} minutes left`}>
               {Array.from({length: waited + left}, (_, minute) => (

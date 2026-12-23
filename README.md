@@ -254,6 +254,7 @@ analysis/
   towns.py           Town list from GeoNames, saved as towns.csv
   build_site.py      Dashboard data from the results
 web/src/             Dashboard: one file per disaster type or section, theme in themes/
+web/prerender.js     Writes the overview's text into the built page
 docs/                Scoring rules, fixed in advance
 results/             Analysis output
 tests/               Tests and saved SACHET responses
@@ -269,7 +270,7 @@ tests/               Tests and saved SACHET responses
 4. Satellite fire detections go to the same branch each day, because the source keeps only seven days.
 5. The analysis reads the latest version of each warning and writes `results/`.
 6. Any run that follows a gap of more than 3 hours is marked failed, so a stalled schedule is noticed.
-7. A second workflow, scheduled nightly, repeats the analysis on the newest data and publishes the dashboard to GitHub Pages as static files.
+7. A second workflow, scheduled nightly, repeats the analysis on the newest data and publishes the dashboard to GitHub Pages as static files. The build writes the overview's text and the results into the page itself, so it can be read before any script runs. The larger airport and town files load only when a view needs them.
 
 ---
 

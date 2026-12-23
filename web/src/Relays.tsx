@@ -9,6 +9,7 @@ import type {Tip} from './Chart';
 import {More} from './More';
 import {clock, day, duration, hourLabel, median, minuteOfDay, percent, stateName} from './data';
 import type {Results} from './data';
+import {inAddress} from './types';
 
 const TICKS: [number, string][] = [[1, '1 min'], [5, '5 min'], [15, '15 min'], [60, '1 hour'], [240, '4 hours'], [1440, '1 day']];
 const ALL = 'All states';
@@ -19,7 +20,7 @@ const EDGE = {left: 66, right: 14, top: 22, bottom: 34};
 const REACH = 28;
 
 const stateInAddress = (states: string[]) => {
-  const wanted = new URLSearchParams(window.location.search).get('state');
+  const wanted = inAddress('state');
   return wanted && states.includes(wanted) ? wanted : ALL;
 };
 

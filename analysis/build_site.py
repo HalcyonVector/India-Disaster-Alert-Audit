@@ -1,6 +1,6 @@
 """Gather everything the dashboard shows into the files in web/public/.
 
-data.json opens with the page. airfields.json (fog nights at other airports) and
+data.json is built into the page. airfields.json (fog nights at other airports) and
 places.json (warnings by town) are larger and load only when someone asks for them.
 
 Run after warning_chain.py, fog.py, rain.py and outcomes.py: python analysis/build_site.py

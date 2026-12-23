@@ -13,7 +13,7 @@ import {PlaceLog} from './PlaceLog';
 import {CITIES, SQUEEZE} from './Rain';
 import {day, kmBetween, numberOf, plural, useFile, within} from './data';
 import type {Places, Results, Town} from './data';
-import {PLACE, TYPES, addressOf} from './types';
+import {PLACE, TYPES, addressOf, inAddress} from './types';
 
 const BOUNDS = {west: 67.5, east: 98, south: 6.5, north: 37.7};
 /** The page opens on the most warned of this many largest towns. */
@@ -26,7 +26,7 @@ const CROWDED = 56;
 const listed = (words: string[]) => words.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 function townInAddress({towns}: Places) {
-  const [lat, lon] = (new URLSearchParams(window.location.search).get('at') ?? '').split(',').map(Number);
+  const [lat, lon] = (inAddress('at') ?? '').split(',').map(Number);
   if (!lat || !lon) return null;
   return towns.reduce((best, town, index) => (kmBetween(town, lon, lat) < kmBetween(towns[best], lon, lat) ? index : best), 0);
 }

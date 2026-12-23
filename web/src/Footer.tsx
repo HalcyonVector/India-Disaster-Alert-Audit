@@ -13,7 +13,7 @@ const Out = ({href, children}: {href: string; children: ReactNode}) => (
 );
 const Line = ({children}: {children: ReactNode}) => <Text as="p" display="block" size="sm" color="secondary">{children}</Text>;
 
-export function Footer({data}: {data: Results | null}) {
+export function Footer({data}: {data: Results}) {
   return (
     <VStack as="footer" className="footer">
       <VStack className="page" gap={8}>
@@ -22,7 +22,7 @@ export function Footer({data}: {data: Results | null}) {
             <Heading level={2} className="footer-title">About</Heading>
             <Line>An independent audit of the official disaster alerts on India’s public feed: how fast they are passed on, what they say, and whether they come true.</Line>
             <Line>This is a student project, not a warning channel. Always follow official alerts.</Line>
-            {data && <Line>{data.warnings} warnings from {day(data.from)} to {day(data.newest)} {data.newest.slice(0, 4)}.</Line>}
+            <Line>{data.warnings} warnings from {day(data.from)} to {day(data.newest)} {data.newest.slice(0, 4)}.</Line>
             <Line><Out href={REPOSITORY}>Source code</Out></Line>
           </VStack>
           <VStack gap={3}>

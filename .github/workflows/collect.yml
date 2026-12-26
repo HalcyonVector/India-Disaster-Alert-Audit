@@ -60,12 +60,18 @@ jobs:
       - name: Check the gap since the last run
         id: gap
         continue-on-error: true
-        run: python collector/health.py data/health.csv --hours 3
+        run: python collector/health.py data/health.csv
 
       - name: Collect
         id: collect
         continue-on-error: true
         run: python collector/collect.py
+
+      - name: Check how much of the national list was new
+        id: new
+        if: steps.collect.outcome == 'success'
+        continue-on-error: true
+        run: python collector/health.py data/health.csv --new
 
       - name: Keep satellite fire detections
         continue-on-error: true
@@ -97,8 +103,7 @@ jobs:
         if: steps.collect.outcome == 'failure'
         run: exit 1
 
-      - name: Report a long gap before this run
-        if: steps.gap.outcome == 'failure'
-        run: |
-          echo "::error::The previous collection was over 3 hours earlier, so alerts may have been missed."
-          exit 1
+      # The two checks above explain which limit was passed.
+      - name: Report that alerts may have been lost
+        if: steps.gap.outcome == 'failure' || steps.new.outcome == 'failure'
+        run: exit 1

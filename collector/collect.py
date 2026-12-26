@@ -19,8 +19,6 @@ from store import Store, sent_time
 
 # A state can update an alert hours after it was issued, so recent ones are re-read.
 REFETCH_WINDOW = timedelta(hours=24)
-# Above this many unseen alerts in the 100-item national feed, hourly polling is too slow.
-NATIONAL_NEW_WARNING = 50
 
 
 def now():
@@ -135,8 +133,6 @@ def run(client, store, run_id):
     store.log_health(health)
     print(" ".join(f"{key}={value}" for key, value in health.items()))
 
-    if national_new > NATIONAL_NEW_WARNING and len(store.latest) > len(national):
-        print(f"::warning::{national_new} of {len(national)} national alerts were new")
     if store.latest:
         newest = max(sent_time(row) for row in store.latest.values())
         if now() - newest > timedelta(hours=24):

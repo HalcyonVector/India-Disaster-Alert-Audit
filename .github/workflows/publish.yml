@@ -28,7 +28,7 @@ jobs:
           path: data
           sparse-checkout: health.csv
           sparse-checkout-cone-mode: false
-      - run: python3 collector/health.py data/health.csv --hours 3
+      - run: python3 collector/health.py data/health.csv
 
   build:
     runs-on: ubuntu-latest

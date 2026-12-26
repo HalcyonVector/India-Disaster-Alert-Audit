@@ -264,12 +264,12 @@ tests/               Tests and saved SACHET responses
 
 ## Architecture
 
-1. GitHub Actions is scheduled twice an hour and reads the national feed and 36 state and union territory feeds, one request at a time. GitHub often skips scheduled runs, so the second slot stands down only when a collection already succeeded in the last 40 minutes.
+1. GitHub Actions reads the national feed and 36 state and union territory feeds, one request at a time, about once an hour. GitHub often skips scheduled runs, so there are four slots an hour, and a slot stands down when the log shows a collection in the last 40 minutes.
 2. New and recent alerts are downloaded with their polygons. Identical polygons are stored once.
 3. Raw files go to a monthly release. Parsed alerts and the run log go to the `data` branch.
 4. Satellite fire detections go to the same branch each day, because the source keeps only seven days.
 5. The analysis reads the latest version of each warning and writes `results/`.
-6. Any run that follows a gap of more than 3 hours is marked failed, so a stalled schedule is noticed.
+6. A gap of more than 3 hours between runs is logged as a warning. A run fails when alerts may have been lost: 50 or more of the 100 alerts on the national list are new, or the gap passes 12 hours.
 7. A second workflow, scheduled nightly, repeats the analysis on the newest data and publishes the dashboard to GitHub Pages as static files. The build writes the overview's text and the results into the page itself, so it can be read before any script runs. The larger airport and town files load only when a view needs them.
 
 ---
@@ -281,7 +281,7 @@ pip install pytest
 pytest
 ```
 
-- 99 tests cover parsing, the place lookup, the gap check, repeat runs, updates, failed polygons, visibility, weather codes, satellite cells, fire detections, disaster types and each measure.
+- 108 tests cover parsing, the place lookup, the gap check, repeat runs, updates, failed polygons, visibility, weather codes, satellite cells, fire detections, disaster types and each measure.
 - All scoring rules, and the fog and rain scoring code, were committed before the first scoring run. The first rain run used only seven days because a download had stopped early. It was discarded, and nothing in the rules changed before the full run.
 - The raw airport reports behind the unwarned fog nights at Amritsar, Rourkela and Bengaluru were checked.
 - A second live run an hour after the first stored nothing twice.
@@ -312,7 +312,7 @@ pytest
 - **The nearest instrument can be far away.** Visibility and temperature come from airports somewhere in the warned area, and the page gives the distance when there is one airport. Many towns have no reading at all.
 - **A town is one point.** A warning that covers only its outskirts can be missed, and villages below 5,000 people are not listed.
 - **The type comes from keywords,** so an unusual event name could be sorted wrongly.
-- **Scheduled runs can be late or skipped.** Before the second schedule was added, collection stopped for 10 hours on 15 and 16 December and 6 hours the next night. The national feed then held about two days of alerts, so nothing was lost, but a busy monsoon day could push alerts out between runs.
+- **Scheduled runs can be late or skipped.** The longest gap up to 26 December was 10 hours. No gap left more than 9 new alerts on the 100-alert national list, so none appears to have cost any, but a busy monsoon day could push alerts out between runs.
 
 ---
 

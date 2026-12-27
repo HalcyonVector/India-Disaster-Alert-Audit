@@ -1,0 +1,247 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "one foggy night at an airfield, where every warning is a lamp you can or cannot see" · vibe: "damp tarmac, runway lamps, morning haze" · paper: night slate to fog grey · accent: runway lamp white and runway end red · face: Anek Latin, wide to narrow */
+/* critique: the opening runway fades by the real reported visibility; red only marks time or cover that was lost */
+/* Colours and the two kinds of light live in themes/forecast. */
+:root {
+  --foot: #0a1116;
+}
+html,
+body {
+  overflow-x: clip;
+  margin: 0;
+  background: var(--color-background-body);
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+a:focus-visible,
+svg:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+a:active {
+  color: var(--color-text-accent);
+}
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+.light {
+  color: var(--color-text-primary);
+}
+/* Each disaster tints its whole page with the colour of its own sky. */
+.of-all {
+  --color-text-secondary: #b6c5cd;
+}
+.of-rain {
+  --color-text-secondary: #b8cad2;
+  --color-background-body: #0a1a21;
+  --color-background-surface: #122831;
+}
+.of-thunder {
+  --color-text-secondary: #bcc7d2;
+  --color-background-body: #0f141d;
+  --color-background-surface: #1a212d;
+}
+.of-snow {
+  --color-text-secondary: #bccddd;
+  --color-background-body: #0b1728;
+  --color-background-surface: #14243a;
+  --color-border: #2b4260;
+}
+.of-fire {
+  --color-background-body: #150c09;
+  --color-background-surface: #261611;
+  --color-border: #47291f;
+  --color-text-secondary: #dccbc1;
+  --unlit: #7d6053;
+}
+.of-cold {
+  --color-background-body: light-dark(#d5e1e7, #0d161d);
+}
+.of-wind {
+  --color-text-secondary: #b4cbcd;
+  --color-background-body: #07191d;
+  --color-background-surface: #10292e;
+  --color-border: #1f4146;
+}
+
+/* One scene stays behind the whole page, menu included, and quietens as the reader moves past the opening. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-background-body);
+}
+.stage.of-all {
+  background: color-mix(in oklab, var(--day) var(--day-share, 0%), var(--night));
+}
+.scene {
+  min-height: calc(100svh - 64px);
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sky-view {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  display: block;
+}
+/* Keeps the menu readable over the brightest skies. */
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-background-body) 72%, transparent) 35%,
+    transparent
+  );
+}
+.gap {
+  flex: none;
+}
+.sunrise {
+  height: 120svh;
+}
+.sunset {
+  height: 110svh;
+}
+.nightfall {
+  height: 45svh;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--foot) 42%, transparent) 45%,
+    color-mix(in srgb, var(--foot) 82%, transparent) 75%,
+    var(--foot)
+  );
+}
+.of-all .nightfall {
+  height: 15svh;
+}
+.of-cold .nightfall {
+  height: 100svh;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--pale) 70%, transparent) 25%,
+    var(--haze) 50%,
+    var(--gloom) 75%,
+    var(--foot)
+  );
+}
+
+/* Text and maps keep a patch of plain colour behind them, so scenery is never read as data. */
+.scene p,
+.scene .storm-date,
+.scene .place {
+  text-shadow:
+    0 0 14px var(--color-background-body),
+    0 0 8px var(--color-background-body),
+    0 0 3px var(--color-background-body);
+}
+.scene .plot text,
+.scene .chart text {
+  fill: var(--color-text-primary);
+  stroke: var(--color-background-body);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.scene .storm-map {
+  isolation: isolate;
+}
+.scene .storm-map::before {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-background-body) 86%, transparent) 62%,
+    transparent
+  );
+}
+.scene .storm .title {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+}
+
+.part {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+/* The page arrives holding the overview. A link to another view hides it until that view is drawn. */
+.elsewhere #dashboard {
+  visibility: hidden;
+}
+.glows {
+  position: absolute;
+}
+
+#dashboard:focus {
+  outline: none;
+}
+.top {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3) var(--spacing-8);
+  padding-block: var(--spacing-3);
+}
+.top > :first-child {
+  flex: none;
+}
+.top > :last-child {
+  min-width: 0;
+}
+
+/* Type: one family, from very wide headings to narrow chart labels. */
+.title {
+  font-size: clamp(2.5rem, 6.4vw, 6.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  font-stretch: 112%;
+  max-width: 12ch;
+}
+.headline {
+  font-size: clamp(2rem, 4.3vw, 4.1rem);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  font-weight: 600;
+  font-stretch: 112%;
+  max-width: 17ch;
+}
+.late-words {
+  color: var(--late);
+}
+.lede {
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  line-height: 1.4;
+  max-width: 34ch;
+}
+.two-up {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--spacing-5) clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+.two-up p {
+  max-width: 46ch;
+}

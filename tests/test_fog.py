@@ -10,9 +10,7 @@ SQUARE = [(74.0, 31.0), (75.0, 31.0), (75.0, 32.0), (74.0, 32.0)]
 
 def airport(readings):
     """Build an airport from {hours after T0: metres}."""
-    return fog.Airport(
-        [(T0 + timedelta(hours=h), f"VIAR 010000Z 00000KT {m:04d} FG") for h, m in readings.items()]
-    )
+    return fog.Airport([(T0 + timedelta(hours=h), f"VIAR 010000Z 00000KT {m:04d} FG") for h, m in readings.items()])
 
 
 @pytest.mark.parametrize(
@@ -52,9 +50,7 @@ def test_chance_uses_the_other_days_at_the_same_hours():
 
 
 def test_compare_reports_gap_over_chance():
-    scored = [
-        {"night": str(n), "seen_own": n < 3, "chance_own": 0.5} for n in range(4)
-    ]
+    scored = [{"night": str(n), "seen_own": n < 3, "chance_own": 0.5} for n in range(4)]
     result = fog.compare(scored, "own")
     assert (result["seen_percent"], result["chance_percent"], result["gap_points"]) == (75, 50, 25)
 
@@ -64,9 +60,7 @@ def alert(url_id, opens, closes, sent):
         "url_id": url_id,
         "sender": "Punjab-SDMA",
         "sent": sent.isoformat(),
-        "info": [
-            {"event": "Dense Fog", "effective": opens.isoformat(), "expires": closes.isoformat()}
-        ],
+        "info": [{"event": "Dense Fog", "effective": opens.isoformat(), "expires": closes.isoformat()}],
     }
 
 
@@ -74,9 +68,7 @@ def test_fog_night_warned_late_is_not_warned_ahead():
     # Fog from 20:00 to 23:00 UTC on 1 December; the alert is sent at 21:30.
     station = airport({20: 100, 21: 100, 22: 100, 23: 100, 60: 5000})
     row = alert("1", T0 + timedelta(hours=20), T0 + timedelta(hours=26), T0 + timedelta(hours=21.5))
-    covered, never = fog.missed_fog(
-        [row], {"1": ["A"]}, {"A": station, "B": station}, T0 + timedelta(hours=60)
-    )
+    covered, never = fog.missed_fog([row], {"1": ["A"]}, {"A": station, "B": station}, T0 + timedelta(hours=60))
     assert covered["A"]["fog_nights"] == 1
     assert (covered["A"]["warned"], covered["A"]["warned_ahead"]) == (1, 0)
     assert never == {"B": 1}

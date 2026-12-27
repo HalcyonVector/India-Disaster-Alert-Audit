@@ -119,8 +119,7 @@ def load_reports(station, cache=CACHE):
         return []
     rows = csv.DictReader(io.StringIO(path.read_text(encoding="utf-8")))
     return sorted(
-        (datetime.strptime(row["valid"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc), row["metar"])
-        for row in rows
+        (datetime.strptime(row["valid"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc), row["metar"]) for row in rows
     )
 
 

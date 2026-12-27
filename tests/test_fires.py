@@ -6,7 +6,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collector"))
 
 import fires  # noqa: E402
 
-HEAD = "latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,confidence,version,bright_ti5,frp,daynight\n"
+HEAD = (
+    "latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,confidence,version,bright_ti5,frp,daynight\n"
+)
 
 
 def line(lat, lon, day, at, confidence="nominal"):

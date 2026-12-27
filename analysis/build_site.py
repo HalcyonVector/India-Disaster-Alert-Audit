@@ -90,9 +90,7 @@ def example(rows, url_id):
         "minutes": round(minutes),
         "lost_percent": round(100 * lost),
         "instruction": row["info"][0]["instruction"],
-        "texts": [
-            {"language": block["language"], "text": block["headline"]} for block in row["info"]
-        ],
+        "texts": [{"language": block["language"], "text": block["headline"]} for block in row["info"]],
     }
 
 
@@ -105,9 +103,7 @@ def cells_of(rings):
         lines = [int(lat // CELL) for _, lat in ring]
         for column in range(min(columns), max(columns) + 1):
             for line in range(min(lines), max(lines) + 1):
-                if (column, line) not in touched and fog.inside(
-                    (column + 0.5) * CELL, (line + 0.5) * CELL, ring
-                ):
+                if (column, line) not in touched and fog.inside((column + 0.5) * CELL, (line + 0.5) * CELL, ring):
                     touched.add((column, line))
     return touched
 
@@ -133,10 +129,7 @@ def airport_places(stations, fog_result):
         name: (item["fog_nights"], item["fog_nights"] - item["warned"])
         for name, item in fog_result["missed_fog"].items()
     }
-    nights |= {
-        name: (count, count)
-        for name, count in fog_result["fog_nights_at_airports_never_in_an_alert"].items()
-    }
+    nights |= {name: (count, count) for name, count in fog_result["fog_nights_at_airports_never_in_an_alert"].items()}
     # The archive lists a few airports under two codes, so the one with more fog nights is kept.
     places = {}
     for code, place in stations.items():
@@ -197,10 +190,7 @@ def airfields(fog_result, stations, alerts, reports, last_time):
         for code, item in fog_result["missed_fog"].items()
         if item["fog_nights"]
     }
-    counts |= {
-        code: (count, 0)
-        for code, count in fog_result["fog_nights_at_airports_never_in_an_alert"].items()
-    }
+    counts |= {code: (count, 0) for code, count in fog_result["fog_nights_at_airports_never_in_an_alert"].items()}
     return [
         {
             "name": AIRPORT_NAMES.get(code, stations[code]["name"]),
@@ -344,9 +334,7 @@ def main():
             "to": rain_result["rain_to"],
             "rain": rain_result["rain"],
             "thunder": rain_result["thunder"],
-            "heavy": {
-                key: value for key, value in rain_result["heavy_rain"].items() if key != "places"
-            },
+            "heavy": {key: value for key, value in rain_result["heavy_rain"].items() if key != "places"},
             "check": rain_result["satellite_check"],
             "map": rain_map(rows, rain_result),
         },
@@ -364,11 +352,7 @@ def main():
     }
     save("data.json", data)
     save("airfields.json", airfields(fog_result, stations, fog_alerts, reports, fog_to))
-    heard = {
-        code: AIRPORT_NAMES.get(code, place["name"])
-        for code, place in stations.items()
-        if reports[code]
-    }
+    heard = {code: AIRPORT_NAMES.get(code, place["name"]) for code, place in stations.items() if reports[code]}
     scores = {"fog": fog_result, "rain": rain_result, "outcomes": other}
     save("places.json", places.look_up(rows, when(chain["as_of"]), Rainfall.load(), scores, heard))
 

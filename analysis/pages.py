@@ -141,9 +141,7 @@ def fire_page(rows, outcomes_result, fires, pack, joined):
         "week_text": sum(any(WEEK.search(b["headline"]) for b in row["info"]) for row in group),
         "one_day": sum(value <= 24 for value in hours),
         "spots": len({tuple(alert[:2]) for alert in alerts}),
-        "most_repeated": max(
-            ([count, state, day] for (_, _, day, state), count in repeats.items()), default=None
-        ),
+        "most_repeated": max(([count, state, day] for (_, _, day, state), count in repeats.items()), default=None),
         "places": alerts,
         "days": days,
     }
@@ -163,11 +161,7 @@ def daily_range(series, first, last):
 
 def cold_page(rows, outcomes_result, names, places, series, last):
     """Daily temperatures at the airports most often inside a cold or frost alert."""
-    uses = Counter(
-        airport["name"]
-        for item in outcomes_result["records"]["cold"]
-        for airport in item["airports"]
-    )
+    uses = Counter(airport["name"] for item in outcomes_result["records"]["cold"] for airport in item["airports"])
     today = last.astimezone(fog.IST).date()
     windows = {}
     for item in outcomes_result["records"]["cold"]:
@@ -217,10 +211,7 @@ def wind_page(rows, outcomes_result, air, last):
                     if moment >= begins
                 ],
                 "alerts": [
-                    [
-                        round((when(item[edge]) - begins).total_seconds() / 3600, 1)
-                        for edge in ("opens", "closes")
-                    ]
+                    [round((when(item[edge]) - begins).total_seconds() / 3600, 1) for edge in ("opens", "closes")]
                     for item in records
                     if code in item["airports"]
                 ],
@@ -228,4 +219,3 @@ def wind_page(rows, outcomes_result, air, last):
             for code, name in WIND_AIRPORTS.items()
         ],
     }
-

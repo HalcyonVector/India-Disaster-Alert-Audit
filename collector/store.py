@@ -12,8 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 HEALTH_FIELDS = (
-    "run_id seconds feeds_ok feeds_failed ids_listed national_new fetched "
-    "new_versions new_polygons failures"
+    "run_id seconds feeds_ok feeds_failed ids_listed national_new fetched new_versions new_polygons failures"
 ).split()
 
 

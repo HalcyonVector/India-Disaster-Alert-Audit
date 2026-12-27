@@ -26,8 +26,7 @@ FEEDS = ["india", *STATES]
 
 ID_PATTERN = re.compile(r"FetchXMLFile\?identifier=(\d+)")
 TEXT_FIELDS = (
-    "language category event urgency severity certainty effective onset expires "
-    "headline description instruction"
+    "language category event urgency severity certainty effective onset expires headline description instruction"
 ).split()
 
 

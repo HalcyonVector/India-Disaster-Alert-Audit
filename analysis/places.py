@@ -27,10 +27,7 @@ ENGLISH = "en"
 
 def load_towns(path=TOWNS):
     with path.open(encoding="utf-8") as lines:
-        return [
-            {**row, "lon": float(row["lon"]), "lat": float(row["lat"])}
-            for row in csv.DictReader(lines)
-        ]
+        return [{**row, "lon": float(row["lon"]), "lat": float(row["lat"])} for row in csv.DictReader(lines)]
 
 
 def inside(lons, lats, rings):
@@ -38,9 +35,7 @@ def inside(lons, lats, rings):
     found = np.zeros(len(lons), dtype=bool)
     for ring in rings:
         x, y = np.asarray(ring, dtype=float).T
-        near = np.flatnonzero(
-            ~found & (lons >= x.min()) & (lons <= x.max()) & (lats >= y.min()) & (lats <= y.max())
-        )
+        near = np.flatnonzero(~found & (lons >= x.min()) & (lons <= x.max()) & (lats >= y.min()) & (lats <= y.max()))
         next_x, next_y = np.roll(x, -1), np.roll(y, -1)
         for index in near:
             crossed = (y > lats[index]) != (next_y > lats[index])

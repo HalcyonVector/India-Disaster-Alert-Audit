@@ -62,11 +62,7 @@ def load(data_dir):
 
 def is_relay(row):
     """A state update that points back to an agency alert."""
-    return (
-        row["msg_type"] == "Update"
-        and not is_agency(row["sender"])
-        and is_agency(row["ref_sender"])
-    )
+    return row["msg_type"] == "Update" and not is_agency(row["sender"]) and is_agency(row["ref_sender"])
 
 
 def relay_times(row):
@@ -95,9 +91,7 @@ def warned_state(row):
 
 
 def has_indian_script(row):
-    return any(
-        INDIAN_SCRIPT.search(block["headline"] + block["description"]) for block in row["info"]
-    )
+    return any(INDIAN_SCRIPT.search(block["headline"] + block["description"]) for block in row["info"])
 
 
 def advice_kind(row):
@@ -182,11 +176,7 @@ def analyse(rows, as_of):
         and as_of - when(row["ref_sent"] or row["sent"]) >= RELAY_WAIT
     ]
     state_issued = [row for row in rows if not is_agency(row["sender"])]
-    scored_language = [
-        row
-        for row in state_issued
-        if row["sender"].rsplit("-", 1)[0] not in LATIN_SCRIPT_STATES
-    ]
+    scored_language = [row for row in state_issued if row["sender"].rsplit("-", 1)[0] not in LATIN_SCRIPT_STATES]
 
     def not_relayed(group):
         return share(sum(not is_relay(row) for row in group), len(group))
@@ -222,23 +212,17 @@ def analyse(rows, as_of):
         },
         "not_relayed": {
             "all": not_relayed(settled),
-            "by_state": {
-                name: not_relayed(group)
-                for name, group in large(grouped(settled, warned_state)).items()
-            },
+            "by_state": {name: not_relayed(group) for name, group in large(grouped(settled, warned_state)).items()},
         },
         "no_indian_script": {
             "all": no_script(scored_language),
             "by_state": {
                 name: no_script(group)
-                for name, group in large(
-                    grouped(scored_language, lambda row: row["sender"])
-                ).items()
+                for name, group in large(grouped(scored_language, lambda row: row["sender"])).items()
             },
         },
         "instruction_field": {
-            kind: share(advice.count(kind), len(advice))
-            for kind in ("specific", "generic", "blank")
+            kind: share(advice.count(kind), len(advice)) for kind in ("specific", "generic", "blank")
         },
     }
 
@@ -254,9 +238,7 @@ def main():
     result["by_type"] = by_type(rows, as_of)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
-    )
+    out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     short = {key: value for key, value in result.items() if key != "relay_delay"}
     short["relay_delay"] = {k: v for k, v in result["relay_delay"].items() if k != "slowest"}
     print(json.dumps(short, indent=1, ensure_ascii=False))

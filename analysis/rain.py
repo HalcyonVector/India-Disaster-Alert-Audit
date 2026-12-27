@@ -131,8 +131,7 @@ def score_alerts(alerts, areas, covers, rainfall, stations, last_thunder):
                 record["airports"] = names
                 record["seen_thunder"] = heard
                 record["chance_thunder"] = average(
-                    thunder_seen(stations, names, *days)
-                    for days in other_days(opens, closes, last_thunder)
+                    thunder_seen(stations, names, *days) for days in other_days(opens, closes, last_thunder)
                 )
         if "seen_rain" in record or "seen_thunder" in record:
             scored.append(record)
@@ -202,12 +201,7 @@ def check_satellite(rainfall, stations, places):
         if cell is None or not station.times:
             continue
         rows, columns = np.meshgrid(*(np.arange(i - 1, i + 2) for i in cell), indexing="ij")
-        inside = (
-            (rows >= 0)
-            & (columns >= 0)
-            & (rows < rainfall.values.shape[1])
-            & (columns < rainfall.values.shape[2])
-        )
+        inside = (rows >= 0) & (columns >= 0) & (rows < rainfall.values.shape[1]) & (columns < rainfall.values.shape[2])
         near = rows[inside], columns[inside]
         opens = START
         while opens + BLOCK <= rainfall.ends:
@@ -244,11 +238,14 @@ def main():
         digest = row["polygon_hash"]
         if digest not in held:
             rings = fog.load_rings(digest) if digest else []
-            held[digest] = cells_inside(rings), [
-                name
-                for name, place in places.items()
-                if any(fog.inside(place["lon"], place["lat"], ring) for ring in rings)
-            ]
+            held[digest] = (
+                cells_inside(rings),
+                [
+                    name
+                    for name, place in places.items()
+                    if any(fog.inside(place["lon"], place["lat"], ring) for ring in rings)
+                ],
+            )
         areas[row["url_id"]], covers[row["url_id"]] = held[digest]
 
     scored = score_alerts(alerts, areas, covers, rainfall, stations, last_thunder)

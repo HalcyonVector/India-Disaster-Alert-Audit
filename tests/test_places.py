@@ -99,9 +99,7 @@ def test_each_town_gets_its_own_warnings_and_rain(square):
 
 
 def test_only_airports_that_report_are_named():
-    scores = NO_SCORES | {
-        "fog": {"alerts": [{"url_id": "1", "lowest_visibility": 50, "airports": ["VIAR", "VILD"]}]}
-    }
+    scores = NO_SCORES | {"fog": {"alerts": [{"url_id": "1", "lowest_visibility": 50, "airports": ["VIAR", "VILD"]}]}}
     assert places.measured(scores, {"VIAR": "Amritsar"}) == {"1": ["sight", 50, ["Amritsar"]]}
 
 

@@ -52,7 +52,9 @@ def test_unusual_needs_enough_days():
 
 def test_fires_are_counted_inside_the_area_and_window(tmp_path):
     header = "time,lat,lon,satellite,confidence,power_mw\n"
-    (tmp_path / "2026-12-10.csv").write_text(header + "06:00,21.55,80.15,N20,nominal,3\n07:00,30.0,75.0,N20,nominal,3\n")
+    (tmp_path / "2026-12-10.csv").write_text(
+        header + "06:00,21.55,80.15,N20,nominal,3\n07:00,30.0,75.0,N20,nominal,3\n"
+    )
     (tmp_path / "2026-12-11.csv").write_text(header + "06:00,21.55,80.15,N20,high,3\n")
     fires = outcomes.Fires(tmp_path)
     area = np.zeros(SHAPE, dtype=bool)

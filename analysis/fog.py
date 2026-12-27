@@ -131,9 +131,7 @@ def score_alerts(alerts, covers, airports, last_time):
         }
         for name, metres in (("own", limit), ("dense", DENSE), ("loose", LOOSE)):
             record[f"seen_{name}"] = lowest < metres
-            record[f"chance_{name}"] = chance(
-                airports, names, opens, closes, metres, START, last_time
-            )
+            record[f"chance_{name}"] = chance(airports, names, opens, closes, metres, START, last_time)
         scored.append(record)
     return scored
 
@@ -145,9 +143,7 @@ def compare(scored, name, seed=1, group="night"):
         return None
     nights = {}
     for item in usable:
-        nights.setdefault(item[group], []).append(
-            (item[f"seen_{name}"], item[f"chance_{name}"])
-        )
+        nights.setdefault(item[group], []).append((item[f"seen_{name}"], item[f"chance_{name}"]))
 
     def rates(groups):
         pairs = [pair for group in groups for pair in group]
@@ -243,9 +239,7 @@ def main():
     for row in alerts:
         rings = load_rings(row["polygon_hash"]) if row["polygon_hash"] else []
         covers[row["url_id"]] = [
-            name
-            for name, place in stations.items()
-            if any(inside(place["lon"], place["lat"], ring) for ring in rings)
+            name for name, place in stations.items() if any(inside(place["lon"], place["lat"], ring) for ring in rings)
         ]
 
     scored = score_alerts(alerts, covers, airports, last_time)

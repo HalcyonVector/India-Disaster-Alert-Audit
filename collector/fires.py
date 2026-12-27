@@ -74,9 +74,7 @@ def main():
         print("fires are up to date")
         return
     with httpx.Client(timeout=120, follow_redirects=True) as client:
-        files = [
-            read(client.get(FILES.format(name)).raise_for_status().text) for name in SATELLITES
-        ]
+        files = [read(client.get(FILES.format(name)).raise_for_status().text) for name in SATELLITES]
     print("saved fires for", ", ".join(save(folder, files, now)) or "no new day")
 
 

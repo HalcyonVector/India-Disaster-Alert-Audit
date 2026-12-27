@@ -7,9 +7,8 @@ import csv
 from datetime import timedelta
 from pathlib import Path
 
-import numpy as np
-
 import fog
+import numpy as np
 import pages
 import rain
 from hazards import types_of

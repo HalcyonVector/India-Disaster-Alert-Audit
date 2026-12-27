@@ -9,13 +9,12 @@ import csv
 import json
 import re
 from bisect import bisect_left, bisect_right
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
 
-import numpy as np
-
 import fog
+import numpy as np
 from hazards import types_of
 from rainfall import SHAPE, cell_at, cells_inside
 from sources import CACHE, load_reports
@@ -98,11 +97,11 @@ class Fires:
 
     @property
     def begins(self):
-        return datetime.fromisoformat(self.days[0]).replace(tzinfo=timezone.utc)
+        return datetime.fromisoformat(self.days[0]).replace(tzinfo=UTC)
 
     @property
     def ends(self):
-        return datetime.fromisoformat(self.days[-1]).replace(tzinfo=timezone.utc) + fog.DAY
+        return datetime.fromisoformat(self.days[-1]).replace(tzinfo=UTC) + fog.DAY
 
     def count(self, area, opens, closes):
         """Detections inside a mask, or None outside the days held."""

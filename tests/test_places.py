@@ -1,5 +1,5 @@
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +13,7 @@ import towns  # noqa: E402
 from rainfall import SHAPE, Rainfall  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
-BEGINS = datetime(2026, 12, 1, tzinfo=timezone.utc)
+BEGINS = datetime(2026, 12, 1, tzinfo=UTC)
 SQUARE = [(75.0, 30.0), (76.0, 30.0), (76.0, 31.0), (75.0, 31.0), (75.0, 30.0)]
 NO_SCORES = {
     "fog": {"alerts": []},

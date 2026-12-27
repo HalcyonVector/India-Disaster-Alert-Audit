@@ -12,7 +12,7 @@ import json
 import math
 import re
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from statistics import median
 
@@ -232,7 +232,7 @@ def main():
     parser.add_argument("--data", default="data")
     parser.add_argument("--out", default="results/warning_chain.json")
     args = parser.parse_args()
-    as_of = datetime.now(timezone.utc)
+    as_of = datetime.now(UTC)
     rows = [row for row in load(args.data) if when(row["ref_sent"] or row["sent"]) >= START]
     result = analyse(rows, as_of)
     result["by_type"] = by_type(rows, as_of)

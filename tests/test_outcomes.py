@@ -1,5 +1,5 @@
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -59,7 +59,7 @@ def test_fires_are_counted_inside_the_area_and_window(tmp_path):
     fires = outcomes.Fires(tmp_path)
     area = np.zeros(SHAPE, dtype=bool)
     area[cell_at(80.15, 21.55)] = True
-    start = datetime(2026, 12, 10, tzinfo=timezone.utc)
+    start = datetime(2026, 12, 10, tzinfo=UTC)
     assert fires.count(area, start, start + timedelta(days=1)) == 1
     assert fires.count(area, start, start + timedelta(days=2)) == 2
     assert fires.count(area, start, start + timedelta(days=3)) is None

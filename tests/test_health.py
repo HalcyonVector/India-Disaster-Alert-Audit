@@ -1,10 +1,9 @@
-from datetime import datetime, timezone
-
-import pytest
+from datetime import UTC, datetime
 
 import health
+import pytest
 
-NOW = datetime(2026, 12, 18, 21, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 18, 21, 0, tzinfo=UTC)
 
 
 def log(tmp_path, *runs):

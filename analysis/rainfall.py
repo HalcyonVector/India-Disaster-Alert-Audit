@@ -7,12 +7,11 @@ Run before analysis/rain.py: python analysis/rainfall.py
 
 import io
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpx
 import numpy as np
 from PIL import Image
-
 from sources import CACHE, FIRST_DAY
 
 ARCHIVE = "https://mesonet.agron.iastate.edu/archive/data/{0:%Y/%m/%d}/GIS/imerg/p30m_{0:%Y%m%d%H%M}"
@@ -81,7 +80,7 @@ def fetch_rainfall(client, cache=CACHE):
     folder = cache / "rain"
     folder.mkdir(parents=True, exist_ok=True)
     day = FIRST_DAY
-    while day < datetime.now(timezone.utc) - DAY:
+    while day < datetime.now(UTC) - DAY:
         path = folder / f"{day:%Y%m%d}.npz"
         if not path.exists():
             # If the archive keeps refusing, stop here: the days already saved are still used,

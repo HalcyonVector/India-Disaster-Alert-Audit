@@ -1,15 +1,14 @@
 import io
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpx
 import numpy as np
 import pytest
-from PIL import Image
-
 import rain
 import rainfall
+from PIL import Image
 
-T0 = datetime(2026, 12, 1, 0, 0, tzinfo=timezone.utc)
+T0 = datetime(2026, 12, 1, 0, 0, tzinfo=UTC)
 HOUR = timedelta(hours=1)
 
 
@@ -147,7 +146,7 @@ def test_heavy_rain_marks_warned_cells(monkeypatch):
     half = [(75.0, 20.0), (75.1, 20.0), (75.1, 20.1), (75.0, 20.1)]
     monkeypatch.setattr(rain.fog, "load_rings", lambda digest: [{"all": square, "half": half}[digest]])
     values = np.zeros((48 * 3, *rainfall.SHAPE), dtype=np.uint8)
-    begins = datetime(2026, 11, 25, tzinfo=timezone.utc)
+    begins = datetime(2026, 11, 25, tzinfo=UTC)
     rows, columns = rainfall.cells_inside([square])
     values[60, rows, columns] = 230  # 79 mm, on 26 November in India
     grid = rainfall.Rainfall(values, begins)

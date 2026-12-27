@@ -11,9 +11,8 @@ from bisect import bisect_left, bisect_right
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
-import numpy as np
-
 import fog
+import numpy as np
 from rainfall import Rainfall, cell_at, cells_inside, centre_of
 from sources import CACHE, load_reports
 from warning_chain import START, load, share, when

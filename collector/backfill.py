@@ -10,7 +10,6 @@ import json
 import sys
 
 import httpx
-
 from collect import collect_many, now
 from sachet import Client
 from store import Store

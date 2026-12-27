@@ -1,13 +1,13 @@
 """Decide whether a scheduled collection is due from the committed health log."""
 
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from health import last_run
 
 
 def collection_due(path, now=None):
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     try:
         started = last_run(path)
     except (OSError, KeyError, ValueError, TypeError):

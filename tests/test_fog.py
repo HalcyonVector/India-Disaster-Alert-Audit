@@ -1,10 +1,9 @@
-from datetime import datetime, timedelta, timezone
-
-import pytest
+from datetime import UTC, datetime, timedelta
 
 import fog
+import pytest
 
-T0 = datetime(2026, 12, 1, 0, 0, tzinfo=timezone.utc)
+T0 = datetime(2026, 12, 1, 0, 0, tzinfo=UTC)
 SQUARE = [(74.0, 31.0), (75.0, 31.0), (75.0, 32.0), (74.0, 32.0)]
 
 

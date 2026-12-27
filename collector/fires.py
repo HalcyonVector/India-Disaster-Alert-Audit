@@ -7,7 +7,7 @@ Writes data/fires/YYYY-MM-DD.csv once for each finished day.
 import argparse
 import csv
 import io
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -47,7 +47,7 @@ def save(folder, files, now):
     folder.mkdir(parents=True, exist_ok=True)
     saved = []
     for day in sorted(set.intersection(*(set(days) for days in files))):
-        ended = datetime.fromisoformat(day).replace(tzinfo=timezone.utc) + timedelta(days=1)
+        ended = datetime.fromisoformat(day).replace(tzinfo=UTC) + timedelta(days=1)
         path = folder / f"{day}.csv"
         if path.exists() or now < ended + SETTLED:
             continue
@@ -69,7 +69,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", default="data")
     folder = Path(parser.parse_args().data, "fires")
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     if not is_waiting(folder, now):
         print("fires are up to date")
         return

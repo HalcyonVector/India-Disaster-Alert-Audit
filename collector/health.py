@@ -10,7 +10,7 @@ python collector/health.py data/health.csv --new    how much of the national lis
 import argparse
 import csv
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 WARN_HOURS = 3
 FAIL_HOURS = 12
@@ -23,7 +23,7 @@ def last_run(path):
         ids = [row["run_id"] for row in csv.DictReader(rows)]
     if not ids:
         return None
-    return datetime.strptime(max(ids), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+    return datetime.strptime(max(ids), "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
 
 
 def check_gap(path, now):
@@ -56,7 +56,7 @@ def main(argv=None, now=None):
     parser.add_argument("log")
     parser.add_argument("--new", action="store_true", help="check the newest run instead of the time since it")
     args = parser.parse_args(argv)
-    return check_new(args.log) if args.new else check_gap(args.log, now or datetime.now(timezone.utc))
+    return check_new(args.log) if args.new else check_gap(args.log, now or datetime.now(UTC))
 
 
 if __name__ == "__main__":

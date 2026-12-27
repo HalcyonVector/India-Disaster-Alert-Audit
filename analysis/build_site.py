@@ -12,9 +12,8 @@ from datetime import datetime, time
 from itertools import groupby
 from pathlib import Path
 
-import numpy as np
-
 import fog
+import numpy as np
 import outcomes
 import pages
 import places

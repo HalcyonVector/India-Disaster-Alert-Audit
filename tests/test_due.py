@@ -1,9 +1,8 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from due import collection_due
 
-
-NOW = datetime(2026, 12, 18, 9, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 18, 9, 0, tzinfo=UTC)
 
 
 def test_due_uses_last_recorded_collection(tmp_path):

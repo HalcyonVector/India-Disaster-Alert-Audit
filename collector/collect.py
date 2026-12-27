@@ -3,7 +3,7 @@
 import argparse
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from sachet import (
     FEEDS,
@@ -22,7 +22,7 @@ REFETCH_WINDOW = timedelta(hours=24)
 
 
 def now():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def collect_alert(client, store, url_id, feeds):

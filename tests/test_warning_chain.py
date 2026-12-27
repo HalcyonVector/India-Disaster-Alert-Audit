@@ -1,7 +1,6 @@
 from datetime import datetime, timedelta
 
 import pytest
-
 import warning_chain as chain
 
 AS_OF = datetime.fromisoformat("2026-12-15T00:00:00+05:30")

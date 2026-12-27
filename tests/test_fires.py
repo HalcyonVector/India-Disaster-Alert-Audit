@@ -1,5 +1,5 @@
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collector"))
@@ -26,10 +26,10 @@ def test_keeps_confident_detections_near_india():
 
 def test_saves_only_finished_days_and_never_twice(tmp_path):
     days = {"2026-12-10": [("06:54", "21.5", "80.1", "N20", "nominal", "3.5")], "2026-12-11": []}
-    early = datetime(2026, 12, 12, 3, tzinfo=timezone.utc)
+    early = datetime(2026, 12, 12, 3, tzinfo=UTC)
     assert fires.save(tmp_path, [days, days], early) == ["2026-12-10"]
-    assert fires.is_waiting(tmp_path, datetime(2026, 12, 12, 7, tzinfo=timezone.utc))
-    later = datetime(2026, 12, 12, 7, tzinfo=timezone.utc)
+    assert fires.is_waiting(tmp_path, datetime(2026, 12, 12, 7, tzinfo=UTC))
+    later = datetime(2026, 12, 12, 7, tzinfo=UTC)
     assert fires.save(tmp_path, [days, {"2026-12-11": []}], later) == ["2026-12-11"]
     assert not fires.is_waiting(tmp_path, later)
     assert (tmp_path / "2026-12-10.csv").read_text().count("\n") == 3

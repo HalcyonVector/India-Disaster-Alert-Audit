@@ -1,13 +1,12 @@
 """Tests run on real responses saved from SACHET in December 2026. No network."""
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import collect
 import httpx
 import pytest
-
-import collect
 import sachet
 from store import Store
 
@@ -66,7 +65,7 @@ def run(server, tmp_path):
 
 
 def hours_ago(hours):
-    return (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(timespec="seconds")
+    return (datetime.now(UTC) - timedelta(hours=hours)).isoformat(timespec="seconds")
 
 
 def test_feed_lists_100_unique_ids():

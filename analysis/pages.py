@@ -4,9 +4,8 @@ import re
 from collections import Counter
 from datetime import datetime, time, timedelta
 
-import numpy as np
-
 import fog
+import numpy as np
 from hazards import WORDS, types_of
 from rainfall import SHAPE
 from warning_chain import (

@@ -10,7 +10,7 @@ import json
 import os
 import tarfile
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -19,7 +19,7 @@ REPO = "HalcyonVector/India-Disaster-Alert-Audit"
 RELEASES = f"https://api.github.com/repos/{REPO}/releases"
 STATIONS = "https://mesonet.agron.iastate.edu/geojson/network/IN__ASOS.geojson"
 REPORTS = "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
-FIRST_DAY = datetime(2026, 11, 25, tzinfo=timezone.utc)
+FIRST_DAY = datetime(2026, 11, 25, tzinfo=UTC)
 CACHE = Path("cache")
 GROUP = 50
 PAUSE = 30
@@ -86,7 +86,7 @@ def fetch_reports(client, stations, cache=CACHE):
     """
     folder = cache / "metar"
     folder.mkdir(parents=True, exist_ok=True)
-    end = datetime.now(timezone.utc) + timedelta(days=1)
+    end = datetime.now(UTC) + timedelta(days=1)
     names = sorted(stations)
     for start in range(0, len(names), GROUP):
         time.sleep(PAUSE)
@@ -118,9 +118,7 @@ def load_reports(station, cache=CACHE):
     if not path.exists():
         return []
     rows = csv.DictReader(io.StringIO(path.read_text(encoding="utf-8")))
-    return sorted(
-        (datetime.strptime(row["valid"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc), row["metar"]) for row in rows
-    )
+    return sorted((datetime.strptime(row["valid"], "%Y-%m-%d %H:%M").replace(tzinfo=UTC), row["metar"]) for row in rows)
 
 
 def main():

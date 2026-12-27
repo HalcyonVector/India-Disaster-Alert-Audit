@@ -1,13 +1,13 @@
-import {createRoot, hydrateRoot} from 'react-dom/client';
-import {flushSync} from 'react-dom';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import './themes/forecast/forecast.css';
 import '@fontsource-variable/anek-latin/wdth.css';
 import '@fontsource-variable/anek-gurmukhi';
 import './styles.css';
-import {Page} from './Page';
-import {inAddress} from './types';
+import { Page } from './Page';
+import { inAddress } from './types';
 
 const root = document.getElementById('root')!;
 const page = <Page data={JSON.parse(document.getElementById('results')!.textContent!)} />;

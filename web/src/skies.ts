@@ -4,7 +4,7 @@
  * `force` runs from 0 to 1 and comes from the data where the data has a day to show, such as how wet or fiery it was.
  * Brightness is held down where text and charts lie over a scene. Lightning swells and fades slowly and never flickers.
  */
-import type {Scene} from './runway';
+import type { Scene } from './runway';
 
 export type SkyName = 'rain' | 'thunder' | 'snow' | 'fire' | 'cold' | 'wind' | 'place' | 'all';
 
@@ -405,51 +405,76 @@ vec3 scene(vec2 uv, vec2 p) {
 }
 `;
 
-const SOURCES: Record<SkyName, string> = {rain: RAIN, thunder: THUNDER, snow: SNOW, fire: FIRE, cold: COLD, wind: WIND, place: PLACE, all: ALL};
+const SOURCES: Record<SkyName, string> = {
+  rain: RAIN,
+  thunder: THUNDER,
+  snow: SNOW,
+  fire: FIRE,
+  cold: COLD,
+  wind: WIND,
+  place: PLACE,
+  all: ALL,
+};
 /** The scenes are soft, so they are drawn at no more than this many pixels and stretched to fit. */
 const MOST_PIXELS = 1_500_000;
 
 /** Returns null where the browser cannot draw it, and the page then keeps its plain colour. */
-export const createSky = (name: SkyName) => (canvas: HTMLCanvasElement): Scene | null => {
-  const gl = canvas.getContext('webgl', {alpha: false, antialias: false, powerPreference: 'low-power'});
-  if (!gl) return null;
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, SHARED + SOURCES[name] + END]] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.error(name, gl.getShaderInfoLog(shader));
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
+export const createSky =
+  (name: SkyName) =>
+  (canvas: HTMLCanvasElement): Scene | null => {
+    const gl = canvas.getContext('webgl', {
+      alpha: false,
+      antialias: false,
+      powerPreference: 'low-power',
+    });
+    if (!gl) return null;
+    const program = gl.createProgram();
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, VERTEX],
+      [gl.FRAGMENT_SHADER, SHARED + SOURCES[name] + END],
+    ] as const) {
+      const shader = gl.createShader(type)!;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+        console.error(name, gl.getShaderInfoLog(shader));
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
 
-  const corners = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, corners);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const corner = gl.getAttribLocation(program, 'corner');
-  gl.enableVertexAttribArray(corner);
-  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  const [size, time, force] = ['size', 'time', 'force'].map(key => gl.getUniformLocation(program, key));
+    const corners = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, corners);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const corner = gl.getAttribLocation(program, 'corner');
+    gl.enableVertexAttribArray(corner);
+    gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+    const [size, time, force] = ['size', 'time', 'force'].map((key) =>
+      gl.getUniformLocation(program, key),
+    );
 
-  return {
-    resize() {
-      const {clientWidth, clientHeight} = canvas;
-      const scale = Math.min(window.devicePixelRatio, 1.5, Math.sqrt(MOST_PIXELS / Math.max(clientWidth * clientHeight, 1)));
-      canvas.width = Math.round(clientWidth * scale);
-      canvas.height = Math.round(clientHeight * scale);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    },
-    draw(value, seconds) {
-      gl.uniform2f(size, canvas.width, canvas.height);
-      gl.uniform1f(time, seconds);
-      gl.uniform1f(force, value);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
-    stop() {
-      gl.deleteBuffer(corners);
-      gl.deleteProgram(program);
-    },
+    return {
+      resize() {
+        const { clientWidth, clientHeight } = canvas;
+        const scale = Math.min(
+          window.devicePixelRatio,
+          1.5,
+          Math.sqrt(MOST_PIXELS / Math.max(clientWidth * clientHeight, 1)),
+        );
+        canvas.width = Math.round(clientWidth * scale);
+        canvas.height = Math.round(clientHeight * scale);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      },
+      draw(value, seconds) {
+        gl.uniform2f(size, canvas.width, canvas.height);
+        gl.uniform1f(time, seconds);
+        gl.uniform1f(force, value);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+      stop() {
+        gl.deleteBuffer(corners);
+        gl.deleteProgram(program);
+      },
+    };
   };
-};

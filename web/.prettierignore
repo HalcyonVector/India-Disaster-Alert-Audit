@@ -1,0 +1,12 @@
+# Built output, generated themes, saved data and prose are left exactly as written.
+dist/
+public/
+src/themes/forecast/forecast.css
+src/themes/forecast/forecast.css.d.ts
+src/themes/forecast/forecast.d.ts
+src/themes/forecast/forecast.js
+src/themes/forecast/forecast.variants.d.ts
+*.d.ts
+*.json
+*.md
+*.html

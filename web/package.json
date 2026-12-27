@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/prerender.tsx --outDir node_modules/.prerender && node prerender.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "oxlint --deny-warnings && prettier --check .",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.25",
@@ -23,6 +25,8 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
     "typescript": "~7.0.2",
     "vite": "^8.4.4"
   }

@@ -136,31 +136,47 @@ const RED = [1, 0.22, 0.14];
 /** Each lamp is x, height, distance, power, then its colour. */
 function lamps() {
   const list: number[] = [];
-  const add = (x: number, away: number, power: number, tint: number[]) => list.push(x, 0.2, away, power, ...tint);
-  for (let away = 27; away < START - 4; away += 9) for (const x of [-2, -1, 0, 1, 2]) add(x, away, 0.5, WHITE);
+  const add = (x: number, away: number, power: number, tint: number[]) =>
+    list.push(x, 0.2, away, power, ...tint);
+  for (let away = 27; away < START - 4; away += 9)
+    for (const x of [-2, -1, 0, 1, 2]) add(x, away, 0.5, WHITE);
   for (let x = -12; x <= 12; x += 1.5) if (Math.abs(x) > 3) add(x, 45, 0.45, WHITE);
   for (let x = -25.5; x <= 25.5; x += 3) add(x, START, 1.1, GREEN);
-  for (let away = START + 12; away < 2700; away += 30) for (const side of [-24, 24]) add(side, away, 1.6, WHITE);
+  for (let away = START + 12; away < 2700; away += 30)
+    for (const side of [-24, 24]) add(side, away, 1.6, WHITE);
   for (let away = START + 8; away < 2700; away += 15) add(0, away, 0.7, away > 2400 ? RED : WHITE);
-  for (let away = START + 30; away < 900; away += 30) for (const side of [-1, 1]) for (const x of [9, 10.5, 12]) add(side * x, away, 0.8, WHITE);
+  for (let away = START + 30; away < 900; away += 30)
+    for (const side of [-1, 1]) for (const x of [9, 10.5, 12]) add(side * x, away, 0.8, WHITE);
   for (let x = -24; x <= 24; x += 6) add(x, 2720, 2, RED);
   return new Float32Array(list);
 }
 
-export type Scene = {draw: (visibility: number, seconds: number) => void; resize: () => void; stop: () => void};
+export type Scene = {
+  draw: (visibility: number, seconds: number) => void;
+  resize: () => void;
+  stop: () => void;
+};
 
 /** Returns null where the browser cannot draw it, and the page then shows its still fog background. */
 export function createScene(canvas: HTMLCanvasElement): Scene | null {
-  const gl = canvas.getContext('webgl', {alpha: false, antialias: false, powerPreference: 'low-power'});
+  const gl = canvas.getContext('webgl', {
+    alpha: false,
+    antialias: false,
+    powerPreference: 'low-power',
+  });
   if (!gl) return null;
 
   const build = (vertex: string, fragment: string) => {
     const program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, fragment],
+    ] as const) {
       const shader = gl.createShader(type)!;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(shader));
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+        console.error(gl.getShaderInfoLog(shader));
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
@@ -182,11 +198,21 @@ export function createScene(canvas: HTMLCanvasElement): Scene | null {
     gl.useProgram(program);
     const isTall = canvas.height > canvas.width;
     gl.uniform2f(gl.getUniformLocation(program, 'size'), canvas.width, canvas.height);
-    gl.uniform2f(gl.getUniformLocation(program, 'vanish'), isTall ? 0.56 : 0.69, isTall ? 0.47 : 0.56);
+    gl.uniform2f(
+      gl.getUniformLocation(program, 'vanish'),
+      isTall ? 0.56 : 0.69,
+      isTall ? 0.47 : 0.56,
+    );
     gl.uniform1f(gl.getUniformLocation(program, 'visibility'), Math.max(visibility, LEAST));
     gl.uniform1f(gl.getUniformLocation(program, 'time'), seconds);
   };
-  const attribute = (program: WebGLProgram, name: string, length: number, stride: number, offset: number) => {
+  const attribute = (
+    program: WebGLProgram,
+    name: string,
+    length: number,
+    stride: number,
+    offset: number,
+  ) => {
     const place = gl.getAttribLocation(program, name);
     gl.enableVertexAttribArray(place);
     gl.vertexAttribPointer(place, length, gl.FLOAT, false, stride * 4, offset * 4);

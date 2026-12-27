@@ -1,5 +1,5 @@
-import {defineTheme} from '@astryxdesign/core/theme';
-import {neutralTheme} from '@astryxdesign/theme-neutral';
+import { defineTheme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral';
 
 /**
  * An airfield from fog at night to fog in the morning. Dark mode is the night and light mode the morning.
@@ -9,9 +9,12 @@ export const forecastTheme = defineTheme({
   name: 'forecast',
   extends: neutralTheme,
   typography: {
-    scale: {base: 18, ratio: 1.2},
-    body: {family: 'Anek Latin Variable', fallbacks: "'Anek Gurmukhi Variable', ui-sans-serif, system-ui, sans-serif"},
-    heading: {family: 'Anek Latin Variable', fallbacks: 'ui-sans-serif, system-ui, sans-serif'},
+    scale: { base: 18, ratio: 1.2 },
+    body: {
+      family: 'Anek Latin Variable',
+      fallbacks: "'Anek Gurmukhi Variable', ui-sans-serif, system-ui, sans-serif",
+    },
+    heading: { family: 'Anek Latin Variable', fallbacks: 'ui-sans-serif, system-ui, sans-serif' },
   },
   tokens: {
     '--color-background-body': ['#d9e1e4', '#0d161d'],
